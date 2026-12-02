@@ -15,8 +15,13 @@ R = 6          # corner radius
 SEC = 64       # vertical space between sections
 
 
+def mix(a, b, t):
+    ca = [int(a[i:i+2], 16) for i in (1, 3, 5)]; cb = [int(b[i:i+2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{round(ca[i]*t + cb[i]*(1-t)):02X}" for i in range(3))
+
+
 class Ctx:
-    def __init__(self, n): self.n = n; self.D = COLOR[n]
+    def __init__(self, n): self.n = n; self.D = COLOR[n]; self.Dd = mix(self.D, "#000000", 0.82)
 
 
 # ---- text helpers ------------------------------------------------------------------------------
@@ -150,16 +155,16 @@ def head(n, subject, preheader):
 
 
 def header(c, eyebrow_text, h1_html, sub, alt):
-    D = c.D
+    D, Dd = c.D, c.Dd
     return f"""
-    <!-- HEADER (native text on {D}) + full-bleed image -->
-    <tr><td class="hpx" bgcolor="{D}" style="background:{D};padding:40px 40px 56px;">
+    <!-- HEADER (native text, gradient {D} to {Dd}) + full-bleed image -->
+    <tr><td class="hpx" bgcolor="{Dd}" style="background:{Dd};background-image:linear-gradient(180deg,{D} 0%,{Dd} 100%);padding:40px 40px 56px;">
       <img src="./assets/savvy-wordmark-white.png" width="92" alt="Savvy" style="width:92px;height:auto;">
       <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:48px;border-collapse:separate;"><tr><td style="border:1px solid #C7BCA1;border-radius:999px;padding:7px 14px;font-family:{SANS};font-size:10px;line-height:11px;letter-spacing:0.08em;text-transform:uppercase;color:#C7BCA1;">{eyebrow_text}</td></tr></table>
       <h1 class="h1" style="margin:20px 0 0;font-family:{SANS};font-weight:300;font-size:42px;line-height:44px;letter-spacing:-0.04em;color:#FFFFFF;">{h1_html}</h1>
       <p style="margin:16px 0 0;font-family:{SANS};font-weight:300;font-size:17px;line-height:26px;color:#DDE5E1;">{sub}</p>
     </td></tr>
-    <tr><td bgcolor="{D}" style="background:{D};padding:0;line-height:0;font-size:0;">
+    <tr><td bgcolor="{Dd}" style="background:{Dd};padding:0;line-height:0;font-size:0;">
       <img src="./assets/header-{c.n}.jpg" width="600" alt="{alt}" style="width:100%;max-width:600px;height:auto;">
     </td></tr>
 """
@@ -235,8 +240,8 @@ def who_row(label, you):
 
 who = (eyb("Who handles what") +
        f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:14px;font-family:{SANS};">' +
-       "".join(who_row(l, y) for l, y in [("Client conversations", 1), ("Planning", 1), ("New relationships", 1), ("Portfolio management", 0), ("Ongoing management", 0)]) +
-       f'</table><div style="margin-top:12px;font-family:{SANS};font-size:12px;line-height:16px;color:{MUTED};">Illustrative</div>')
+       "".join(who_row(l, y) for l, y in [("Client conversations", 1), ("Planning", 1), ("Portfolio management", 0), ("Ongoing management", 0)]) +
+       f'</table>')
 
 
 def pt(icon_name, ti, tx): return icon(icon_name, "g", 36, 16) + title(ti, 19) + para(tx, 15, 10)
@@ -279,28 +284,27 @@ hdr = header(c, "What you get", f"What SWIM gives<br>your {bold('practice')}", "
 mid = intro(["A quick look at how advisors across Savvy use SWIM today."])
 
 
-def stat(num, label, top=True):
-    bt = f"border-top:1px solid {HAIR};" if top else ""
-    return f'<div style="{bt}padding:24px 0 20px;">{t(num, 56, 58, c.D, 300, 0, "letter-spacing:-0.04em;")}{para(label, 15, 10)}</div>'
+def stat_t(num, label): return t(num, 52, 54, c.D, 300, 0, "letter-spacing:-0.04em;") + para(label, 15, 10)
 
 
-stats = (grid([stat("75%", "of Savvy advisors have enrolled clients in SWIM"), stat("$4.6B", "in client assets enrolled in SWIM")], [252, 252], 16) +
-         grid([stat("9 hrs", "a week back, on average, reported by advisors who outsource investment management"), stat("12", "strategies, on average, in each SWIM advisor&rsquo;s practice, all managed by the SWIM team")], [252, 252], 16))
+stats = stack_rows([tiles_row([stat_t("75%", "of Savvy advisors have enrolled clients in SWIM"), stat_t("$4.6B", "in client assets enrolled in SWIM")]),
+                    tiles_row([stat_t("9 hrs", "a week back, on average, reported by advisors who outsource investment management"), stat_t("12", "strategies, on average, in each SWIM advisor&rsquo;s practice, all managed by the SWIM team")])], 16)
 foot = t("Savvy figures are internal data as of November 2026. 9 hours a week: AssetMark / 8 Acre Perspective, &ldquo;The Impact of Outsourcing,&rdquo; 697 advisors surveyed January to March 2024. Not specific to Savvy advisors.", 12, 19, MUTED, 400, 24)
 
 
-def quote(img, name, role, text, first=False):
-    return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid {HAIR};"><tr>'
-            f'<td class="stack" width="112" valign="top" style="width:112px;padding:32px 24px 32px 0;"><img src="./assets/{img}" width="88" height="88" alt="{name}" style="width:88px;height:88px;border-radius:50%;"></td>'
-            f'<td class="stack" valign="top" style="padding:32px 0;">{t("&ldquo;" + text + "&rdquo;", 19, 29, INK, 300, 0, "letter-spacing:-0.01em;")}'
-            f'{t(name, 15, 20, INK, 500, 16)}{t(role, 14, 20, GOLD, 400, 2)}</td></tr></table>')
+def quote(img, name, role, text):
+    who_ = (f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px;"><tr>'
+            f'<td width="72" valign="middle" style="width:72px;"><img src="./assets/{img}" width="56" height="56" alt="{name}" style="width:56px;height:56px;border-radius:50%;"></td>'
+            f'<td valign="middle">{t(name, 15, 20, INK, 500)}{t(role, 14, 20, GOLD, 400, 2)}</td></tr></table>')
+    return tile(t("&ldquo;" + text + "&rdquo;", 19, 29, INK, 300, 0, "letter-spacing:-0.01em;") + who_, ECRU, "32px")
 
 
 quotes = (eyb("From advisors on Savvy") + t("Hear from advisors who have enrolled clients in SWIM, in their own words.", 28, 34, INK, 300, 12, "letter-spacing:-0.02em;") +
           '<div style="height:28px;font-size:0;line-height:0;">&nbsp;</div>' +
-          quote("advisor-ed-wildermuth.png", "Ed Wildermuth", "Senior Financial Planner, Mosaic Wealth Advisors", "It&rsquo;s really given me a lot more time back. It&rsquo;s been amazing to take the portfolio manager hat off, give it to the SWIM team, and really give myself back a lot of time to focus in those client meetings.") +
-          quote("advisor-derek-williams.png", "Derek Williams", "Co-Founder, True Harvest Private Wealth", "The financial models that we have through SWIM allow us to align clients&rsquo; risk tolerance and allocate correctly to a portfolio built out that the Savvy team has created, and they&rsquo;re constantly improving it.") +
-          quote("advisor-steven-harp.png", "Steven Harp", "Founder and CEO, Colorado Wealth Group", "It&rsquo;s a way for us to almost subcontract that piece of the business so we aren&rsquo;t the ones having to day trade, and we could focus on our client. Our clients are benefiting greatly because the performance speaks for itself."))
+          stack_rows([
+              quote("advisor-ed-wildermuth.png", "Ed Wildermuth", "Senior Financial Planner, Mosaic Wealth Advisors", "It&rsquo;s really given me a lot more time back. It&rsquo;s been amazing to take the portfolio manager hat off, give it to the SWIM team, and really give myself back a lot of time to focus in those client meetings."),
+              quote("advisor-derek-williams.png", "Derek Williams", "Co-Founder, True Harvest Private Wealth", "The financial models that we have through SWIM allow us to align clients&rsquo; risk tolerance and allocate correctly to a portfolio built out that the Savvy team has created, and they&rsquo;re constantly improving it."),
+              quote("advisor-steven-harp.png", "Steven Harp", "Founder and CEO, Colorado Wealth Group", "It&rsquo;s a way for us to almost subcontract that piece of the business so we aren&rsquo;t the ones having to day trade, and we could focus on our client. Our clients are benefiting greatly because the performance speaks for itself.")], 16))
 cta3 = cta(c, None, "Ready to see it with your own clients?", "Choose a household you would like the SWIM team to review. You pick the client and the timing.", [("Review a household today", "white"), ("See why advisors enroll", "outline-w")])
 mid += body_area([stats + foot, quotes, cta3])
 finish(3, "Here is what advisors get back when they enroll clients in SWIM", "75% of Savvy advisors have enrolled clients in SWIM. Here is what they get back.", hdr, mid,
@@ -313,18 +317,22 @@ mid = intro(["SWIM gives you a range of investment strategies to match to your c
 new_tag = f'<span style="display:inline-block;margin-left:10px;padding:4px 8px;background:{c.D};border-radius:3px;font-size:10px;line-height:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#FFFFFF;vertical-align:4px;">New</span>'
 
 
+def fy(you, clients):
+    return eyb("For you") + para(you, 15, 8) + eyb("For your clients", GOLD, 20) + para(clients, 15, 8)
+
+
 def strat_inner(name, desc, you, clients, tag=""):
     two = grid([eyb("For you") + para(you, 15, 8), eyb("For your clients") + para(clients, 15, 8)], [264, 264], 24)
     return title(name + tag, 22) + para(desc, 16, 10) + f'<div style="height:20px;font-size:0;line-height:0;">&nbsp;</div>' + two
 
 
 s1 = list_row("concentric", title("Savvy Total Portfolios", 22), para("Actively managed portfolios from our investment team, led by our CIO.", 16, 10) + '<div style="height:20px;font-size:0;line-height:0;">&nbsp;</div>' +
-              grid([eyb("For you") + para("The SWIM team handles day-to-day management, so you spend less time on portfolio upkeep.", 15, 8), eyb("For your clients") + para("A professionally managed portfolio, designed by an in-house team and managed on an ongoing basis.", 15, 8)], [212, 212], 24))
+              fy("The SWIM team handles day-to-day management, so you spend less time on portfolio upkeep.", "A professionally managed portfolio, designed by an in-house team and managed on an ongoing basis."))
 s2 = list_row("globe", title("Direct Indexing", 22), para("Lets a client hold the individual stocks of an index instead of a fund.", 16, 10) + '<div style="height:20px;font-size:0;line-height:0;">&nbsp;</div>' +
-              grid([eyb("For you") + para("A way to offer more personalized portfolios without building them yourself.", 15, 8), eyb("For your clients") + para("A portfolio that can reflect their preferences.", 15, 8)], [212, 212], 24), last=True)
+              fy("A way to offer more personalized portfolios without building them yourself.", "A portfolio that can reflect their preferences."), last=True)
 s3 = tile(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="72" valign="top" style="width:72px;"><img src="./assets/icon-layers-g.png" width="44" height="44" alt="" style="width:44px;height:44px;"></td><td valign="top">'
           + title("Savvy Fixed Income" + new_tag, 22) + para("Our newest strategy, built for the fixed income part of a client&rsquo;s portfolio.", 16, 10) + '<div style="height:20px;font-size:0;line-height:0;">&nbsp;</div>' +
-          grid([eyb("For you") + para("The SWIM team manages the bond allocation, so you don&rsquo;t have to build and maintain it yourself.", 15, 8), eyb("For your clients") + para("A professionally managed fixed income allocation that fits alongside the rest of their portfolio.", 15, 8)], [180, 180], 24)
+          fy("The SWIM team manages the bond allocation, so you don&rsquo;t have to build and maintain it yourself.", "A professionally managed fixed income allocation that fits alongside the rest of their portfolio.")
           + '</td></tr></table>', ECRU, "36px 32px")
 cta4 = cta(c, None, "Ready to see one in action?", "You can submit a portfolio review task any time.", [("See all SWIM strategies", "white")])
 mid += body_area([s1 + s2, s3, cta4, sign_off()], gap=48)
@@ -339,13 +347,15 @@ qa = (list_row("clock", title("Will I get more time with my clients?", 21), para
       list_row("circles", title("Can I still use my own approach for some clients?", 21), para("Yes. You decide client by client. SWIM sits alongside how you manage other clients today, and advisor custom models are available when a client needs a more tailored approach.", 16, 10), last=True))
 
 
-def step(label, ti, tx): return t(label, 11, 12, GOLD, 400, 0, "letter-spacing:0.08em;text-transform:uppercase;") + title(ti, 20, 14) + para(tx, 15, 8)
+def step(label, ti, tx, first=False):
+    bt = "" if first else "border-top:1px solid #CDC3AB;"
+    return f'<div style="{bt}padding:22px 0 {0 if first else 0}px;margin-top:{0 if first else 22}px;">' + t(label, 11, 12, GOLD, 400, 0, "letter-spacing:0.08em;text-transform:uppercase;") + title(ti, 20, 12) + para(tx, 15, 8) + '</div>'
 
 
-process = tile(eyb("The process") + t("What happens after you enroll", 30, 34, INK, 300, 12, "letter-spacing:-0.02em;") + '<div style="height:28px;font-size:0;line-height:0;">&nbsp;</div>' +
-               grid([step("Step 1", "You submit a request", "Choose the clients you want to enroll and submit your enrollment request."),
-                     step("Step 2", "We handle the setup", "The SWIM team handles the implementation for each client you enroll."),
-                     step("Step 3", "We manage day to day", "Research, rebalancing, and trading continue with the SWIM team.")], [136, 136, 136], 24), ECRU, "36px 32px")
+process = tile(eyb("The process") + t("What happens after you enroll", 30, 34, INK, 300, 12, "letter-spacing:-0.02em;") + '<div style="height:24px;font-size:0;line-height:0;">&nbsp;</div>' +
+               step("Step 1", "You submit a request", "Choose the clients you want to enroll and submit your enrollment request.", True) +
+               step("Step 2", "We handle the setup", "The SWIM team handles the implementation for each client you enroll.") +
+               step("Step 3", "We manage day to day", "Research, rebalancing, and trading continue with the SWIM team."), ECRU, "36px 32px")
 cta5 = cta(c, "Your next step", "We&rsquo;re here when you&rsquo;re ready", "Have a question about taxes, timing, or how SWIM fits with your approach? The SWIM team can walk you through it.", [("Talk to the SWIM team", "white")])
 mid += body_area([qa, process, cta5])
 finish(5, "Questions advisors ask before enrolling clients in SWIM", "Time, taxes, and how SWIM fits your approach. Straight answers from the SWIM team.", hdr, mid,
@@ -358,17 +368,18 @@ mid = intro(["You&rsquo;ve been part of Savvy for a few months now, and we wante
              "Every advisor&rsquo;s path to SWIM is unique. Some start with a few clients, some enroll in bulk during their transition, and others take their time. We&rsquo;d like to know where we can help you most."])
 
 
-def option(ti, d, last=False):
-    return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid {HAIR};"><tr>'
-            f'<td valign="top" style="padding:30px 0 {6 if last else 30}px;"><a href="#" style="text-decoration:none;">{title(ti, 21)}</a>{para(d, 16, 8)}</td>'
-            f'<td width="48" align="right" valign="top" style="width:48px;padding:30px 0 {6 if last else 30}px;"><a href="#"><img src="./assets/icon-arrow-g.png" width="28" height="28" alt="" style="width:28px;height:28px;margin-left:auto;"></a></td></tr></table>')
+def option(ti, d):
+    inner = (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+             f'<td valign="top"><a href="#" style="text-decoration:none;">{title(ti, 21)}</a>{para(d, 15, 8)}</td>'
+             f'<td width="48" align="right" valign="top" style="width:48px;"><a href="#"><img src="./assets/icon-arrow-g.png" width="28" height="28" alt="" style="width:28px;height:28px;margin-left:auto;"></a></td></tr></table>')
+    return tile(inner, ECRU, "28px 32px")
 
 
 opts = (eyb("What would help most?") + '<div style="height:20px;font-size:0;line-height:0;">&nbsp;</div>' +
-        option("Help me find investment opportunities for my clients", "The SWIM team reviews your book and suggests which households to start with.") +
-        option("Send me materials to talk to my clients", "Get the client conversation toolkit, with explainers and answers to common client questions.") +
-        option("Connect me with an advisor using SWIM", "Hear from an advisor who has already enrolled clients and ask what it was like.") +
-        option("Set up a call with the SWIM team", "Talk through your questions, your timing, or anything else on your mind.", True))
+        stack_rows([option("Help me find investment opportunities for my clients", "The SWIM team reviews your book and suggests which households to start with."),
+                    option("Send me materials to talk to my clients", "Get the client conversation toolkit, with explainers and answers to common client questions."),
+                    option("Connect me with an advisor using SWIM", "Hear from an advisor who has already enrolled clients and ask what it was like."),
+                    option("Set up a call with the SWIM team", "Talk through your questions, your timing, or anything else on your mind.")], 16))
 cta6 = cta(c, "Your next step", "Ready for a closer look?", "Submit a portfolio review task in your dashboard, and the SWIM team will send you a report.", [("Submit a portfolio review task", "white")])
 mid += body_area([opts, cta6])
 finish(6, "A quick check-in on SWIM", "You've been part of Savvy for a few months. Tell us where we can help most.", hdr, mid, None)

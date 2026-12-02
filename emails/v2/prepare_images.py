@@ -8,7 +8,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 A = os.path.join(HERE, "assets")
 PH = os.environ.get("SAVVY_PHOTOS") or sys.argv[1]
 W, H = 1200, 440
-COL = {1: "#175242", 2: "#095972", 3: "#6B484D", 4: "#175242", 5: "#095972", 6: "#6B484D"}
+BASE = {1: "#175242", 2: "#095972", 3: "#6B484D", 4: "#175242", 5: "#095972", 6: "#6B484D"}
+def darken(h, k=0.82): return "#" + "".join(f"{round(int(h[i:i+2], 16) * k):02X}" for i in (1, 3, 5))
+COL = {n: darken(v) for n, v in BASE.items()}   # image edge = bottom of the header gradient
 
 
 def hexrgb(h): return tuple(int(h[i:i+2], 16) for i in (1, 3, 5))
