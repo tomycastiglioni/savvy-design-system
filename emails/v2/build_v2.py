@@ -146,7 +146,7 @@ def header(c, eyebrow_text, h1_html, sub, alt):
     D = c.D
     return f"""
     <!-- HEADER (native text on {D}) + full-bleed image -->
-    <tr><td class="hpx" bgcolor="{D}" style="background:{D};padding:40px 40px 8px;">
+    <tr><td class="hpx" bgcolor="{D}" style="background:{D};padding:40px 40px 36px;">
       <img src="./assets/savvy-wordmark-white.png" width="92" alt="Savvy" style="width:92px;height:auto;">
       <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:48px;border-collapse:separate;"><tr><td style="border:1px solid #C7BCA1;border-radius:999px;padding:7px 14px;font-family:{SANS};font-size:10px;line-height:11px;letter-spacing:0.08em;text-transform:uppercase;color:#C7BCA1;">{eyebrow_text}</td></tr></table>
       <h1 class="h1" style="margin:20px 0 0;font-family:{SANS};font-weight:300;font-size:42px;line-height:44px;letter-spacing:-0.04em;color:#FFFFFF;">{h1_html}</h1>
