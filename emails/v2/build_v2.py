@@ -92,7 +92,7 @@ def cio_tile():
     """One block: photo bleeds to the left, top and bottom edges of the block; text on the right."""
     text = (eyb("From the CIO") + title("Anshul Sharma", 22, 12) + t("Chief Investment Officer, Savvy Wealth", 14, 20, GOLD, 400, 2) +
             para("Anshul leads Savvy&rsquo;s investment strategy, portfolio design, and platform innovation. Before joining Savvy, he spent nearly two decades at Bank of America, including as Head of Alternative Investment Strategy.", 14, 12))
-    img = f'<img src="./assets/anshul-portrait.jpg" width="180" height="260" alt="Anshul Sharma" style="display:block;width:180px;height:260px;border-radius:{R}px 0 0 {R}px;">'
+    img = f'<img src="./assets/anshul-portrait.jpg" width="180" height="290" alt="Anshul Sharma" style="display:block;width:180px;height:290px;border-radius:{R}px 0 0 {R}px;">'
     return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;"><tr>'
             f'<td width="180" valign="top" bgcolor="{ECRU}" style="width:180px;background:{ECRU};border-radius:{R}px 0 0 {R}px;padding:0;line-height:0;font-size:0;">{img}</td>'
             f'<td valign="middle" bgcolor="{ECRU}" style="background:{ECRU};border-radius:0 {R}px {R}px 0;padding:28px 32px 28px 32px;">{text}</td></tr></table>')
