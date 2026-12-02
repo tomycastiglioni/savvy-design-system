@@ -21,7 +21,7 @@ def mix(a, b, t):
 
 
 class Ctx:
-    def __init__(self, n): self.n = n; self.D = COLOR[n]; self.Dd = mix(self.D, "#000000", 0.82)
+    def __init__(self, n): self.n = n; self.D = COLOR[n]; self.Dd = mix(self.D, "#000000", 0.55)
 
 
 # ---- text helpers ------------------------------------------------------------------------------
@@ -158,7 +158,7 @@ def header(c, eyebrow_text, h1_html, sub, alt):
     D, Dd = c.D, c.Dd
     return f"""
     <!-- HEADER (native text, gradient {D} to {Dd}) + full-bleed image -->
-    <tr><td class="hpx" bgcolor="{Dd}" style="background:{Dd};background-image:linear-gradient(180deg,{D} 0%,{Dd} 100%);padding:40px 40px 56px;">
+    <tr><td class="hpx" bgcolor="{Dd}" style="background:{Dd};background-image:linear-gradient(165deg,{D} 0%,{Dd} 100%);padding:40px 40px 56px;">
       <img src="./assets/savvy-wordmark-white.png" width="92" alt="Savvy" style="width:92px;height:auto;">
       <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:48px;border-collapse:separate;"><tr><td style="border:1px solid #C7BCA1;border-radius:999px;padding:7px 14px;font-family:{SANS};font-size:10px;line-height:11px;letter-spacing:0.08em;text-transform:uppercase;color:#C7BCA1;">{eyebrow_text}</td></tr></table>
       <h1 class="h1" style="margin:20px 0 0;font-family:{SANS};font-weight:300;font-size:42px;line-height:44px;letter-spacing:-0.04em;color:#FFFFFF;">{h1_html}</h1>
@@ -295,7 +295,7 @@ foot = t("Savvy figures are internal data as of November 2026. 9 hours a week: A
 def quote(img, name, role, text):
     who_ = (f'<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px;"><tr>'
             f'<td width="72" valign="middle" style="width:72px;"><img src="./assets/{img}" width="56" height="56" alt="{name}" style="width:56px;height:56px;border-radius:50%;"></td>'
-            f'<td valign="middle">{t(name, 15, 20, INK, 500)}{t(role, 14, 20, GOLD, 400, 2)}</td></tr></table>')
+            f'<td valign="middle">{t(name, 15, 20, INK, 500)}{t(role, 14, 20, "#333333", 400, 2)}</td></tr></table>')
     return tile(t("&ldquo;" + text + "&rdquo;", 19, 29, INK, 300, 0, "letter-spacing:-0.01em;") + who_, ECRU, "32px")
 
 
