@@ -255,9 +255,16 @@ c = Ctx(2)
 hdr = header(c, "Meet the team", f"The people behind {bold('SWIM')}", "A quick introduction to the team behind your clients&rsquo; portfolios.",
              "Anshul Sharma, Savvy's Chief Investment Officer, with SWIM team members.")
 mid = intro(["When you consider a new investment solution for your clients, it helps to know who is behind it. Here is a quick introduction to the SWIM team."])
-points = three_cols([("orbit", "Guided by our CIO", "Anshul Sharma, our Chief Investment Officer, leads Savvy&rsquo;s investment strategy and portfolio design. SWIM portfolios are designed in-house by our own team."),
-                     ("pair", "A team that works alongside you", "The SWIM team manages the portfolios for the clients you choose to enroll, and reviews portfolios you send in. You decide which clients to enroll, and when."),
-                     ("chain", "Questions welcome", "If you want to talk through a strategy before deciding anything, the SWIM team is glad to help.")])
+def vtile(icon_name, ti, tx):
+    inner = (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+             f'<td width="72" valign="top" style="width:72px;"><img src="./assets/icon-{icon_name}-g.png" width="44" height="44" alt="" style="width:44px;height:44px;"></td>'
+             f'<td valign="top">{title(ti, 21)}{para(tx, 15, 8)}</td></tr></table>')
+    return tile(inner, ECRU, "32px")
+
+
+points = stack_rows([vtile("orbit", "Guided by our CIO", "Anshul Sharma, our Chief Investment Officer, leads Savvy&rsquo;s investment strategy and portfolio design. SWIM portfolios are designed in-house by our own team."),
+                     vtile("pair", "A team that works alongside you", "The SWIM team manages the portfolios for the clients you choose to enroll, and reviews portfolios you send in. You decide which clients to enroll, and when."),
+                     vtile("chain", "Questions welcome", "If you want to talk through a strategy before deciding anything, the SWIM team is glad to help.")], 16)
 member = (f'<div style="height:150px;background:{ECRU};border-radius:{R}px;font-size:0;line-height:0;">&nbsp;</div>' +
           title("[Team member name]", 17, 16) + t("[Title]", 13, 18, GOLD, 400, 2) + para("[One-line bio, confirmed by that person and the SWIM team]", 14, 8))
 team = eyb("The SWIM team") + '<div style="height:20px;font-size:0;line-height:0;">&nbsp;</div>' + grid([member, member, member], [162, 162, 162], 16)
