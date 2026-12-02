@@ -76,8 +76,9 @@ save(6, crop_banner(66, 0.08, COL[6]))
 tm = [Image.open(os.path.join(A, f"swim-team-{i}.png")).convert("RGB") for i in (1, 2, 3, 4)]
 cio = Image.open(os.path.join(A, "swim-cio.png")).convert("RGB")
 save(2, composite(COL[2],
-    [(tm[0], 170, 250, 150), (tm[1], 390, 215, 180), (cio, 600, 200, 240), (tm[2], 810, 215, 180), (tm[3], 1030, 250, 150)],
-    [(600, 200, 190, "#C7BCA1", .22), (1130, 80, 150, "#C7BCA1", .12)]))
+    [(tm[0], 165, 250, 140), (tm[1], 360, 215, 170), (cio, 600, 200, 230), (tm[2], 840, 215, 170), (tm[3], 1035, 250, 140)],
+    # concentric rings centered on the CIO portrait (aligned with the image); portraits never touch each other
+    [(600, 200, 150, "#C7BCA1", .22), (600, 200, 185, "#C7BCA1", .16), (600, 200, 220, "#C7BCA1", .10)]))
 
 # 3: an advisor working (library photo)
 save(3, crop_banner(7, 0.35, COL[3]))
