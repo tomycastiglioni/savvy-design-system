@@ -50,6 +50,13 @@ def grid(cells, widths, gap=16, fixed=True):
     return f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;"><tr>{gap_td.join(tds)}</tr></table>'
 
 
+def tiles_row(inners, widths=(252, 252), gap=16, bg=ECRU):
+    """Row of equal-height blocks (td-level background, small radius)."""
+    gap_td = f'<td class="gap" width="{gap}" style="width:{gap}px;font-size:0;line-height:0;">&nbsp;</td>'
+    tds = [f'<td class="stack tilecell" width="{w}" valign="top" bgcolor="{bg}" style="width:{w}px;box-sizing:border-box;background:{bg};border-radius:{R}px;padding:28px;">{i}</td>' for i, w in zip(inners, widths)]
+    return f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;table-layout:fixed;"><tr>{gap_td.join(tds)}</tr></table>'
+
+
 def col(inner, rule=True):
     """Unboxed column: hairline on top, content below."""
     bt = f"border-top:1px solid {HAIR};" if rule else ""
@@ -82,14 +89,13 @@ def cta(c, eyebrow_text, headline, text, buttons):
 
 
 def cio_tile():
-    """One block: 2/3 text, 1/3 face."""
+    """One block: photo bleeds to the left, top and bottom edges of the block; text on the right."""
     text = (eyb("From the CIO") + title("Anshul Sharma", 22, 12) + t("Chief Investment Officer, Savvy Wealth", 14, 20, GOLD, 400, 2) +
-            para("Anshul leads Savvy&rsquo;s investment strategy, portfolio design, and platform innovation. Before joining Savvy, he spent nearly two decades at Bank of America, including as Head of Alternative Investment Strategy.", 14, 14))
-    img = f'<img src="./assets/anshul-sharma.png" width="152" height="152" alt="Anshul Sharma" style="display:block;width:100%;max-width:152px;height:auto;border-radius:{R}px;margin-left:auto;">'
-    inner = (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;"><tr>'
-             f'<td class="stack" width="62%" valign="middle" style="width:62%;padding-right:24px;">{text}</td>'
-             f'<td class="stack" width="38%" valign="middle" style="width:38%;">{img}</td></tr></table>')
-    return tile(inner, ECRU, "36px")
+            para("Anshul leads Savvy&rsquo;s investment strategy, portfolio design, and platform innovation. Before joining Savvy, he spent nearly two decades at Bank of America, including as Head of Alternative Investment Strategy.", 14, 12))
+    img = f'<img src="./assets/anshul-portrait.jpg" width="180" height="260" alt="Anshul Sharma" style="display:block;width:180px;height:260px;border-radius:{R}px 0 0 {R}px;">'
+    return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;"><tr>'
+            f'<td width="180" valign="top" bgcolor="{ECRU}" style="width:180px;background:{ECRU};border-radius:{R}px 0 0 {R}px;padding:0;line-height:0;font-size:0;">{img}</td>'
+            f'<td valign="middle" bgcolor="{ECRU}" style="background:{ECRU};border-radius:0 {R}px {R}px 0;padding:28px 32px 28px 32px;">{text}</td></tr></table>')
 
 
 def sign_off(): return t("[Sign-off pending approval],<br>The SWIM team", 16, 25, INK)
@@ -123,6 +129,7 @@ def head(n, subject, preheader):
     .px {{ padding-left:20px !important; padding-right:20px !important; }}
     .hpx {{ padding-left:24px !important; padding-right:24px !important; }}
     .stack {{ display:block !important; width:100% !important; box-sizing:border-box; padding-bottom:12px; }}
+    .tilecell {{ padding-bottom:28px !important; margin-bottom:12px; }}
     .gap {{ display:none !important; }}
     .h1 {{ font-size:34px !important; line-height:36px !important; }}
   }}
@@ -146,7 +153,7 @@ def header(c, eyebrow_text, h1_html, sub, alt):
     D = c.D
     return f"""
     <!-- HEADER (native text on {D}) + full-bleed image -->
-    <tr><td class="hpx" bgcolor="{D}" style="background:{D};padding:40px 40px 36px;">
+    <tr><td class="hpx" bgcolor="{D}" style="background:{D};padding:40px 40px 56px;">
       <img src="./assets/savvy-wordmark-white.png" width="92" alt="Savvy" style="width:92px;height:auto;">
       <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:48px;border-collapse:separate;"><tr><td style="border:1px solid #C7BCA1;border-radius:999px;padding:7px 14px;font-family:{SANS};font-size:10px;line-height:11px;letter-spacing:0.08em;text-transform:uppercase;color:#C7BCA1;">{eyebrow_text}</td></tr></table>
       <h1 class="h1" style="margin:20px 0 0;font-family:{SANS};font-weight:300;font-size:42px;line-height:44px;letter-spacing:-0.04em;color:#FFFFFF;">{h1_html}</h1>
@@ -219,25 +226,28 @@ hdr = header(c, "Savvy Investment Management", f"Meet {bold('SWIM')}", "Day-to-d
              "Advisors and the SWIM team working side by side in the Savvy office.")
 mid = intro(["SWIM, Savvy Wealth Investment Management, is Savvy&rsquo;s in-house investment management offering. It brings CIO-designed, tax-aware portfolios and ongoing management to your clients. With a well-rounded range of investment solutions, you can manage all of your clients&rsquo; accounts in one place.",
              "You choose which clients to enroll, and when. Your clients stay your clients while we handle the portfolio work behind the scenes."])
-points = three_cols([("clock", "Time back for what matters", "The SWIM team handles day-to-day investment management for the clients you enroll. That gives you hours back for planning conversations, new relationships, and growing your practice."),
-                     ("globe", "Strategies that fit your clients&rsquo; goals", "Your clients get access to investment strategies matched to their financial goals, designed by our CIO and managed on an ongoing basis."),
-                     ("circles", "One place, full picture", "All of your clients&rsquo; accounts stay in one place, so you can see and manage the whole practice together. You stay in the driver&rsquo;s seat of every client relationship.")])
-
-
 def who_row(label, you):
-    chip = (f'<span style="display:inline-block;padding:4px 10px;border-radius:4px;background:{c.D};color:#FFFFFF;font-size:12px;line-height:14px;font-weight:500;">You</span>' if you
-            else f'<span style="display:inline-block;padding:3px 9px;border-radius:4px;border:1px solid {c.D};color:{c.D};font-size:12px;line-height:14px;font-weight:500;">SWIM team</span>')
-    return (f'<tr><td style="padding:14px 0;border-top:1px solid {HAIR};font-size:16px;line-height:20px;color:{INK};">{label}</td>'
+    chip = (f'<span style="display:inline-block;padding:4px 9px;border-radius:4px;background:{c.D};color:#FFFFFF;font-size:11px;line-height:14px;font-weight:500;white-space:nowrap;">You</span>' if you
+            else f'<span style="display:inline-block;padding:3px 8px;border-radius:4px;border:1px solid {c.D};color:{c.D};font-size:11px;line-height:14px;font-weight:500;white-space:nowrap;">SWIM team</span>')
+    return (f'<tr><td style="padding:14px 0;border-top:1px solid {HAIR};font-size:14px;line-height:18px;color:{INK};padding-right:8px;">{label}</td>'
             f'<td align="right" style="padding:11px 0;border-top:1px solid {HAIR};">{chip}</td></tr>')
 
 
-who = tile(eyb("Who handles what") + t("You keep the relationship. We take the portfolio work.", 24, 30, INK, 300, 12, "letter-spacing:-0.02em;") +
-           f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px;font-family:{SANS};">' +
-           "".join(who_row(l, y) for l, y in [("Client conversations", 1), ("Planning", 1), ("New relationships", 1), ("Portfolio management", 0), ("Ongoing management", 0)]) +
-           f'</table><div style="margin-top:12px;font-family:{SANS};font-size:12px;line-height:16px;color:{MUTED};">Illustrative</div>', ECRU)
+who = (eyb("Who handles what") +
+       f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:14px;font-family:{SANS};">' +
+       "".join(who_row(l, y) for l, y in [("Client conversations", 1), ("Planning", 1), ("New relationships", 1), ("Portfolio management", 0), ("Ongoing management", 0)]) +
+       f'</table><div style="margin-top:12px;font-family:{SANS};font-size:12px;line-height:16px;color:{MUTED};">Illustrative</div>')
+
+
+def pt(icon_name, ti, tx): return icon(icon_name, "g", 36, 16) + title(ti, 19) + para(tx, 15, 10)
+
+
+grid1 = (tiles_row([pt("clock", "Time back for what matters", "The SWIM team handles day-to-day investment management for the clients you enroll. That gives you hours back for planning conversations, new relationships, and growing your practice."),
+                    pt("globe", "Strategies that fit your clients&rsquo; goals", "Your clients get access to investment strategies matched to their financial goals, designed by our CIO and managed on an ongoing basis.")]) + spacer(16) +
+         tiles_row([pt("circles", "One place, full picture", "All of your clients&rsquo; accounts stay in one place, so you can see and manage the whole practice together. You stay in the driver&rsquo;s seat of every client relationship."), who]))
 cta1 = cta(c, "How to get started", "See how our CIO approaches investing", "See which strategies could fit your clients. Take a look whenever you have a few minutes, and you choose when to enroll.",
            [("Explore investment research", "white"), ("Learn about our strategies", "outline-w")])
-mid += body_area([points, who, cta1, cio_tile()])
+mid += body_area([grid1, cta1, cio_tile()])
 finish(1, "Day-to-day investment management, so you can focus on clients", "SWIM is Savvy's in-house investment management. You choose which clients to enroll, and when.", hdr, mid, CHOOSE)
 
 # ---- 2 ----------------------------------------------------------------------------------------
