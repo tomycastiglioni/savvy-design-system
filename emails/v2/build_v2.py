@@ -27,7 +27,7 @@ def t(text, size, lh, color=INK, weight=400, mt=0, extra=""):
 def eyb(text, color=GOLD, mt=0): return t(text, 11, 12, color, 400, mt, "letter-spacing:0.08em;text-transform:uppercase;")
 def title(text, size=20, mt=0, color=INK): return t(text, size, size + 6, color, 500, mt, "letter-spacing:-0.01em;")
 def para(text, size=15, mt=8, color=BODY): return t(text, size, int(size * 1.6), color, 400, mt)
-def bold(text): return f'<span style="font-weight:500;">{text}</span>'
+def bold(text): return text   # no bold in headlines: one weight (Light) throughout
 
 
 def icon(name, color="g", size=40, mb=18):
