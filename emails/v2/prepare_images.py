@@ -35,7 +35,7 @@ def crop_banner(num, yfrac, color, xfrac=0.5, zoom=1.0):
     cw = w / zoom; ch = cw * H / W
     x0 = (w - cw) * xfrac; y0 = (h - ch) * yfrac
     out = im.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W, H), Image.LANCZOS)
-    return fade_top(out, color)
+    return out   # no gradient on the image: the photo meets the header color with a clean edge
 
 
 def circle_crop(im, size):
