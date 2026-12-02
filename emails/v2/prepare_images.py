@@ -72,17 +72,13 @@ save(4, crop_banner(11, 0.30, COL[4]))
 save(5, crop_banner(57, 0.3, COL[5], xfrac=0.0, zoom=1.3))
 save(6, crop_banner(66, 0.08, COL[6]))
 
-# 2: CIO in the middle, two team members at the sides (library portraits stand in until SWIM team photos exist)
-cio = Image.open(os.path.join(HERE, "..", "assets", "anshul-sharma.png")).convert("RGB")
-p13 = photo(13); p07 = photo(7)
-f13 = face_square(p13, 700, 740, 640); f07 = face_square(p07, 960, 560, 560)
+# 2: CIO in the middle, the four SWIM team members around (real portraits), very subtle circle motif
+tm = [Image.open(os.path.join(A, f"swim-team-{i}.png")).convert("RGB") for i in (1, 2, 3, 4)]
+cio = Image.open(os.path.join(A, "swim-cio.png")).convert("RGB")
 save(2, composite(COL[2],
-    [(f07, 250, 250, 210), (f13, 950, 250, 210), (cio, 600, 215, 300)],
-    [(600, 215, 205, "#C7BCA1", .55), (600, 215, 265, "#C7BCA1", .3), (250, 250, 140, "#C7BCA1", .4), (950, 250, 140, "#C7BCA1", .4), (60, 380, 120, "#C7BCA1", .25), (1140, 60, 130, "#C7BCA1", .25)]))
+    [(tm[0], 170, 250, 150), (tm[1], 390, 215, 180), (cio, 600, 200, 240), (tm[2], 810, 215, 180), (tm[3], 1030, 250, 150)],
+    [(600, 200, 190, "#C7BCA1", .22), (1130, 80, 150, "#C7BCA1", .12)]))
 
-# 3: three Savvy advisors
-adv = [Image.open(os.path.join(HERE, "..", "assets", f"advisor-{n}.png")).convert("RGB") for n in ("ed-wildermuth", "derek-williams", "steven-harp")]
-save(3, composite(COL[3],
-    [(adv[0], 330, 230, 230), (adv[1], 600, 210, 270), (adv[2], 870, 230, 230)],
-    [(600, 210, 170, "#C7BCA1", .6), (600, 210, 230, "#C7BCA1", .3), (330, 230, 140, "#C7BCA1", .4), (870, 230, 140, "#C7BCA1", .4), (1150, 380, 120, "#C7BCA1", .25), (50, 60, 110, "#C7BCA1", .25)]))
+# 3: an advisor working (library photo)
+save(3, crop_banner(7, 0.35, COL[3]))
 print("ok")
