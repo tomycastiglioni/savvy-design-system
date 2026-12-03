@@ -203,9 +203,9 @@ export const CommercialPlan: React.FC = () => (
 // follow-up" and the button just changes in place (colour, icon and text) to
 // "Follow-up sent."; then a check fills the screen. ———
 // Laid out so the button sits where the subject's thumb lands in the live
-// shot (its centre ~72% down the screen): rows a little tighter, and the
+// shot (its centre ~76% down the screen), with the
 // "Sent to" line under the button instead of over it.
-const RL = { pill: 98, title: 132, decisions: 206, decisionsCard: 226, row: 48, next: 392, nextCard: 412, button: 536 };
+const RL = { pill: 98, title: 132, decisions: 206, decisionsCard: 226, row: 52, next: 404, nextCard: 424, button: 566 };
 export const RECAP_T = { pill: 0.1, title: 0.2, decisions: 0.38, points: [0.5, 0.62, 0.74], next: 0.88, steps: [0.98, 1.1], button: 1.25, press: 2.6, check: 3.75, end: 6.5 };
 const TAP_FADE = 0.24; // s, the button's colour change (the old label out, then the new one in)
 const RecapScreen: React.FC<{ readonly t: number }> = ({ t }) => {
