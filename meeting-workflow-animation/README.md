@@ -221,9 +221,12 @@ of `MobileCommercialOptions` is one option (`--frame=0` … `11`); the boards
 show each screen's options side by side. `MobileCommercial-meeting`,
 `-plan` and `-recap` are the chosen ones animated (`Animated.tsx`, 60 fps,
 with the MobilePrep UI sounds): 1A builds in; 2A builds in, then "What if I
-retire 5 years later?" appears and the plan redraws for retiring at 70
-(94% → 99%), untouched (the projection only ever rises: about 7% a year to
-retirement, then about 1.2%; retiring at 70 climbs higher); on 3 the recap
+retire 5 years later?" appears, the retirement-age slider moves to 70 on its
+own and the projection climbs higher over the current plan, dashed ($4.2M →
+$5.1M at 95, 94% → 99%), untouched. Its card is the web's "Retirement plan"
+presentation at phone size (`WhatIfChart` and `WhatIfSlider` in `Screens.tsx`,
+after `src/launch30/components/Chart.tsx`): the climbing curve with its soft
+area and end tag, and the Contributions / Retirement age sliders under it; on 3 the recap
 builds in, the subject taps "Send follow-up" (no finger, as in a recording) and
 the button changes in place, colour, icon and text, to "Follow-up sent."; then
 a check fills the screen. Each holds at the end for the edit. `scripts/mobile-commercial-export.sh`

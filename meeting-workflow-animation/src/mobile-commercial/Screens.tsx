@@ -213,6 +213,117 @@ export const MeetingC: React.FC = () => (
 
 // ——— Screen 2 · the plan ———
 
+// The commercial's projection, drawn like the web's "Retirement plan"
+// presentation (src/launch30/components/Chart.tsx, the Meet UI in the email
+// and on the website) at phone size: one curve that only climbs, a soft green
+// area under it, three faint gridlines, the dot riding its tip and the end
+// value in a green tag. `growth` bends it up; `ghost` dashes the current plan
+// under a what-if (faded by `ghostOpacity`); `build` draws it in.
+export const WhatIfChart: React.FC<{
+  readonly w: number;
+  readonly h: number;
+  readonly growth: number;
+  readonly ghost?: number;
+  readonly ghostOpacity?: number;
+  readonly endLabel: string;
+  readonly build?: number;
+  readonly from?: string;
+  readonly to?: string;
+}> = ({ w, h, growth, ghost, ghostOpacity = 0, endLabel, build = 1, from = "Today", to = "Age 95" }) => {
+  const uid = useId().replace(/:/g, "");
+  const TAG = { w: 54, h: 24 };
+  const pad = { l: 4, r: 10 + TAG.w, t: 14, b: 24 };
+  const pw = w - pad.l - pad.r;
+  const ph = h - pad.t - pad.b;
+  const curve = (g: number) =>
+    Array.from({ length: 61 }, (_, i) => {
+      const t = i / 60;
+      const v = 0.22 + 0.62 * g * t ** 1.6;
+      return [pad.l + t * pw, pad.t + ph * (1 - Math.min(v, 1))] as const;
+    });
+  const path = (g: number) =>
+    curve(g)
+      .map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`)
+      .join(" ");
+  const pts = curve(growth);
+  const tip = pts[Math.round(build * (pts.length - 1))];
+  const [ex, ey] = pts[pts.length - 1];
+  const tag = Math.min(1, Math.max(0, (build - 0.85) / 0.15));
+  return (
+    <svg width={w} height={h} style={{ display: "block", overflow: "visible", fontFamily: "DM Sans" }}>
+      <defs>
+        <linearGradient id={`wf-area-${uid}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={C.green} stopOpacity={0.2} />
+          <stop offset="1" stopColor={C.green} stopOpacity={0} />
+        </linearGradient>
+        <clipPath id={`wf-draw-${uid}`}>
+          <rect x={0} y={-20} width={pad.l + pw * build + 4} height={h + 40} />
+        </clipPath>
+      </defs>
+      {[0, 1, 2].map((i) => (
+        <line key={i} x1={pad.l} x2={pad.l + pw} y1={pad.t + (ph * i) / 3} y2={pad.t + (ph * i) / 3} stroke="#EEF0F3" strokeWidth={1} />
+      ))}
+      <line x1={pad.l} x2={pad.l + pw} y1={pad.t + ph} y2={pad.t + ph} stroke="#DDE1E6" strokeWidth={1} />
+      {ghost !== undefined && ghostOpacity > 0 ? (
+        <path d={path(ghost)} fill="none" stroke={C.green} strokeOpacity={0.4 * ghostOpacity} strokeWidth={1.8} strokeDasharray="5 5" />
+      ) : null}
+      {build > 0 ? (
+        <g clipPath={build < 1 ? `url(#wf-draw-${uid})` : undefined}>
+          <path d={`${path(growth)} L${ex} ${pad.t + ph} L${pad.l} ${pad.t + ph} Z`} fill={`url(#wf-area-${uid})`} />
+          <path d={path(growth)} fill="none" stroke={C.green} strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+      ) : null}
+      {build > 0 ? <circle cx={tip[0]} cy={tip[1]} r={5} fill={C.white} stroke={C.green} strokeWidth={2.5} /> : null}
+      {tag > 0 ? (
+        <g transform={`translate(${ex + 9}, ${ey - TAG.h / 2})`} opacity={tag}>
+          <rect width={TAG.w} height={TAG.h} rx={7} fill={C.green} />
+          <text x={TAG.w / 2} y={16.5} textAnchor="middle" fontSize={12.5} fontWeight={600} fill={C.white}>
+            {endLabel}
+          </text>
+        </g>
+      ) : null}
+      <g fontSize={11} fill={C.faint}>
+        <text x={pad.l} y={h - 4}>
+          {from}
+        </text>
+        <text x={pad.l + pw} y={h - 4} textAnchor="end">
+          {to}
+        </text>
+      </g>
+    </svg>
+  );
+};
+
+// A what-if slider, as on the web presentation: the label, its value (picked
+// out in green while `hot`), the track and its knob at `p` (0–1).
+export const WhatIfSlider: React.FC<{ readonly label: string; readonly value: string; readonly p: number; readonly hot?: number; readonly w: number }> = ({ label, value, p, hot = 0, w }) => (
+  <div style={{ width: w }}>
+    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 13, color: C.ink }}>
+      <span style={{ fontWeight: 500, whiteSpace: "nowrap" }}>{label}</span>
+      <span style={{ fontWeight: 700, padding: "1px 6px", marginRight: -6, borderRadius: 5, background: `rgba(229, 244, 235, ${hot})`, color: hot > 0.5 ? C.green : C.ink }}>{value}</span>
+    </div>
+    <div style={{ position: "relative", height: 4, borderRadius: 2, background: "#E5E7EB", marginTop: 13 }}>
+      <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${p * 100}%`, borderRadius: 2, background: C.green }} />
+      <div
+        style={{
+          position: "absolute",
+          left: `${p * 100}%`,
+          top: 2,
+          width: 17,
+          height: 17,
+          translate: "-50% -50%",
+          borderRadius: "50%",
+          background: C.white,
+          border: `2.5px solid ${C.green}`,
+          boxSizing: "border-box",
+          boxShadow: `0 0 0 ${5 * hot}px rgba(23, 82, 66, 0.15)`,
+        }}
+      />
+    </div>
+  </div>
+);
+
+
 // Dave's projection: assets grow to retirement at 65 (about 7% a year with
 // his contributions), then keep growing more slowly (about 1.2% a year after
 // withdrawals) all the way to 95, so the line only ever goes up; a band of

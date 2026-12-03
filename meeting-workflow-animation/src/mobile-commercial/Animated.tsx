@@ -7,7 +7,7 @@ import { Card, Label } from "../mobile-household/components";
 import { HomeIndicator, StatusBar } from "../mobile-prep/components/SystemUI";
 import { BUTTON_BG, C, FONT, H, PAD, SCALE, W } from "../mobile-prep/layout";
 import { AGENDA, CLOCK, MEETING, PLAN, RECAP } from "./content";
-import { Avatar, Button, LATER, Nav, Pill, PlanChart, Recorded, SUMMARY_ROWS, Tick, Tile } from "./Screens";
+import { Avatar, Button, LATER, Nav, Pill, Recorded, SUMMARY_ROWS, Tick, Tile, WhatIfChart, WhatIfSlider } from "./Screens";
 import { CommercialNotification, NOTIFY_T } from "./LockScreen";
 
 // The commercial's three phone screens, animated (1080×2348, 60 fps, a 3×
@@ -112,15 +112,27 @@ export const CommercialMeeting: React.FC = () => (
 );
 
 // ——— 2 · The plan (2A with the what-if): builds in; then "What if I retire 5
-// years later?" appears on its own, the scenario draws over the plan and the
-// result moves. Nobody touches it. ———
-export const PLAN_T = { head: 0.12, chart: 0.3, build: [0.5, 1.5] as const, result: 1.35, ask: 2.3, change: 2.65, scenario: [2.85, 3.85] as const, count: [2.95, 3.65] as const, up: 3.65, end: 6.5 };
+// years later?" appears on its own, the retirement-age slider moves to 70 by
+// itself, the projection climbs higher over the current plan (dashed) and the
+// result moves. Nobody touches it. The card is the web's "Retirement plan"
+// presentation at phone size: the climbing projection, its end value, and the
+// what-if sliders under it. ———
+export const PLAN_T = { head: 0.12, chart: 0.3, build: [0.5, 1.5] as const, sliders: 1.2, result: 1.35, ask: 2.3, slide: [2.6, 3.3] as const, scenario: [2.85, 3.85] as const, count: [2.95, 3.65] as const, up: 3.65, end: 6.5 };
 const SCENARIO_RESULT = 99;
+const GROWTH = { plan: 0.95, later: 1.18 };
+const AT_95 = { plan: 4.2, later: 5.1 }; // $M, the end tag
+const CARD = { left: PAD - 4, top: 172, w: W - 2 * (PAD - 4), pad: 18 };
+const INNER = CARD.w - 2 * CARD.pad;
+const SLIDER = { gap: 26, w: (INNER - 26) / 2 };
+const AGE_KNOB = { from: 0.5, to: 0.64 }; // 65 → 70
 const PlanScreen: React.FC<{ readonly t: number }> = ({ t }) => {
   const T = PLAN_T;
   const scenario = ramp(t, ...T.scenario, Easing.inOut(Easing.cubic));
+  const slide = ramp(t, ...T.slide, Easing.inOut(Easing.cubic));
   const value = Math.round(PLAN.result + (SCENARIO_RESULT - PLAN.result) * ramp(t, ...T.count, Easing.inOut(Easing.quad)));
   const moved = t >= T.scenario[0];
+  const hot = ramp(t, T.slide[0] - 0.1, T.slide[0] + 0.15) * (1 - ramp(t, T.up + 0.6, T.up + 1));
+  const age = Math.round(PLAN.retireAt + LATER * slide);
   return (
     <AbsoluteFill style={{ background: C.panel }}>
       <Nav label={MEETING.client} />
@@ -135,23 +147,33 @@ const PlanScreen: React.FC<{ readonly t: number }> = ({ t }) => {
           <CircleCheck size={14} strokeWidth={2.4} /> On track
         </Pill>
       </div>
-      <Card style={{ position: "absolute", left: PAD - 4, right: PAD - 4, top: 172, height: 292, padding: "18px 18px 12px", boxSizing: "border-box", ...rise(t, T.chart, 16, 0.5) }}>
+      <Card style={{ position: "absolute", left: CARD.left, width: CARD.w, top: CARD.top, padding: `${CARD.pad}px ${CARD.pad}px 20px`, boxSizing: "border-box", ...rise(t, T.chart, 16, 0.5) }}>
         <Label>Projected assets</Label>
-        <div style={{ marginTop: 14 }}>
-          <PlanChart w={W - 2 * PAD - 28} h={222} build={ramp(t, ...T.build, Easing.inOut(Easing.cubic))} scenario={scenario} />
+        <div style={{ marginTop: 12 }}>
+          <WhatIfChart
+            w={INNER}
+            h={176}
+            growth={GROWTH.plan + (GROWTH.later - GROWTH.plan) * scenario}
+            ghost={GROWTH.plan}
+            ghostOpacity={Math.min(1, scenario * 4)}
+            endLabel={`$${(AT_95.plan + (AT_95.later - AT_95.plan) * scenario).toFixed(1)}M`}
+            build={ramp(t, ...T.build, Easing.inOut(Easing.cubic))}
+          />
+        </div>
+        <div style={{ height: 1, background: C.borderSoft, margin: "16px 0 16px", opacity: ramp(t, T.sliders, T.sliders + 0.45) }} />
+        <div style={{ display: "flex", gap: SLIDER.gap, ...rise(t, T.sliders, 8) }}>
+          <WhatIfSlider label="Contributions" value="$50K" p={0.5} w={SLIDER.w} />
+          <WhatIfSlider label="Retirement age" value={`${age}`} p={AGE_KNOB.from + (AGE_KNOB.to - AGE_KNOB.from) * slide} hot={hot} w={SLIDER.w} />
         </div>
       </Card>
       {/* the what-if, as the client asks it */}
-      <div style={{ position: "absolute", left: PAD - 2, right: PAD - 2, top: 478, display: "flex", alignItems: "center", gap: 10, ...rise(t, T.ask, 12) }}>
+      <div style={{ position: "absolute", left: PAD - 2, right: PAD - 2, top: 516, display: "flex", alignItems: "center", gap: 10, ...rise(t, T.ask, 12) }}>
         <Avatar initials={MEETING.initials} />
         <div style={{ padding: "10px 14px", borderRadius: "6px 18px 18px 18px", background: C.white, boxShadow: "0 1px 2px rgba(16,24,40,0.05), 0 8px 20px -12px rgba(16,24,40,0.2)", fontSize: 16, fontWeight: 600, color: C.ink, whiteSpace: "nowrap" }}>
           What if I retire {LATER} years later?
         </div>
       </div>
-      <Pill style={{ position: "absolute", left: PAD + 38, top: 528, ...pop(t, T.change) }}>
-        Retirement age {PLAN.retireAt} → {PLAN.retireAt + LATER}
-      </Pill>
-      <Card style={{ position: "absolute", left: PAD - 4, right: PAD - 4, top: 572, height: 140, padding: "20px 22px", boxSizing: "border-box", ...rise(t, T.result, 14) }}>
+      <Card style={{ position: "absolute", left: PAD - 4, right: PAD - 4, top: 578, height: 140, padding: "20px 22px", boxSizing: "border-box", ...rise(t, T.result, 14) }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <span style={{ fontSize: 60, fontWeight: 700, letterSpacing: "-0.03em", color: C.green, lineHeight: 1 }}>{value}%</span>
           <Pill style={{ ...pop(t, T.up) }}>+{SCENARIO_RESULT - PLAN.result} pts</Pill>
@@ -168,7 +190,7 @@ export const CommercialPlan: React.FC = () => (
   <PhoneVideo
     time={CLOCK.plan}
     cues={[
-      ...plucks([PLAN_T.result, PLAN_T.ask, PLAN_T.change]),
+      ...plucks([PLAN_T.result, PLAN_T.ask, PLAN_T.slide[0]]),
       { src: "launch/whoosh", at: PLAN_T.scenario[0] - 0.1, volume: 0.07, dur: 1.0 },
       { src: "mobile-prep/ready", at: PLAN_T.up - 0.08, volume: 0.18, dur: 1.04 },
     ]}
