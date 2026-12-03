@@ -2,7 +2,7 @@ import "../mobile-prep/fonts";
 import { Audio } from "@remotion/media";
 import { CircleCheck, Clock, MapPin, Send } from "lucide-react";
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, interpolate, interpolateColors, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Card, Label } from "../mobile-household/components";
 import { HomeIndicator, StatusBar } from "../mobile-prep/components/SystemUI";
 import { BUTTON_BG, C, FONT, H, PAD, SCALE, W } from "../mobile-prep/layout";
@@ -13,7 +13,7 @@ import { CommercialNotification, NOTIFY_T } from "./LockScreen";
 // The commercial's three phone screens, animated (1080×2348, 60 fps, a 3×
 // iPhone screen recording like the earlier mobile videos): 1A and 2A only
 // build in, nobody touches them; on 3 the subject taps "Send follow-up"
-// (shown as the button's press, no finger, as in a real recording). Each holds
+// (shown only by the button changing, no finger, as in a real recording). Each holds
 // at the end so the edit can trim it.
 
 const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -29,7 +29,6 @@ const pop = (t: number, at: number): React.CSSProperties => {
   const p = ramp(t, at, at + 0.35, Easing.out(Easing.back(2.2)));
   return { opacity: ramp(t, at, at + 0.12), scale: 0.6 + 0.4 * p };
 };
-const press = (t: number, at: number) => interpolate(t, [at, at + 0.06, at + 0.2], [0, 1, 0], CLAMP);
 
 // The phone: a screen in points, the status bar, the sounds.
 type Cue = { readonly src: string; readonly at: number; readonly volume: number; readonly dur: number };
@@ -179,12 +178,13 @@ export const CommercialPlan: React.FC = () => (
 );
 
 // ——— 3 · The follow-up: the recap builds in; the subject taps "Send
-// follow-up"; it turns to "Follow-up sent."; then a check fills the screen. ———
-export const RECAP_T = { pill: 0.1, title: 0.2, decisions: 0.38, points: [0.5, 0.62, 0.74], next: 0.88, steps: [0.98, 1.1], button: 1.25, press: 2.6, sent: 2.7, check: 3.75, end: 6.5 };
+// follow-up" and the button just changes in place (colour, icon and text) to
+// "Follow-up sent."; then a check fills the screen. ———
+export const RECAP_T = { pill: 0.1, title: 0.2, decisions: 0.38, points: [0.5, 0.62, 0.74], next: 0.88, steps: [0.98, 1.1], button: 1.25, press: 2.6, check: 3.75, end: 6.5 };
+const TAP_FADE = 0.24; // s, the button's colour change (the old label out, then the new one in)
 const RecapScreen: React.FC<{ readonly t: number }> = ({ t }) => {
   const T = RECAP_T;
-  const down = press(t, T.press);
-  const sent = ramp(t, T.sent, T.sent + 0.25);
+  const sent = ramp(t, T.press, T.press + TAP_FADE, Easing.inOut(Easing.quad));
   const leave = ramp(t, T.check, T.check + 0.4, Easing.inOut(Easing.cubic));
   const done = ramp(t, T.check + 0.28, T.check + 0.65); // once the recap has mostly gone
   const draw = ramp(t, T.check + 0.35, T.check + 0.8, Easing.inOut(Easing.cubic));
@@ -219,17 +219,17 @@ const RecapScreen: React.FC<{ readonly t: number }> = ({ t }) => {
           ))}
         </Card>
         <div style={{ position: "absolute", left: 0, right: 0, top: 640, textAlign: "center", fontSize: 13.5, color: C.muted, opacity: sent }}>{RECAP.sentTo}</div>
-        <div style={{ ...rise(t, T.button, 14), scale: 1 - 0.035 * down, filter: down > 0 ? `brightness(${1 - 0.18 * down})` : undefined }}>
-          <Button top={668} done={sent > 0.5}>
-            {sent > 0.5 ? (
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 8, scale: 0.92 + 0.08 * sent }}>
+        {/* the tap: the button stays put; only its colours, icon and text change */}
+        <div style={rise(t, T.button, 14)}>
+          <Button top={668} style={{ background: interpolateColors(sent, [0, 1], [BUTTON_BG, C.green50]), color: interpolateColors(sent, [0, 1], [C.white, C.green]) }}>
+            <span style={{ display: "grid", justifyItems: "center", alignItems: "center" }}>
+              <span style={{ gridArea: "1 / 1", display: "inline-flex", alignItems: "center", gap: 8, opacity: interpolate(sent, [0, 0.45], [1, 0], CLAMP) }}>
+                <Send size={17} strokeWidth={2.2} /> {RECAP.send}
+              </span>
+              <span style={{ gridArea: "1 / 1", display: "inline-flex", alignItems: "center", gap: 8, opacity: interpolate(sent, [0.55, 1], [0, 1], CLAMP) }}>
                 <CircleCheck size={19} strokeWidth={2.3} /> {RECAP.sent}
               </span>
-            ) : (
-              <>
-                <Send size={17} strokeWidth={2.2} /> {RECAP.send}
-              </>
-            )}
+            </span>
           </Button>
         </div>
       </div>
@@ -256,7 +256,7 @@ export const CommercialRecap: React.FC = () => (
     cues={[
       ...plucks([...RECAP_T.points, RECAP_T.button]),
       { src: "launch/click", at: RECAP_T.press - 0.02, volume: 0.35, dur: 0.15 },
-      { src: "mobile-prep/ready", at: RECAP_T.sent - 0.04, volume: 0.24, dur: 1.04 },
+      { src: "mobile-prep/ready", at: RECAP_T.press + 0.06, volume: 0.24, dur: 1.04 },
       { src: "launch/success", at: RECAP_T.check + 0.3, volume: 0.1, dur: 1.6 },
     ]}
   >

@@ -24,7 +24,7 @@ export const Tile: React.FC<{ readonly kind: keyof typeof TILE; readonly size?: 
   <div style={{ width: size, height: size, borderRadius: size * 0.29, background: TILE[kind].bg, color: TILE[kind].fg, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>{children}</div>
 );
 
-export const Button: React.FC<{ readonly top: number; readonly children: React.ReactNode; readonly done?: boolean }> = ({ top, children, done = false }) => (
+export const Button: React.FC<{ readonly top: number; readonly children: React.ReactNode; readonly done?: boolean; readonly style?: React.CSSProperties }> = ({ top, children, done = false, style }) => (
   <div
     style={{
       position: "absolute",
@@ -41,6 +41,7 @@ export const Button: React.FC<{ readonly top: number; readonly children: React.R
       alignItems: "center",
       justifyContent: "center",
       gap: 8,
+      ...style,
     }}
   >
     {children}
@@ -212,11 +213,13 @@ export const MeetingC: React.FC = () => (
 
 // ——— Screen 2 · the plan ———
 
-// Dave's projection: assets grow to retirement at 65, hold through his
-// seventies and taper gently, still well funded at 95; a band of likely
-// outcomes around it. `build` draws it in.
-// `scenario` (0–1) draws the what-if of retiring 5 years later (at 70) over it,
-// the current plan turning to a dashed line.
+// Dave's projection: assets grow to retirement at 65 (about 7% a year with
+// his contributions), then keep growing more slowly (about 1.2% a year after
+// withdrawals) all the way to 95, so the line only ever goes up; a band of
+// likely outcomes around it. `build` draws it in.
+// `scenario` (0–1) draws the what-if of retiring 5 years later (at 70) over it:
+// five more years of the faster growth, so it climbs higher; the current plan
+// turns to a dashed line.
 export const LATER = 5;
 export const PlanChart: React.FC<{ readonly w: number; readonly h: number; readonly build?: number; readonly dark?: boolean; readonly labels?: boolean; readonly scenario?: number }> = ({
   w,
@@ -228,13 +231,14 @@ export const PlanChart: React.FC<{ readonly w: number; readonly h: number; reado
 }) => {
   const uid = useId().replace(/:/g, "");
   const [a0, a1, ret] = [58, 95, PLAN.retireAt];
-  const v = (a: number) => (a <= ret ? 1.7 + 1.2 * ((a - a0) / (ret - a0)) ** 1.25 : 2.9 + 0.32 * Math.sin(Math.min(1, (a - ret) / 14) * Math.PI * 0.5) - 0.0016 * Math.max(0, a - 72) ** 2);
+  const [atRet, saving, retired] = [2.9, 1.07, 1.012]; // $M at 65; yearly growth before / after retiring
+  const start = atRet / saving ** (ret - a0);
+  const v = (a: number) => (a <= ret ? start * saving ** (a - a0) : atRet * retired ** (a - ret));
   const band = (a: number) => 0.06 + 0.018 * (a - a0);
   const ret2 = ret + LATER;
-  const v2 = (a: number) =>
-    a <= ret ? v(a) : a <= ret2 ? v(ret) + 0.16 * (a - ret) : v(ret) + 0.16 * LATER + 0.25 * Math.sin(Math.min(1, (a - ret2) / 14) * Math.PI * 0.5) - 0.0016 * Math.max(0, a - 77) ** 2;
+  const v2 = (a: number) => (a <= ret2 ? start * saving ** (a - a0) : start * saving ** (ret2 - a0) * retired ** (a - ret2));
   const X = (a: number) => ((a - a0) / (a1 - a0)) * w;
-  const Y = (m: number) => h - 18 - (m / 4.3) * (h - 30);
+  const Y = (m: number) => h - 18 - (m / 6) * (h - 30);
   const ages = Array.from({ length: 69 }, (_, i) => a0 + (i / 68) * (a1 - a0));
   const line = ages.map((a, i) => `${i ? "L" : "M"}${X(a).toFixed(1)} ${Y(v(a)).toFixed(1)}`).join(" ");
   const line2 = ages.map((a, i) => `${i ? "L" : "M"}${X(a).toFixed(1)} ${Y(v2(a)).toFixed(1)}`).join(" ");

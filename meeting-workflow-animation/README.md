@@ -222,9 +222,11 @@ show each screen's options side by side. `MobileCommercial-meeting`,
 `-plan` and `-recap` are the chosen ones animated (`Animated.tsx`, 60 fps,
 with the MobilePrep UI sounds): 1A builds in; 2A builds in, then "What if I
 retire 5 years later?" appears and the plan redraws for retiring at 70
-(94% → 99%), untouched; on 3 the recap builds in, "Send follow-up" is pressed
-(no finger, as in a recording), it turns to "Follow-up sent." and a check fills
-the screen. Each holds at the end for the edit. `scripts/mobile-commercial-export.sh`
+(94% → 99%), untouched (the projection only ever rises: about 7% a year to
+retirement, then about 1.2%; retiring at 70 climbs higher); on 3 the recap
+builds in, the subject taps "Send follow-up" (no finger, as in a recording) and
+the button changes in place, colour, icon and text, to "Follow-up sent."; then
+a check fills the screen. Each holds at the end for the edit. `scripts/mobile-commercial-export.sh`
 renders ProRes masters, MP4s with sound and silent MP4s.
 `MobileCommercial-notification` (`LockScreen.tsx`, 2 s) is the lock screen just
 before the follow-up: a "Savvy" / "Notification" banner rises in at 0.2 s
