@@ -71,7 +71,7 @@ const logo = build(logoG, LOGO);
 let i0 = 0, i1 = 0;
 text.forEach(g => {
   g.tIn = g.line === 0 ? T.start + (i0++) * T.stagger
-                       : T.start + 12 * T.stagger + T.lineGap + (i1++) * T.stagger;
+                       : T.start + (TEXT.filter(g => g.line === 0).length - 1) * T.stagger + T.lineGap + (i1++) * T.stagger;
 });
 const textInEnd = Math.max(...text.map(g => g.tIn)) + T.letterIn;
 const moveStart = textInEnd + T.hold;
