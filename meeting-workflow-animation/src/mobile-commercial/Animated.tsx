@@ -202,6 +202,10 @@ export const CommercialPlan: React.FC = () => (
 // ——— 3 · The follow-up: the recap builds in; the subject taps "Send
 // follow-up" and the button just changes in place (colour, icon and text) to
 // "Follow-up sent."; then a check fills the screen. ———
+// Laid out so the button sits where the subject's thumb lands in the live
+// shot (its centre ~70% down the screen): rows a little tighter, and the
+// "Sent to" line under the button instead of over it.
+const RL = { pill: 98, title: 132, decisions: 206, decisionsCard: 226, row: 46, next: 386, nextCard: 406, button: 520 };
 export const RECAP_T = { pill: 0.1, title: 0.2, decisions: 0.38, points: [0.5, 0.62, 0.74], next: 0.88, steps: [0.98, 1.1], button: 1.25, press: 2.6, check: 3.75, end: 6.5 };
 const TAP_FADE = 0.24; // s, the button's colour change (the old label out, then the new one in)
 const RecapScreen: React.FC<{ readonly t: number }> = ({ t }) => {
@@ -214,15 +218,15 @@ const RecapScreen: React.FC<{ readonly t: number }> = ({ t }) => {
     <AbsoluteFill style={{ background: C.panel }}>
       <Nav label="Today" />
       <div style={{ opacity: 1 - leave, translate: `0px ${-leave * 16}px` }}>
-        <Recorded style={{ position: "absolute", left: PAD, top: 100, ...pop(t, T.pill) }} />
-        <div style={{ position: "absolute", left: PAD, right: PAD, top: 140, ...rise(t, T.title, 10) }}>
+        <Recorded style={{ position: "absolute", left: PAD, top: RL.pill, ...pop(t, T.pill) }} />
+        <div style={{ position: "absolute", left: PAD, right: PAD, top: RL.title, ...rise(t, T.title, 10) }}>
           <div style={{ fontSize: 28, fontWeight: 600, letterSpacing: "-0.015em", color: C.ink }}>{RECAP.title}</div>
           <div style={{ fontSize: 14, color: C.muted, marginTop: 4 }}>{RECAP.sub}</div>
         </div>
-        <Label style={{ position: "absolute", left: PAD, top: 226, ...rise(t, T.decisions, 6) }}>Decisions</Label>
-        <Card style={{ position: "absolute", left: PAD - 4, right: PAD - 4, top: 248, padding: "2px 16px", ...rise(t, T.decisions, 14) }}>
+        <Label style={{ position: "absolute", left: PAD, top: RL.decisions, ...rise(t, T.decisions, 6) }}>Decisions</Label>
+        <Card style={{ position: "absolute", left: PAD - 4, right: PAD - 4, top: RL.decisionsCard, padding: "2px 16px", ...rise(t, T.decisions, 14) }}>
           {RECAP.points.map((p, i) => (
-            <div key={p} style={{ display: "flex", alignItems: "center", gap: 12, height: 54, borderTop: i ? `1px solid ${C.borderSoft}` : "none" }}>
+            <div key={p} style={{ display: "flex", alignItems: "center", gap: 12, height: RL.row, borderTop: i ? `1px solid ${C.borderSoft}` : "none" }}>
               <div style={pop(t, T.points[i])}>
                 <Tick />
               </div>
@@ -230,20 +234,20 @@ const RecapScreen: React.FC<{ readonly t: number }> = ({ t }) => {
             </div>
           ))}
         </Card>
-        <Label style={{ position: "absolute", left: PAD, top: 442, ...rise(t, T.next, 6) }}>Next steps</Label>
-        <Card style={{ position: "absolute", left: PAD - 4, right: PAD - 4, top: 464, padding: "2px 16px", ...rise(t, T.next, 14) }}>
+        <Label style={{ position: "absolute", left: PAD, top: RL.next, ...rise(t, T.next, 6) }}>Next steps</Label>
+        <Card style={{ position: "absolute", left: PAD - 4, right: PAD - 4, top: RL.nextCard, padding: "2px 16px", ...rise(t, T.next, 14) }}>
           {RECAP.next.map((st, i) => (
-            <div key={st.text} style={{ display: "flex", alignItems: "center", gap: 12, height: 54, borderTop: i ? `1px solid ${C.borderSoft}` : "none", ...rise(t, T.steps[i], 5) }}>
+            <div key={st.text} style={{ display: "flex", alignItems: "center", gap: 12, height: RL.row, borderTop: i ? `1px solid ${C.borderSoft}` : "none", ...rise(t, T.steps[i], 5) }}>
               <Avatar initials={st.initials} you={st.owner === "You"} />
               <div style={{ fontSize: 16, fontWeight: 600, color: C.ink }}>{st.text}</div>
               <div style={{ marginLeft: "auto", fontSize: 13, color: C.muted }}>{st.owner}</div>
             </div>
           ))}
         </Card>
-        <div style={{ position: "absolute", left: 0, right: 0, top: 640, textAlign: "center", fontSize: 13.5, color: C.muted, opacity: sent }}>{RECAP.sentTo}</div>
+        <div style={{ position: "absolute", left: 0, right: 0, top: RL.button + 52 + 14, textAlign: "center", fontSize: 13.5, color: C.muted, opacity: sent }}>{RECAP.sentTo}</div>
         {/* the tap: the button stays put; only its colours, icon and text change */}
         <div style={rise(t, T.button, 14)}>
-          <Button top={668} style={{ background: interpolateColors(sent, [0, 1], [BUTTON_BG, C.green50]), color: interpolateColors(sent, [0, 1], [C.white, C.green]) }}>
+          <Button top={RL.button} style={{ background: interpolateColors(sent, [0, 1], [BUTTON_BG, C.green50]), color: interpolateColors(sent, [0, 1], [C.white, C.green]) }}>
             <span style={{ display: "grid", justifyItems: "center", alignItems: "center" }}>
               <span style={{ gridArea: "1 / 1", display: "inline-flex", alignItems: "center", gap: 8, opacity: interpolate(sent, [0, 0.45], [1, 0], CLAMP) }}>
                 <Send size={17} strokeWidth={2.2} /> {RECAP.send}
