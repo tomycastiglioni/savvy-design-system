@@ -229,7 +229,7 @@ after `src/launch30/components/Chart.tsx`): the climbing curve with its soft
 area and end tag, and the Contributions / Retirement age sliders under it; on 3 the recap
 builds in, the subject taps "Send follow-up" (no finger, as in a recording) and
 the button changes in place, colour, icon and text, to "Follow-up sent."; the
-button's centre sits ~70% down the screen, where the subject's thumb lands in the
+button's centre sits ~72% down the screen, where the subject's thumb lands in the
 live shot (`RL` in `RecapScreen`), with "Sent to Dave R." under it; then
 a check fills the screen. Each holds at the end for the edit. `scripts/mobile-commercial-export.sh`
 renders ProRes masters, MP4s with sound and silent MP4s.
