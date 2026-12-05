@@ -1,0 +1,2 @@
+/* brand-tool kit · mixer.css — channel mixer */
+.tc-mixer { display: flex; flex-direction: column; gap: 12px; min-width: 0; }

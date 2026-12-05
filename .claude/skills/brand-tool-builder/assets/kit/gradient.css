@@ -1,0 +1,33 @@
+/* ==========================================================================
+   brand-tool kit · gradient.css — gradientField
+   Ported from Toolcraft (MIT, see core.js).
+   ========================================================================== */
+/* ========================================================================
+   GRADIENT
+   ======================================================================== */
+.tc-grad { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.tc-grad .gr-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; }
+.tc-grad .gr-top .fld { gap: 8px; }
+.tc-grad .gr-track { position: relative; height: 48px; margin-top: 16px; touch-action: none; cursor: crosshair; }
+.tc-grad .gr-bar { position: absolute; left: 0; right: 0; top: 16px; height: 24px; border-radius: 6px; overflow: hidden; border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent); background: var(--checker); }
+.tc-grad .gr-bar::after { content: ""; position: absolute; inset: 0; background: var(--g); }
+.tc-grad .gr-pin {
+  position: absolute; top: 4px; z-index: 10; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center;
+  padding: 0; border: 0; background: none; border-radius: 8px; cursor: grab; touch-action: none; outline: none; color: var(--muted);
+}
+.tc-grad .gr-pin:active, .tc-grad .gr-pin.dragging { cursor: grabbing; }
+.tc-grad .gr-pin .pin-box {
+  width: 22px; height: 22px; display: grid; place-items: center; border-radius: 6px; background: currentColor;
+  box-shadow: 0 4px 7px color-mix(in oklab, var(--background) 30%, transparent); transition: background-color 150ms;
+}
+.tc-grad .gr-pin .pin-sw { width: 14px; height: 14px; border-radius: 4px; box-sizing: border-box; border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent); background: linear-gradient(var(--c), var(--c)), var(--checker); }
+.tc-grad .gr-pin svg { display: block; width: 10px; height: 4px; transition: color 150ms; }
+.tc-grad .gr-pin[aria-pressed="true"] { color: var(--accent); }
+.tc-grad .gr-pin:focus-visible .pin-box { box-shadow: 0 0 0 2px var(--foreground); }
+.tc-grad .gr-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
+.tc-grad .gr-list { display: flex; flex-direction: column; gap: 2px; }
+.tc-grad .gr-row { position: relative; padding: 4px 0; }
+.tc-grad .gr-row::before { content: ""; position: absolute; inset: -1px -5px; border-radius: 7px; background: var(--sel-bg); opacity: 0; pointer-events: none; }
+.tc-grad .gr-row[data-selected="true"]::before { opacity: 1; }
+.tc-grad .gr-grid { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr) 24px; gap: 6px; align-items: center; }
+

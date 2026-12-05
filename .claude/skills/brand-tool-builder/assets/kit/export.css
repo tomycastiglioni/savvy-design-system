@@ -1,0 +1,4 @@
+/* brand-tool kit · export.css — fallback dialog contents */
+.tc-dialog .dl-note { margin: 0 0 10px; font: 400 12px/1.5 var(--font); color: var(--label-strong); }
+.tc-dialog .dl-preview { display: block; max-width: 100%; max-height: min(60vh, 520px); margin: 0 auto; object-fit: contain; border-radius: 4px; background: var(--checker); }
+.tc-dialog .dl-text { width: 100%; min-height: 200px; max-height: 50vh; font-size: 11px; }

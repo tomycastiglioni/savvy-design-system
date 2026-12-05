@@ -1,0 +1,90 @@
+/* ==========================================================================
+   brand-tool kit · color.css — colorField, colorPair, picker popover (brand swatch groups, SV, hue, opacity, Hex/RGB/HSL/HSB, eyedropper). TC.colorBoxHTML/TC.bindColorBox for reuse.
+   Ported from Toolcraft (MIT, see core.js).
+   ========================================================================== */
+/* ========================================================================
+   COLOR FIELD + PICKER
+   ======================================================================== */
+.field-box.color { display: flex; align-items: stretch; padding: 0; overflow: visible; }
+.field-box.color .sw-btn {
+  flex: none; width: 28px; height: 100%; min-height: 26px; display: grid; place-items: center; padding: 0;
+  border: 0; border-right: 1px solid var(--line); border-radius: 8px 0 0 8px; background: transparent; cursor: pointer;
+}
+.field-box.color .sw-btn:hover { background: color-mix(in oklab, var(--foreground) 5%, transparent); }
+.field-box.color .sw-btn[aria-expanded="true"] { border-right-color: color-mix(in oklab, var(--foreground) 30%, transparent); }
+.field-box.color .sw-btn:focus-visible { outline: none; box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--ring) 60%, transparent); }
+.field-box.color .sw {
+  width: 16px; height: 16px; border-radius: 3px; border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent);
+  background: var(--checker); position: relative; overflow: hidden; box-sizing: border-box;
+}
+.field-box.color .sw::after { content: ""; position: absolute; inset: 0; background: var(--c, transparent); }
+.field-box.color .hex {
+  flex: 1 1 auto; min-width: 0; padding: 0 8px; border: 0; background: transparent; color: var(--foreground);
+  font: 12px/26px var(--mono); text-transform: uppercase; outline: none;
+}
+.field-box.color .op { flex: none; width: 56px; display: flex; align-items: center; border-left: 1px solid var(--line); }
+.field-box.color .op input {
+  width: 100%; min-width: 0; padding: 0 2px 0 8px; border: 0; background: transparent; color: var(--foreground);
+  font: 12px/26px var(--mono); text-align: right; outline: none;
+}
+.field-box.color .op span { padding: 0 6px 0 2px; color: var(--muted-fg); font-size: 12px; }
+.tc-color-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+/* picker popover: 236px wide (Toolcraft w-[236px] p-0) */
+.tc-picker { width: 252px; padding: 0; overflow: hidden; }
+.tc-picker .pk-brand { padding: 10px 10px 8px; border-bottom: 1px solid color-mix(in oklab, var(--foreground) 6%, transparent); max-height: 168px; overflow: auto; scrollbar-width: thin; }
+.tc-picker .pk-group + .pk-group { margin-top: 8px; }
+.tc-picker .pk-gname { margin: 0 0 6px; font: 500 11px/14px var(--font); color: var(--label); }
+.tc-picker .pk-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+.tc-picker .pk-sw {
+  aspect-ratio: 1; width: 100%; padding: 0; border-radius: 4px; cursor: pointer; position: relative;
+  border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent); background: var(--c);
+  transition: transform 150ms ease-out;
+}
+.tc-picker .pk-sw:hover { transform: scale(1.08); }
+.tc-picker .pk-sw[aria-pressed="true"]::after { content: ""; position: absolute; inset: -3px; border: 1.5px solid var(--foreground); border-radius: 6px; }
+.tc-picker .pk-sw:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
+.tc-picker .pk-sv {
+  position: relative; width: 100%; aspect-ratio: 1; touch-action: none; cursor: crosshair; outline: none;
+  background-color: var(--hue, red);
+  background-image: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent);
+}
+.tc-picker .pk-sv::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: color-mix(in oklab, var(--foreground) 6%, transparent); }
+.tc-picker .pk-thumb {
+  position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border: 2px solid var(--foreground); border-radius: 50%;
+  box-sizing: border-box; box-shadow: 0 1px 4px rgba(0, 0, 0, .35); pointer-events: none; transition: transform 200ms ease-out;
+}
+.tc-picker .pk-sv:hover .pk-thumb, .tc-picker .pk-sv.dragging .pk-thumb { transform: scale(1.4286); }
+.tc-picker .pk-sv:focus-visible .pk-thumb { box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 70%, transparent), 0 1px 4px rgba(0,0,0,.35); }
+.tc-picker .pk-row { position: relative; height: 36px; display: flex; align-items: center; padding: 0 12px; }
+.tc-picker .pk-row + .pk-row { margin-top: -10px; }
+.tc-picker .pk-rail { position: absolute; left: 12px; right: 12px; top: 50%; height: 1px; transform: translateY(-50%); pointer-events: none; }
+.tc-picker .pk-row.hue .pk-rail { background: linear-gradient(90deg, #f00 0%, #ff0 16.67%, #0f0 33.33%, #0ff 50%, #00f 66.67%, #f0f 83.33%, #f00 100%); }
+.tc-picker .pk-row.alpha .pk-rail { height: 4px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--solid, #fff)), var(--checker); background-size: 100% 100%, 8px 8px; }
+.tc-picker .pk-row .tc-range { position: relative; background: none; }
+.tc-picker .pk-foot { display: flex; align-items: center; gap: 6px; padding: 12px 8px; border-top: 1px solid color-mix(in oklab, var(--foreground) 6%, transparent); }
+.tc-picker .pk-mode { flex: none; width: calc(3ch + 2rem); }
+.tc-picker .pk-cells { position: relative; flex: 1 1 auto; min-width: 0; height: 24px; display: flex; border: 1px solid var(--line); border-radius: 8px; background: var(--field); overflow: hidden; }
+.tc-picker .pk-cells input {
+  flex: 1 1 0; min-width: 0; height: 100%; padding: 0 4px; border: 0; border-left: 1px solid var(--line); background: transparent;
+  color: var(--foreground); font: 12px/22px var(--mono); text-align: center; outline: none;
+}
+.tc-picker .pk-cells input:first-child { border-left: 0; }
+.tc-picker .pk-cells input.hexin { text-align: left; padding: 0 8px; text-transform: uppercase; }
+.tc-picker .pk-cells input:focus { background: color-mix(in oklab, var(--foreground) 6%, transparent); }
+.tc-picker .pk-cells .pct { align-self: center; padding: 0 6px 0 0; color: var(--muted-fg); font-size: 12px; }
+.tc-picker .pk-eye { flex: none; }
+
+
+/* "Custom color…" disclosure under the brand swatches; per-colour lock */
+.tc-picker .pk-more {
+  width: 100%; height: 32px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 12px;
+  border: 0; border-bottom: 1px solid color-mix(in oklab, var(--foreground) 6%, transparent); background: none; color: var(--label-strong);
+  font: 500 11px/1 var(--font); cursor: pointer; outline: none;
+}
+.tc-picker .pk-more:hover { color: var(--foreground); background: var(--row-hover); }
+.tc-picker .pk-more:focus-visible { box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--ring) 60%, transparent); }
+.tc-picker .pk-more[aria-expanded='false'] { border-bottom: 0; }
+.tc-picker .pk-more[aria-expanded='true'] .caret { transform: rotate(180deg); }
+.tc-picker .pk-more .caret { transition: transform 200ms ease-out; }
+.tc-color .pk-lock[aria-pressed='true'] { color: var(--foreground); background: var(--btn); }

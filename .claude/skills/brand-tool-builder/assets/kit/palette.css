@@ -1,0 +1,31 @@
+/* ==========================================================================
+   brand-tool kit · palette.css — paletteField
+   Ported from Toolcraft (MIT, see core.js).
+   ========================================================================== */
+/* ========================================================================
+   COLOR PALETTE (family grid + shade rail)
+   ======================================================================== */
+.tc-pal { display: flex; justify-content: center; padding: 12px 0; }
+.tc-pal .pal-grid { display: grid; grid-template-columns: repeat(5, 28px); grid-auto-rows: 28px; gap: 12px; align-content: start; }
+.tc-pal .pal-fam {
+  place-self: center; width: 26px; height: 26px; padding: 0; border-radius: 50%; position: relative; cursor: pointer;
+  border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent); background: var(--c);
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+}
+.tc-pal .pal-fam:hover { transform: scale(1.04); }
+.tc-pal .pal-fam:active { transform: scale(.98); }
+.tc-pal .pal-fam[aria-checked="true"]::after { content: ""; position: absolute; inset: -6px; border: 2px solid var(--foreground); border-radius: 50%; pointer-events: none; }
+.tc-pal .pal-fam:focus-visible { outline: none; box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring) 40%, transparent); }
+.tc-pal .pal-div { width: 1px; margin: 0 20px; background: color-mix(in oklab, var(--foreground) 8%, transparent); flex: none; }
+.tc-pal .pal-rail { position: relative; width: 20px; display: flex; flex-direction: column; touch-action: none; cursor: pointer; outline: none; border-radius: 3px; }
+.tc-pal .pal-shade { flex: 1 1 0; min-height: 0; background: var(--c); }
+.tc-pal .pal-shade:first-of-type { border-radius: 3px 3px 0 0; }
+.tc-pal .pal-shade:last-of-type { border-radius: 0 0 3px 3px; }
+.tc-pal .pal-ind { position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; transition: top 130ms ease-out; }
+.tc-pal .pal-rail.dragging .pal-ind { transition: none; }
+.tc-pal .pal-ind::before {
+  content: ""; position: absolute; inset: -3px; border: 3px solid var(--foreground); border-radius: 7px;
+  box-shadow: 0 0 4px rgba(0, 0, 0, .3), inset 0 0 4px rgba(0, 0, 0, .3);
+}
+.tc-pal .pal-rail:focus-visible .pal-ind::before { box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 60%, transparent); }
+

@@ -1,0 +1,21 @@
+/* ==========================================================================
+   brand-tool kit · curves.css — curvesField
+   Ported from Toolcraft (MIT, see core.js).
+   ========================================================================== */
+/* ========================================================================
+   CURVES
+   ======================================================================== */
+.tc-curves { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.tc-curves .cv-wrap { position: relative; width: 100%; aspect-ratio: 1; touch-action: none; }
+.tc-curves svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; user-select: none; }
+.tc-curves .cv-pts { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 150ms ease-out; }
+.tc-curves .cv-wrap:hover .cv-pts, .tc-curves .cv-wrap:focus-within .cv-pts, .tc-curves .cv-wrap.has-sel .cv-pts { opacity: 1; }
+.tc-curves .cv-pt {
+  position: absolute; width: 10px; height: 10px; margin: 0; padding: 0; transform: translate(-50%, -50%); border-radius: 50%;
+  border: 2px solid var(--c); background: var(--background); box-shadow: 0 1px 4px color-mix(in oklab, var(--background) 70%, transparent);
+  pointer-events: auto; cursor: grab; outline: none; transition: width 150ms ease-out, height 150ms ease-out, background-color 150ms ease-out;
+}
+.tc-curves .cv-pt:hover, .tc-curves .cv-pt:active, .tc-curves .cv-pt.dragging, .tc-curves .cv-pt[aria-pressed="true"] { width: 12px; height: 12px; }
+.tc-curves .cv-pt[aria-pressed="true"] { background: var(--foreground); border-color: var(--foreground); }
+.tc-curves .cv-pt:focus-visible { box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 70%, transparent); }
+

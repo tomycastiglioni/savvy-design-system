@@ -1,0 +1,73 @@
+/* ==========================================================================
+   brand-tool kit · media.css — imagePicker (preset thumbnails) and fileDrop (upload/drop, transforms).
+   Ported from Toolcraft (MIT, see core.js).
+   ========================================================================== */
+/* ========================================================================
+   IMAGE PICKER
+   ======================================================================== */
+.tc-imgpick { display: grid; gap: 10px; min-width: 0; }
+.tc-imgpick.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tc-imgpick.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tc-imgpick.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tc-imgpick button {
+  min-width: 0; padding: 0; border-radius: 8px; cursor: pointer; overflow: visible; background: var(--muted);
+  border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent); transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+.tc-imgpick button:hover { border-color: color-mix(in oklab, var(--foreground) 22%, transparent); }
+.tc-imgpick button[aria-checked="true"] { outline: 1px solid var(--link); outline-offset: 2px; }
+.tc-imgpick button:focus-visible { box-shadow: 0 0 0 2px var(--background), 0 0 0 4px color-mix(in oklab, var(--ring) 60%, transparent); }
+.tc-imgpick .ip-frame { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 7px; background: var(--muted); }
+.tc-imgpick img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ========================================================================
+   FILE UPLOAD (drop target)
+   ======================================================================== */
+.tc-drop {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 64px; width: 100%;
+  box-sizing: border-box; border: 1px dashed color-mix(in oklab, var(--foreground) 18%, transparent); border-radius: 8px;
+  background: color-mix(in oklab, var(--foreground) 3%, transparent); text-align: center;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+}
+.tc-drop:not(.list):hover { border-color: color-mix(in oklab, var(--foreground) 35%, transparent); background: color-mix(in oklab, var(--foreground) 6%, transparent); }
+.tc-drop.has { padding: 8px; overflow: hidden; }
+.tc-drop.has.list { padding: 6px; }
+.tc-drop.over { border-color: color-mix(in oklab, var(--link) 28%, transparent); background: color-mix(in oklab, var(--link) 13%, transparent); }
+.tc-drop .dz-empty {
+  width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px; border: 0; border-radius: 4px;
+  background: transparent; color: color-mix(in oklab, var(--foreground) 60%, transparent); font: 12px/1.25 var(--font); cursor: pointer;
+}
+.tc-drop .dz-empty svg { width: 24px; height: 24px; color: var(--muted-fg); transition: color 150ms; }
+.tc-drop:hover .dz-empty { color: color-mix(in oklab, var(--foreground) 85%, transparent); }
+.tc-drop.over .dz-empty, .tc-drop.over .dz-empty svg { color: var(--link); }
+.tc-drop .dz-empty:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ring); }
+.tc-drop .dz-empty span { display: block; }
+.tc-drop .dz-single { position: relative; width: 100%; max-height: 196px; overflow: hidden; border-radius: 4px; }
+.tc-drop .dz-single > button.rep { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.tc-drop .dz-single img { display: block; width: 100%; height: 100%; max-height: 196px; object-fit: contain; transition: transform 200ms ease-out; }
+.tc-drop .dz-single .ibtn { position: absolute; top: 12px; right: 12px; }
+.tc-drop .dz-x svg { filter: drop-shadow(0 2px 1px color-mix(in oklab, var(--background) 80%, transparent)); opacity: 1; }
+.tc-drop .dz-grid { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.tc-drop .dz-item { position: relative; aspect-ratio: 1; min-width: 0; overflow: hidden; border-radius: 4px; background: color-mix(in oklab, var(--foreground) 6%, transparent); transition: transform 180ms ease-out, box-shadow 180ms ease-out, opacity 180ms; }
+.tc-drop .dz-item:hover { box-shadow: 0 8px 18px color-mix(in oklab, var(--background) 30%, transparent); }
+.tc-drop .dz-item.dragging { z-index: 10; opacity: .9; box-shadow: 0 12px 24px color-mix(in oklab, var(--background) 55%, transparent); }
+.tc-drop .dz-item img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.tc-drop .dz-handle {
+  position: absolute; top: 2px; left: 2px; z-index: 1; width: 22px; height: 22px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 4px;
+  background: color-mix(in oklab, var(--background) 62%, transparent); color: color-mix(in oklab, var(--foreground) 70%, transparent); backdrop-filter: blur(4px); cursor: grab; touch-action: none;
+}
+.tc-drop .dz-handle:active { cursor: grabbing; }
+.tc-drop .dz-handle svg { width: 14px; height: 14px; }
+.tc-drop .dz-handle:focus-visible { outline: 2px solid var(--ring); }
+.tc-drop .dz-item .ibtn { position: absolute; top: 1px; right: 1px; }
+.tc-drop .dz-item .ibtn svg { width: 12px; height: 12px; filter: drop-shadow(0 2px 1px #000); opacity: 1; }
+.tc-drop .dz-add { aspect-ratio: 1; width: 100%; height: auto; display: grid; place-items: center; }
+.tc-drop .dz-list { width: 100%; text-align: left; }
+.tc-drop .dz-file { display: flex; align-items: center; height: 32px; margin: 0 4px; padding-right: 4px; border-radius: 6px; transition: background-color 150ms; }
+.tc-drop .dz-file:hover { background: color-mix(in oklab, var(--foreground) 3%, transparent); }
+.tc-drop .dz-file + .dz-file { box-shadow: 0 -1px 0 color-mix(in oklab, var(--foreground) 5%, transparent); }
+.tc-drop .dz-fname { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; padding-left: 7px; font-size: 13px; color: color-mix(in oklab, var(--foreground) 86%, transparent); }
+.tc-drop .dz-fname svg { width: 16px; height: 16px; flex: none; color: color-mix(in oklab, var(--foreground) 48%, transparent); }
+.tc-drop .dz-fname span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 20px), transparent); font-size: 12px; }
+.tc-drop .dz-addfile { width: calc(100% - 8px); margin: 4px 4px 0; justify-content: flex-start; }
+.tc-drop-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+

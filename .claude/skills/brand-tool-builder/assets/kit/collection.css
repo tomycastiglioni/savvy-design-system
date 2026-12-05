@@ -1,0 +1,6 @@
+/* ==========================================================================
+   brand-tool kit · collection.css — collection
+   Ported from Toolcraft (MIT, see core.js).
+   ========================================================================== */
+.tc-coll { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tc-coll .tc-coll-btns { display: inline-flex; gap: 4px; }

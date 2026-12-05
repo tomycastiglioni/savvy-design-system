@@ -1,0 +1,5 @@
+/* brand-tool kit · xfer.css — settings transfer */
+.tc-xfer { display: flex; flex-direction: column; gap: 8px; }
+.tc-xfer .xf-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.tc-xfer .xf-paste { display: flex; flex-direction: column; gap: 6px; }
+.tc-xfer textarea { min-height: 96px; font-size: 11px; }

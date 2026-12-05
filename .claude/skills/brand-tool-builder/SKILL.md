@@ -59,7 +59,9 @@ Rendering guidance:
 
 Open the page in Chromium with Playwright: no console errors; drag a slider, undo, change a color, export (with `window.claude` absent the fallback must appear, not crash); reload restores state; check a 390 px wide viewport. Look at a screenshot — the art is the product, so judge it as a designer would and iterate on the render until it's good.
 
-Publish as an artifact (claude-artifacts `publish_files` with the built `index.html`, or create the artifact directly in claude.ai). Then tell the user, briefly: what the tool does, the sections, and anything you chose on their behalf.
+Publish as an artifact (claude-artifacts `publish_files` with the built `index.html`, or create the artifact directly in claude.ai). Then declare the `downloads` capability (`declare_capabilities` with `{downloads: true}`) so `TC.save` can offer real file saves — without it the kit falls back to clipboard / a save dialog, which works but is clunkier. For a new page: publish, then declare. Then tell the user, briefly: what the tool does, the sections, and anything you chose on their behalf.
+
+Core API you'll use most (full reference in `shell.md` / `components.md`): `TC.createStore(DEF,{key,version,rules})` (`set`, `commit`, `undo`, `redo`, `subscribe`, `uiGet/uiSet` for view state outside undo; keys defaulting to `null` are transient), `TC.panel/section` + control factories → `TC.wire(root, store, {onAction})`, `TC.createCanvas(el,{world,onFiles}).artboard(id,{w,h,label})`, `TC.toolbar()`/`TC.wireToolbar`, `TC.bindHistoryKeys(store)`, `TC.save({filename,data})`, `TC.svgToPng`, `TC.encodeGif`, `TC.recordVideo`, `TC.rng(seed)`, `TC.randomPalette({slots,locks,rules})`, `TC.notify` (announced) vs `TC.status` (silent). UI strings live in `TC.strings` (US English by default; override for UK spelling or Spanish).
 
 ## Extending an existing lab
 

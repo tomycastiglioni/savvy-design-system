@@ -1,0 +1,45 @@
+/* ==========================================================================
+   brand-tool kit · vector.css — vectorField
+   Ported from Toolcraft (MIT, see core.js).
+   ========================================================================== */
+/* ========================================================================
+   VECTOR PAD
+   ======================================================================== */
+.tc-vec { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.tc-vec .vec-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.tc-vec .vec-axes { display: inline-flex; align-items: center; gap: 12px; }
+.tc-vec .vec-axis { display: inline-flex; align-items: center; gap: 2px; }
+.tc-vec .vec-axis input { width: 4.2ch; padding: 0; border: 0; background: transparent; color: var(--muted-fg); font: 12px/20px var(--mono); outline: none; cursor: text; transition: color 200ms; }
+.tc-vec .vec-axis input:hover, .tc-vec .vec-axis input:focus { color: var(--foreground); }
+.tc-vec .vec-axis input:disabled { opacity: .5; }
+.tc-vec .vec-axis .ibtn[aria-pressed="true"] svg { opacity: 1; }
+.tc-vec .vec-pad {
+  --x: 50%; --y: 50%; --m: 12px;
+  --dx: clamp(var(--m), var(--x), calc(100% - var(--m)));
+  --dy: clamp(var(--m), var(--y), calc(100% - var(--m)));
+  position: relative; width: 100%; height: 142px; overflow: hidden; border-radius: 10px; touch-action: none; user-select: none; outline: none;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--foreground) 4%, transparent), color-mix(in oklab, var(--foreground) 1%, transparent));
+}
+.tc-vec .vec-pad.square { height: auto; aspect-ratio: 1; }
+.tc-vec .vec-pad:focus-visible { box-shadow: 0 0 0 3px color-mix(in oklab, var(--foreground) 12%, transparent); }
+.tc-vec .vec-pad[aria-disabled="true"] { opacity: .6; cursor: not-allowed; }
+.tc-vec .vec-tint { position: absolute; inset: 0; opacity: .4; pointer-events: none; border-radius: inherit; }
+.tc-vec .vec-dots { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle, color-mix(in oklab, var(--foreground) 8%, transparent) 1px, transparent 1px) 0 0 / 14px 14px; }
+.tc-vec .vec-gx, .tc-vec .vec-gy { position: absolute; z-index: 1; pointer-events: none; }
+.tc-vec .vec-gx { left: 0; right: 0; height: 1px; top: var(--dy); background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--foreground) 20%, transparent), transparent); transition: top 260ms var(--spring); }
+.tc-vec .vec-gy { top: 0; bottom: 0; width: 1px; left: var(--dx); background: linear-gradient(180deg, transparent, color-mix(in oklab, var(--foreground) 20%, transparent), transparent); transition: left 260ms var(--spring); }
+.tc-vec .vec-h { position: absolute; z-index: 2; width: 12px; height: 12px; left: var(--dx); top: var(--dy); transform: translate(-50%, -50%); pointer-events: none; transition: left 260ms var(--spring), top 260ms var(--spring); }
+.tc-vec .vec-h::before { content: ""; position: absolute; inset: -5px; border-radius: 50%; background: color-mix(in oklab, var(--foreground) 12%, transparent); filter: blur(8px); opacity: 0; transform: scale(.95); transition: opacity 200ms ease-out, transform 200ms ease-out; }
+.tc-vec .vec-h::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; transition: transform 200ms ease-out;
+  background: radial-gradient(circle at 30% 30%, color-mix(in oklab, var(--foreground) 95%, transparent), color-mix(in oklab, var(--foreground) 76%, transparent)), linear-gradient(180deg, color-mix(in oklab, var(--foreground) 20%, transparent), color-mix(in oklab, var(--foreground) 6%, transparent));
+  box-shadow: 0 4px 10px color-mix(in oklab, var(--background) 20%, transparent);
+}
+.tc-vec .vec-pad:hover .vec-h::after { transform: scale(1.3333); }
+.tc-vec .vec-pad.dragging .vec-h, .tc-vec .vec-pad.dragging .vec-gx, .tc-vec .vec-pad.dragging .vec-gy { transition: none; }
+.tc-vec .vec-pad.dragging .vec-h::before { opacity: 1; transform: scale(1.45); }
+.tc-vec .vec-pad.dragging .vec-h::after { transform: scale(1.3333); }
+.tc-vec .vec-pad.lock-x .vec-gx, .tc-vec .vec-pad.lock-y .vec-gy { display: none; }
+.tc-vec .vec-border { position: absolute; inset: 0; z-index: 3; border-radius: inherit; border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .tc-vec .vec-h, .tc-vec .vec-gx, .tc-vec .vec-gy { transition: none; } }
+

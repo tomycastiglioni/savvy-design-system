@@ -1,0 +1,55 @@
+/* ==========================================================================
+   brand-tool kit · canvas.css — app layout, dotted infinite canvas, world,
+   artboards, toolbar. Mobile (≤ 760px): canvas on top, panel below, page scrolls.
+   ========================================================================== */
+.tc-canvas {
+  --z: 1; --ox: 0px; --oy: 0px;
+  position: fixed; inset: 0; overflow: hidden; touch-action: none; outline: none;
+  background-color: var(--background);
+  background-image: radial-gradient(circle, var(--dots) calc(1.5px * var(--z)), transparent calc(1.5px * var(--z) + .5px));
+  background-size: calc(24px * var(--z)) calc(24px * var(--z));
+  background-position: calc(50% + var(--ox)) calc(50% + var(--oy));
+}
+.tc-canvas.pan-ready, .tc-canvas.pan-ready * { cursor: grab !important; }
+.tc-canvas.panning, .tc-canvas.panning * { cursor: grabbing !important; user-select: none; }
+.tc-world { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: translate(var(--ox), var(--oy)) scale(var(--z)); transform-origin: 0 0; }
+.tc-canvas::after { content: ''; position: absolute; inset: 0; z-index: 10; pointer-events: none; background: color-mix(in oklab, var(--link) 8%, transparent); opacity: 0; transition: opacity 150ms ease-out; }
+.tc-canvas.drag-over::after { opacity: 1; }
+
+.tc-artboard { position: absolute; overflow: hidden; background: var(--ab-bg, transparent); box-shadow: 0 0 0 calc(1px / var(--z)) var(--line), 0 20px 60px rgb(0 0 0 / .35); }
+.tc-artboard > canvas, .tc-artboard > svg, .tc-artboard > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tc-artboard.checker { background: var(--checker); }
+.tc-ab-label {
+  position: absolute; white-space: nowrap; pointer-events: none; transform-origin: 0 100%;
+  font: 500 11px/1 var(--font); color: var(--label); transform: scale(calc(1 / var(--z)));
+}
+
+/* toolbar: centred in the area the panels leave free */
+.tc-toolbar {
+  position: fixed; bottom: 10px; z-index: 45;
+  left: calc(var(--panel-lw) + (100vw - var(--panel-w) - var(--panel-lw) - 20px) / 2 + 10px);
+  transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 4px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--panel-bg);
+  -webkit-backdrop-filter: blur(40px) saturate(1.5); backdrop-filter: blur(40px) saturate(1.5);
+}
+.tc-toolbar .ibtn.tight { margin-right: -2px; }
+.tc-toolbar .tb-div { width: 1px; height: 20px; flex: none; border-radius: 1px; background: var(--line-div); }
+.tc-toolbar .tb-zoom {
+  width: 5ch; height: 28px; padding: 0; border: 0; background: none; display: inline-flex; align-items: center; justify-content: center;
+  font: 12px/18px var(--mono); font-variant-numeric: tabular-nums; color: var(--icon-hot); cursor: pointer; border-radius: 6px; outline: none;
+}
+.tc-toolbar .tb-zoom:hover { background: var(--btn); }
+.tc-toolbar .tb-zoom:focus-visible { box-shadow: 0 0 0 2px var(--ring); }
+
+html.has-left-panel { --panel-lw: var(--panel-left-width, 260px); }
+
+/* ---------- mobile: stack canvas, panel; the page scrolls ---------- */
+@media (max-width: 760px) {
+  html, html.has-left-panel { --panel-w: 0px; --panel-lw: 0px; }
+  body { overflow: auto; height: auto; min-height: 100%; }
+  .tc-canvas { position: relative; inset: auto; height: 58svh; min-height: 300px; touch-action: pan-y; }
+  .tc-artboard { touch-action: none; }
+  .tc-panel, .tc-panel.left { position: relative; top: auto; right: auto; left: auto; width: auto; max-height: none; margin: 8px; }
+  .tc-panel .pbody { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .tc-toolbar { position: absolute; top: calc(max(58svh, 300px) - 48px); bottom: auto; left: 50%; }
+}
