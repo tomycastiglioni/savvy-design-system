@@ -71,7 +71,7 @@ def blocks(lines):
         if re.match(r'^\s*[*-] ', ln):
             items = []
             while i < len(lines) and re.match(r'^\s*[*-] ', lines[i]):
-                items.append(re.sub(r'^\s*[*-] ', '', lines[i]).strip())
+                items.append(re.sub(r'^\s*[*-] (●\s*)?', '', lines[i]).strip())  # drop DOCX colour-dot glyphs
                 i += 1
             out.append(('ul', items))
             continue
@@ -201,6 +201,12 @@ def build(md, meta_description):
                     else:
                         body.append(f'<p>{clean(val)}</p>')
                 elif kind == 'table':
+                    if len(val) < 2:   # a table with no rows (e.g. no sector views this month): drop it and its heading
+                        if body[-1].startswith('<h3>'):
+                            body.pop()
+                            if body[-1] == SPACER:
+                                body.pop()
+                        continue
                     head = [plain(c).lower() for c in val[0]]
                     if 'action' in head:
                         body.append(change_table(val))
