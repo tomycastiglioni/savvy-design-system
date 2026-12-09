@@ -175,7 +175,7 @@
         </div>
       </div>
       <div class="scene__notes">
-        <div><b>Curtain up</b>Theater drapes hang inside the frame under a scalloped valance. Four painted frames per drape: they tremble, part in held positions and end tied back with gold tassels. Once the numbers land, they slide off and the valance lifts away.</div>
+        <div><b>Curtain up</b>Theater drapes hang inside the frame under a scalloped valance. Four painted frames per drape: they tremble, part in held positions and end tied back with gold tassels. Without pausing, they keep going off the sides and the valance lifts away while the numbers count.</div>
         <div><b>Gilt frame</b>Centered, alone on the stage: the result is the thing worth looking at.</div>
         <div><b>Counts</b>Numbers tick up only after the reveal.</div>
       </div>
@@ -348,12 +348,11 @@
     // a small tremor, then the drapes are drawn apart in held positions and end tied back
     tl.add(t, F(2), p => setC(CST[p > 0 && p < 1 ? 1 : 0]));
     tl.add(t += F(4), F(9), p => { if (p > 0) setC(CST[1 + Math.min(5, Math.floor(p * 6))]); });
+    // no hold at the tie-back: the same stepped cadence carries the drapes off the sides and lifts the valance away
+    tl.add(t + F(9), F(5), p => exitC(step(p, 3)));
     K.txt(tl, t + F(5), $('#inner4'));
     t += F(11);
     cnts.forEach((c, i) => { tl.add(t, F(8), fx.count(c, +c.dataset.n)); t += F(3); });
-    // curtain call: once the numbers land, the drapes slide off to the sides and the valance lifts away behind the frame
-    t += F(10);
-    tl.add(t, F(6), p => { const k = step(p, 4); exitC(k); });
     return tl;
   });
 
