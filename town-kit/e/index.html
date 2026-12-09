@@ -30,6 +30,9 @@
   .st::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--G); }
   .st--wait::before { background: var(--V); }
   .prompt { height: 56px; padding: 0 18px; font-size: 16px; }
+  .prompt .litwin { display: none; }
+  body:is(.p-icons-minimal, .p-icons-filled) .prompt .litwin { display: inline-grid; }
+  body:is(.p-icons-minimal, .p-icons-filled) .prompt .pdot { display: none; }
   .prompt .pdot { width: 12px; height: 12px; border-radius: 50%; background: var(--V); flex: none; }
   /* glyphs: drawn from the same figures; the Icons parameter swaps them for the kit icon sets */
   .gl { width: 40px; height: 40px; flex: none; position: relative; }
@@ -102,7 +105,7 @@
           <div class="hair" id="pinl1" style="left:906px;top:186px;width:1px;height:130px;z-index:1"></div>
           <div class="sh v disc" id="pind1" style="left:899px;top:176px;width:15px;height:15px;z-index:1"></div>
           <svg class="wires"></svg>
-          <div class="card ec prompt" id="p1" style="left:220px;top:60px;width:520px;z-index:6"><i class="pdot"></i><span id="p1t" data-noanim>Tell me when any account’s cash goes above $50,000.</span></div>
+          <div class="card ec prompt" id="p1" style="left:220px;top:60px;width:520px;z-index:6"><i class="pdot"></i><span data-litwin="1"></span><span id="p1t" data-noanim>Tell me when any account’s cash goes above $50,000.</span></div>
           <div class="card ec c1" style="left:85px;top:290px;width:230px;z-index:6"><i class="gl" data-g="clock"></i><div><div class="num">01 · TRIGGER</div><div class="t">Daily balance check</div></div></div>
           <div class="card ec c1" style="left:365px;top:290px;width:230px;z-index:6"><i class="gl" data-g="level"></i><div><div class="num">02 · CONDITION</div><div class="t">Cash above $50,000</div></div></div>
           <div class="card ec c1" style="left:645px;top:290px;width:230px;z-index:6"><i class="gl" data-g="check"></i><div><div class="num">03 · ACTION</div><div class="t">Task for the advisor</div></div></div>

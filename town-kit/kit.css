@@ -64,6 +64,13 @@ body.no-boil .card::after, body.no-boil .boil, body.no-boil .logo { filter: none
 .litwin { display: inline-grid; grid-template-columns: repeat(2, 6px); gap: 2px; flex: none; }
 .litwin i { width: 6px; height: 6px; border: 1px solid var(--ink); display: block; }
 .litwin i.on { background: var(--gold); border-color: var(--gold); }
+/* the prompt glyph follows the icon style: minimal = thin rough outline, filled = solid ink squares, one gold */
+.p-icons-minimal .litwin { filter: url(#litmin); }
+.p-icons-minimal .litwin i { border-width: 1.2px; border-radius: .6px; }
+.p-icons-minimal .litwin i.on { background: var(--gold); border-color: var(--ink); }
+.p-icons-filled .litwin { gap: 1.6px; filter: url(#litfill); }
+.p-icons-filled .litwin i { background: var(--ink); border-color: var(--ink); border-radius: .5px; }
+.p-icons-filled .litwin i.on { background: var(--gold); border-color: var(--gold); }
 
 /* rows */
 .row { display: grid; grid-template-columns: 1fr auto 20px; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--paper-3); font-size: 14.5px; }
