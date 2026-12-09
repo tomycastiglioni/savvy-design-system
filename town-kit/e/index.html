@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Town Kit · Option E — Collage</title>
+<link rel="stylesheet" href="../kit.css">
+<style>
+  /* ---------- Option E skin: mid-century collage. Flat vermilion, green and black shapes, hairline grids,
+     dot-ended lines, halftone. No pictures: the diagrams are drawn with figures. ---------- */
+  :root { --V: #E0552B; --G: #1F4A37; --K: #1C1B18; --cream: #F8F3E8; --bg-e: #EEE5D3; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .stage { background: var(--bg-e); }
+  /* figures: flat colour printed on paper (speckle + boil from the #ink filter) */
+  .sh { filter: url(#ink); }
+  .disc { border-radius: 50%; } .semi-l { border-radius: 999px 0 0 999px; } .semi-r { border-radius: 0 999px 999px 0; } .dome { border-radius: 999px 999px 0 0; }
+  .v { background: var(--V); } .g { background: var(--G); } .k { background: var(--K); }
+  .gridp { background-image: linear-gradient(rgba(28,27,24,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(28,27,24,.5) 1px, transparent 1px); background-size: 22px 22px; box-shadow: inset -1px -1px 0 rgba(28,27,24,.5); }
+  .ht { background-color: #9A958B; background-image: radial-gradient(circle, rgba(28,27,24,.9) 0 1.5px, transparent 1.9px), linear-gradient(rgba(28,27,24,.25), rgba(238,229,211,.12)); background-size: 5px 5px, 100% 100%; }
+  .hair { background: var(--K); }
+  /* cards: cream paper with a hairline ink frame (the kit card, so every parameter still applies) */
+  .card.ec { background: var(--cream); border-radius: 2px; }
+  .ec { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+  .ec .t { font-size: 17px; line-height: 1.2; }
+  .ec .sub { font-family: var(--sans); font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+  .ec .end { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+  .num { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; color: var(--ink-2); }
+  .big { font-family: var(--mono); font-size: 22px; letter-spacing: -.02em; }
+  .st { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 6px; }
+  .st::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--G); }
+  .st--wait::before { background: var(--V); }
+  .prompt { height: 56px; padding: 0 18px; font-size: 16px; }
+  .prompt .pdot { width: 12px; height: 12px; border-radius: 50%; background: var(--V); flex: none; }
+  /* glyphs: drawn from the same figures; the Icons parameter swaps them for the kit icon sets */
+  .gl { width: 40px; height: 40px; flex: none; position: relative; }
+  .gl svg { width: 40px; height: 40px; display: block; filter: url(#ink); }
+  .gl img { display: none; width: 32px; height: 32px; margin: 4px; object-fit: contain; }
+  body:is(.p-icons-minimal, .p-icons-filled) .gl svg { display: none; }
+  body:is(.p-icons-minimal, .p-icons-filled) .gl img { display: block; }
+  /* dot-ended lines */
+  .dl path { fill: none; stroke: var(--K); stroke-width: 1.1; filter: url(#boilw); }
+  .dl circle { filter: url(#boilw); }
+  .ring { fill: none; stroke: var(--V); stroke-width: 4; }
+  /* E3 agent disc */
+  .agent { display: grid; place-items: center; align-content: center; text-align: center; color: var(--cream); }
+  .agent .label { color: rgba(248,243,232,.8); }
+  .agent .big { font-size: 44px; margin: 4px 0 2px; }
+  .agent .cap { font-style: italic; font-size: 15px; }
+  /* E4 building */
+  .win { width: 40px; height: 54px; background: #E7DFCC; box-shadow: inset 0 0 0 2px var(--K); }
+  .win::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 19px, var(--K) 19px 21px, transparent 21px), linear-gradient(transparent 26px, var(--K) 26px 28px, transparent 28px); }
+  .stage .win { transition: none; }
+  /* motion styles reach the figures too */
+  .m-jitter :is(.sh, .gl) { translate: var(--j1x) var(--j1y); rotate: var(--j1r); }
+  .m-jitter :is(.sh, .gl):nth-child(3n+2) { translate: var(--j2x) var(--j2y); rotate: var(--j2r); }
+  .m-jitter :is(.sh, .gl):nth-child(3n) { translate: var(--j3x) var(--j3y); rotate: var(--j3r); }
+  .m-misreg .sh.v { box-shadow: var(--m1x) var(--m1y) 0 rgba(31,74,55,.35); }
+  /* foundations */
+  .swatch { height: 120px; position: relative; }
+  .vocab { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+  .vocab > div { position: relative; height: 150px; background: var(--bg-e); border: var(--stroke) solid var(--ink); border-radius: 3px; }
+  .vocab .label { position: absolute; left: 12px; bottom: 10px; }
+  .vocab .sh, .vocab svg { position: absolute; }
+  .glyphs { display: flex; flex-wrap: wrap; gap: 18px; }
+  .glyphs > div { display: grid; justify-items: center; gap: 6px; width: 76px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <!-- printed flat colour: sparse speckle eaten out of the shape, then the shared boil -->
+  <filter id="ink" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="5" result="sp"/>
+    <feComponentTransfer in="sp" result="m"><feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 0.55 1 1 1 1 1 1"/></feComponentTransfer>
+    <feComposite in="SourceGraphic" in2="m" operator="in" result="t"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="1" seed="1" result="w"/>
+    <feDisplacementMap in="t" in2="w" scale="1.8" data-s="1.8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<div class="page">
+  <header class="top">
+    <nav class="optnav"><a href="../">All options</a><a href="../a/">A · Ink &amp; Paper</a><a href="../b/">B · Brownstone ornament</a><a href="../c/">C · Objects at work</a><a href="../d/">D · Side by side</a><a href="../e/" aria-current="page">E · Collage</a></nav>
+    <div class="label">Savvy · Rebrand 2027 · Dummy UX · Town Kit v0.5</div>
+    <h1 class="display">Option E <span class="italic">Collage</span></h1>
+    <p>From the halftone collage side of the illustration study: flat vermilion, green and black figures, hairline grids, dot-ended lines and halftone, on warm paper. No pictures. Discs, half discs, domes and grids are the illustration, and the diagrams are drawn with them.</p>
+  </header>
+
+  <nav class="bar"></nav>
+
+  <section class="block">
+    <div class="kicker"><span class="num">01</span><span class="label">Scenes</span></div>
+    <h2>The diagram is the collage</h2>
+
+    <!-- E1 -->
+    <article class="scene">
+      <div class="scene__cap"><div><span class="label">Simple · 3 steps</span><h3>A typed request becomes three steps</h3></div><button class="btn" data-replay="e1">Replay</button></div>
+      <div class="stage-wrap" data-scene="e1">
+        <div class="stage grain" id="s1">
+          <div class="sh g semi-l" id="semi1" style="left:16px;top:40px;width:160px;height:320px;z-index:1"></div>
+          <div class="sh k disc" id="dot1" style="left:836px;top:56px;width:46px;height:46px;z-index:1"></div>
+          <div class="sh gridp" id="grid1" style="left:640px;top:332px;width:221px;height:155px;z-index:1"></div>
+          <div class="sh v dome" id="dome1" style="left:436px;top:486px;width:108px;height:54px;z-index:1"></div>
+          <div class="hair" id="pinl1" style="left:906px;top:186px;width:1px;height:130px;z-index:1"></div>
+          <div class="sh v disc" id="pind1" style="left:899px;top:176px;width:15px;height:15px;z-index:1"></div>
+          <svg class="wires"></svg>
+          <div class="card ec prompt" id="p1" style="left:220px;top:60px;width:520px;z-index:6"><i class="pdot"></i><span id="p1t" data-noanim>Tell me when any account’s cash goes above $50,000.</span></div>
+          <div class="card ec c1" style="left:85px;top:290px;width:230px;z-index:6"><i class="gl" data-g="clock"></i><div><div class="num">01 · TRIGGER</div><div class="t">Daily balance check</div></div></div>
+          <div class="card ec c1" style="left:365px;top:290px;width:230px;z-index:6"><i class="gl" data-g="level"></i><div><div class="num">02 · CONDITION</div><div class="t">Cash above $50,000</div></div></div>
+          <div class="card ec c1" style="left:645px;top:290px;width:230px;z-index:6"><i class="gl" data-g="check"></i><div><div class="num">03 · ACTION</div><div class="t">Task for the advisor</div></div></div>
+          <div class="sh v disc" id="on1" style="left:842px;top:262px;width:56px;height:56px;z-index:7;display:grid;place-items:center;color:var(--cream);font-family:var(--mono);font-size:13px;letter-spacing:.06em;opacity:0">ON</div>
+        </div>
+      </div>
+      <div class="scene__notes">
+        <div><b>Figures first</b>A green half disc, a black dot, a grid and a vermilion dome snap onto the paper in a few stepped frames before anything is said.</div>
+        <div><b>Dot-ended lines</b>Every connector is a hairline with a dot at each end, drawn in five steps. The request types in the middle, moves up, then the steps are pasted in.</div>
+        <div><b>Paste, then settle</b>Cards land slightly big and tilted and settle in two frames, like a cut-out pressed down. A vermilion disc switches it on.</div>
+      </div>
+    </article>
+
+    <!-- E2 -->
+    <article class="scene">
+      <div class="scene__cap"><div><span class="label">Medium · 5 fields → 3 outcomes</span><h3>It builds and files the paperwork</h3></div><button class="btn" data-replay="e2">Replay</button></div>
+      <div class="stage-wrap" data-scene="e2">
+        <div class="stage grain" id="s2">
+          <div class="sh v disc" id="circ2" style="left:560px;top:-70px;width:300px;height:300px;z-index:1"></div>
+          <div class="sh g" id="rect2" style="left:40px;top:250px;width:170px;height:290px;z-index:1"></div>
+          <div class="sh gridp" id="grid2" style="left:760px;top:310px;width:177px;height:133px;z-index:1"></div>
+          <div class="sh k dome" id="dome2" style="left:820px;top:480px;width:90px;height:45px;z-index:1"></div>
+          <svg class="wires"></svg>
+          <div class="card ec src2" style="left:40px;top:44px;width:230px;z-index:6"><i class="gl" data-g="person"></i><div><div class="t">Client record</div><div class="sub">Dana Hale</div></div></div>
+          <div class="card ec src2" style="left:40px;top:128px;width:230px;z-index:6"><i class="gl" data-g="rules"></i><div><div class="t">Rules</div><div class="sub">Roth IRA · Fidelity</div></div></div>
+          <div class="card ec src2" style="left:40px;top:212px;width:230px;z-index:6"><i class="gl" data-g="funding"></i><div><div class="t">Funding</div><div class="sub">From checking ·4821</div></div></div>
+          <div class="card ec src2" style="left:40px;top:296px;width:230px;z-index:6"><i class="gl" data-g="id"></i><div><div class="t">ID on file</div><div class="sub">Driver’s license</div></div></div>
+          <div class="card ec src2" style="left:40px;top:380px;width:230px;z-index:6"><i class="gl" data-g="sign"></i><div><div class="t">Signature</div><div class="sub">DocuSign envelope</div></div></div>
+          <div class="card" id="doc2" style="left:360px;top:44px;width:340px;z-index:6;background:var(--cream);border-radius:2px;padding:6px 0 4px">
+            <div class="ec" style="padding:8px 16px 10px"><i class="gl" data-g="sheet"></i><div><div class="num">FORM</div><div class="t">Roth IRA application</div></div></div>
+            <div class="row2" style="display:flex;align-items:center;gap:10px;height:38px;padding:0 16px;border-top:1px solid rgba(28,27,24,.18)"><span class="num" style="width:96px">CLIENT</span><span class="val" data-v="Dana Hale"></span><span style="margin-left:auto" data-mark="pending"></span></div>
+            <div class="row2" style="display:flex;align-items:center;gap:10px;height:38px;padding:0 16px;border-top:1px solid rgba(28,27,24,.18)"><span class="num" style="width:96px">REGISTRATION</span><span class="val" data-v="Roth IRA"></span><span style="margin-left:auto" data-mark="pending"></span></div>
+            <div class="row2" style="display:flex;align-items:center;gap:10px;height:38px;padding:0 16px;border-top:1px solid rgba(28,27,24,.18)"><span class="num" style="width:96px">FUNDING</span><span class="val" data-v="Checking ·4821"></span><span style="margin-left:auto" data-mark="pending"></span></div>
+            <div class="row2" style="display:flex;align-items:center;gap:10px;height:38px;padding:0 16px;border-top:1px solid rgba(28,27,24,.18)"><span class="num" style="width:96px">ID</span><span class="val" data-v="Driver’s license"></span><span style="margin-left:auto" data-mark="pending"></span></div>
+            <div class="row2" style="display:flex;align-items:center;gap:10px;height:38px;padding:0 16px;border-top:1px solid rgba(28,27,24,.18)"><span class="num" style="width:96px">SIGNATURE</span><span class="val" data-v="Envelope ready"></span><span style="margin-left:auto" data-mark="pending"></span></div>
+          </div>
+          <div class="card ec out2" style="left:360px;top:404px;width:175px;z-index:6;display:block"><span class="st">Done</span><div class="t" style="margin-top:6px">Account opened</div><div class="sub">Fidelity</div></div>
+          <div class="card ec out2" style="left:549px;top:404px;width:175px;z-index:6;display:block"><span class="st">Done</span><div class="t" style="margin-top:6px">Bank linked</div><div class="sub">Checking ·4821</div></div>
+          <div class="card ec out2" style="left:738px;top:404px;width:175px;z-index:6;display:block"><span class="st st--wait">Waiting</span><div class="t" style="margin-top:6px">Move $25,000</div><div class="sub">Held for M. Ortiz</div></div>
+        </div>
+      </div>
+      <div class="scene__notes">
+        <div><b>One line per field</b>Each source is wired to its row with a dot-ended line; the line draws, the value types, the row checks.</div>
+        <div><b>Figures hold the layout</b>A vermilion disc sits behind the form, a green slab behind the sources, a grid and a black dome anchor the outcomes.</div>
+        <div><b>Status as dots</b>Done is a green dot, waiting on a person is vermilion. Same two colours as the figures, so nothing new is introduced.</div>
+      </div>
+    </article>
+
+    <!-- E3 -->
+    <article class="scene">
+      <div class="scene__cap"><div><span class="label">Complex · 6 sources → 1 agent</span><h3>Onboarding agent reads six sources</h3></div><button class="btn" data-replay="e3">Replay</button></div>
+      <div class="stage-wrap" data-scene="e3">
+        <div class="stage grain" id="s3">
+          <div class="sh gridp" id="grid3" style="left:500px;top:100px;width:199px;height:199px;z-index:1"></div>
+          <div class="sh v disc" id="vd3" style="left:120px;top:436px;width:66px;height:66px;z-index:1"></div>
+          <div class="sh k disc" id="kd3" style="left:812px;top:470px;width:16px;height:16px;z-index:1"></div>
+          <svg class="wires"></svg>
+          <div class="sh g disc agent" id="agent3" style="left:380px;top:140px;width:200px;height:200px;z-index:6"><div class="label">Onboarding agent</div><div class="big" id="cnt3">0/6</div><div class="cap" id="cap3">Opening the Hale file</div></div>
+          <div class="card ec r3" style="left:40px;top:56px;width:240px;z-index:6"><i class="gl" data-g="call"></i><div><div class="t">Client call</div><div class="sub">“…roll over the old 401(k).”</div></div><span class="end" data-mark="pending"></span></div>
+          <div class="card ec r3" style="left:680px;top:56px;width:240px;z-index:6"><i class="gl" data-g="bank"></i><div><div class="t">Checking ·4821</div><div class="sub">$25,000 idle for 30 days</div></div><span class="end" data-mark="pending"></span></div>
+          <div class="card ec r3" style="left:40px;top:186px;width:240px;z-index:6"><i class="gl" data-g="statement"></i><div><div class="t">401(k) statement</div><div class="sub">Vested $184,200</div></div><span class="end" data-mark="pending"></span></div>
+          <div class="card ec r3" style="left:680px;top:186px;width:240px;z-index:6"><i class="gl" data-g="mail"></i><div><div class="t">Email from Dana</div><div class="sub">Before December 31?</div></div><span class="end" data-mark="pending"></span></div>
+          <div class="card ec r3" style="left:40px;top:316px;width:240px;z-index:6"><i class="gl" data-g="deadline"></i><div><div class="t">Deadline</div><div class="sub">Contributions close Dec 31</div></div><span class="end" data-mark="pending"></span></div>
+          <div class="card ec r3" style="left:680px;top:316px;width:240px;z-index:6"><i class="gl" data-g="household"></i><div><div class="t">Hale household</div><div class="sub">Joint ·7730 · Checking ·4821</div></div><span class="end" data-mark="pending"></span></div>
+          <div class="card ec" id="out3" style="left:330px;top:420px;width:300px;z-index:6"><i class="gl" data-g="sheet"></i><div><div class="num">OUTPUT</div><div class="t">Rollover plan ready</div><div class="sub">401(k) → Roth, before Dec 31</div></div></div>
+        </div>
+      </div>
+      <div class="scene__notes">
+        <div><b>The agent is a disc</b>No robot: a green disc with a counter and a caption of what it is doing. A vermilion ring closes one step per source.</div>
+        <div><b>Constellation</b>Sources wait at half strength. The one being read comes to full strength and a dot-ended line draws from it to the disc.</div>
+        <div><b>Output</b>When all six are read, one line drops from the disc to the plan.</div>
+      </div>
+    </article>
+
+    <!-- E4 -->
+    <article class="scene">
+      <div class="scene__cap"><div><span class="label">Illustration + UX · one house, every window</span><h3>Your team, at work behind every window</h3></div><button class="btn" data-replay="e4">Replay</button></div>
+      <div class="stage-wrap" data-scene="e4">
+        <div class="stage grain" id="s4">
+          <div class="sh gridp" id="grid4" style="left:54px;top:186px;width:111px;height:265px;z-index:1"></div>
+          <div class="sh v" id="vr4" style="left:300px;top:150px;width:96px;height:300px;z-index:1"></div>
+          <div class="sh ht" id="bld4" style="left:150px;top:104px;width:196px;height:380px;z-index:2"></div>
+          <div class="sh k" id="corn4" style="left:140px;top:92px;width:216px;height:16px;z-index:3"></div>
+          <div class="sh k" id="door4" style="left:230px;top:420px;width:36px;height:64px;z-index:3"></div>
+          <div class="sh k dome" id="cap4" style="left:216px;top:18px;width:64px;height:16px;z-index:3"></div>
+          <div class="sh k" id="tank4" style="left:221px;top:32px;width:54px;height:42px;z-index:3;border-radius:2px"></div>
+          <div class="hair" id="leg4a" style="left:228px;top:74px;width:2px;height:18px;z-index:3"></div>
+          <div class="hair" id="leg4b" style="left:266px;top:74px;width:2px;height:18px;z-index:3"></div>
+          <div class="sh k disc" id="kd4" style="left:286px;top:440px;width:86px;height:86px;z-index:3"></div>
+          <div class="sh g semi-r" id="gs4" style="left:376px;top:440px;width:43px;height:86px;z-index:3"></div>
+          <svg class="wires"></svg>
+          <div id="hd4" style="left:520px;top:50px;width:390px;z-index:6;display:flex;align-items:baseline;gap:12px"><span class="label">Your team this week</span><span class="big" id="tot4" style="margin-left:auto">0</span><span class="num">FILED</span></div>
+        </div>
+      </div>
+      <div class="scene__notes">
+        <div><b>Built from figures</b>The house is a halftone slab with a black cornice and a water tower made of a dome and a box, set against a vermilion slab and a grid.</div>
+        <div><b>Windows answer</b>Each time an agent's row comes in, its floor's windows fill with flat colour and a dot-ended line runs across to the row.</div>
+        <div><b>Numbers</b>Counts are set in mono and tick up; the total follows.</div>
+      </div>
+    </article>
+  </section>
+
+  <section class="block">
+    <div class="kicker"><span class="num">02</span><span class="label">Foundations</span></div>
+    <h2>Six figures, three colours</h2>
+    <p class="lede">Everything is cut from the same few figures. Vermilion, green and black are flat and printed, with a light speckle; grids and lines are hairlines; halftone stands in for photography. Titles are Family, small text Manrope, numbers mono.</p>
+    <div class="vocab" id="vocab">
+      <div><div class="sh v disc" style="left:calc(50% - 42px);top:22px;width:84px;height:84px"></div><span class="label">Disc</span></div>
+      <div><div class="sh g semi-l" style="left:calc(50% - 21px);top:22px;width:42px;height:84px"></div><span class="label">Half disc</span></div>
+      <div><div class="sh k dome" style="left:calc(50% - 42px);top:52px;width:84px;height:42px"></div><span class="label">Dome</span></div>
+      <div><div class="sh gridp" style="left:calc(50% - 44px);top:18px;width:89px;height:89px"></div><span class="label">Grid</span></div>
+      <div><svg viewBox="0 0 140 110" style="left:0;top:0;width:100%;height:110px"><g class="dl"><path d="M22 70 L60 40 L92 56 L120 26"/><circle cx="22" cy="70" r="3.6" fill="#E0552B"/><circle cx="60" cy="40" r="3.6" fill="#1C1B18"/><circle cx="92" cy="56" r="3.6" fill="#1F4A37"/><circle cx="120" cy="26" r="3.6" fill="#1C1B18"/></g></svg><span class="label">Dot line</span></div>
+      <div><div class="sh ht" style="left:calc(50% - 36px);top:18px;width:72px;height:92px"></div><span class="label">Halftone</span></div>
+    </div>
+    <div class="glyphs" id="glyphs" style="margin-top:28px"></div>
+  </section>
+</div>
+
+<script src="../logos.js"></script>
+<script src="../kit.js"></script>
+<script>
+(() => {
+  const K = TownKit, fx = K.fx, F = K.F, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const tf = (el, v) => el.style.transform = v, NS = 'http://www.w3.org/2000/svg';
+  const V = '#E0552B', G = '#1F4A37', KK = '#1C1B18', C = '#F3EEE3';
+
+  /* ---------- glyphs, drawn from the same figures (viewBox 40) ---------- */
+  const S = (s, w = 1.4) => `stroke="${s}" stroke-width="${w}" fill="none"`;
+  const GL = {
+    clock: [`<circle cx="20" cy="20" r="15" fill="${V}"/><path d="M20 20V10M20 20l7 4" ${S(KK, 2.2)} stroke-linecap="round"/><circle cx="20" cy="20" r="2.2" fill="${KK}"/>`, 'clock'],
+    level: [`<rect x="6" y="24" width="6" height="10" fill="${KK}"/><rect x="15" y="18" width="6" height="16" fill="${KK}"/><rect x="24" y="9" width="7" height="25" fill="${G}"/><path d="M2 15H38" ${S(V, 1.8)} stroke-dasharray="3 2"/>`, 'coins'],
+    check: [`<rect x="5" y="5" width="30" height="30" ${S(KK)}/><rect x="9" y="9" width="6" height="6" fill="${G}"/><rect x="9" y="17" width="6" height="6" fill="${G}"/><rect x="9" y="25" width="6" height="6" ${S(KK, 1.2)}/><path d="M18 12H31M18 20H31M18 28H27" ${S(KK, 1.4)}/>`, 'checklist'],
+    person: [`<circle cx="20" cy="13" r="7" fill="${KK}"/><path d="M6 36a14 14 0 0 1 28 0Z" fill="${V}"/>`, 'people'],
+    rules: [`<rect x="8" y="4" width="24" height="32" ${S(KK)}/><rect x="8" y="4" width="24" height="6" fill="${V}"/><path d="M12 16H28M12 22H28M12 28H22" ${S(KK, 1.3)}/>`, 'document'],
+    funding: [`<circle cx="15" cy="20" r="10" fill="${G}"/><circle cx="26" cy="20" r="10" ${S(KK)}/>`, 'coins'],
+    id: [`<rect x="4" y="9" width="32" height="22" ${S(KK)}/><circle cx="13" cy="20" r="5" fill="${V}"/><path d="M21 16H32M21 21H32M21 26H28" ${S(KK, 1.3)}/>`, 'key'],
+    sign: [`<path d="M4 29c6-14 10-14 10-4s6-12 10-6 4 6 12 2" ${S(KK, 1.7)}/><path d="M4 35H36" ${S(V, 2.4)}/>`, 'envelope'],
+    call: [`<circle cx="12" cy="20" r="6" fill="${V}"/><path d="M21 12a11 11 0 0 1 0 16M26 7a17 17 0 0 1 0 26" ${S(KK, 1.7)}/>`, 'bell'],
+    bank: [`<path d="M4 16 20 5 36 16Z" fill="${KK}"/><path d="M9 19v12M17 19v12M23 19v12M31 19v12" ${S(KK, 2.4)}/><rect x="4" y="32" width="32" height="4" fill="${G}"/>`, 'bank'],
+    statement: [`<rect x="5" y="6" width="30" height="28" ${S(KK, 1.2)}/><rect x="5" y="6" width="30" height="5" fill="${V}"/><path d="M5 18H35M5 25H35M15 11V34M25 11V34" ${S(KK, .9)}/><rect x="6" y="12" width="9" height="6" fill="${G}"/>`, 'document'],
+    mail: [`<rect x="4" y="10" width="30" height="21" ${S(KK)}/><path d="M4 10 19 23 34 10" ${S(KK)}/><circle cx="33" cy="10" r="5" fill="${V}"/>`, 'envelope'],
+    deadline: [`<rect x="5" y="8" width="30" height="27" ${S(KK)}/><rect x="5" y="8" width="30" height="7" fill="${G}"/><circle cx="25" cy="26" r="5" fill="${V}"/><path d="M11 22h5M11 28h5" ${S(KK, 1.3)}/>`, 'clock'],
+    household: [`<rect x="9" y="19" width="22" height="17" fill="${KK}"/><path d="M4 20 20 6 36 20Z" fill="${G}"/><rect x="17" y="26" width="6" height="10" fill="${V}"/>`, 'house'],
+    sheet: [`<rect x="5" y="6" width="30" height="28" ${S(KK, 1.2)}/><rect x="5" y="6" width="30" height="5" fill="${V}"/><circle cx="8.5" cy="8.5" r="1" fill="${C}"/><circle cx="11.5" cy="8.5" r="1" fill="${C}"/><path d="M5 18H35M5 25H35M15 11V34M25 11V34" ${S(KK, .9)}/><rect x="6" y="12" width="9" height="6" fill="${G}"/>`, 'document'],
+    key: [`<circle cx="12" cy="20" r="7" ${S(KK, 2.4)}/><circle cx="12" cy="20" r="2.8" fill="${V}"/><path d="M19 20H36M30 20v6M35 20v5" ${S(KK, 2.4)}/>`, 'key'],
+    coins: [`<circle cx="20" cy="20" r="15" fill="${G}"/><path d="M20 9v22M25 14h-7a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6h-7" ${S(C, 1.9)}/>`, 'coins'],
+    people: [`<circle cx="14" cy="13" r="6" fill="${KK}"/><circle cx="27" cy="13" r="6" fill="${V}"/><path d="M3 36a11 11 0 0 1 22 0Z" fill="${KK}"/><path d="M16 36a11 11 0 0 1 22 0Z" fill="${G}"/>`, 'people'],
+  };
+  const glyph = g => `<svg viewBox="0 0 40 40">${GL[g][0]}</svg><img class="icon" src="../assets/icons/${GL[g][1]}.webp" alt="">`;
+  $$('.gl[data-g]').forEach(el => el.innerHTML = glyph(el.dataset.g));
+  $('#glyphs').innerHTML = Object.keys(GL).map(g => `<div><i class="gl">${glyph(g)}</i><span class="label">${g}</span></div>`).join('');
+
+  /* ---------- printed figures boil with the rest of the kit ---------- */
+  (() => { let last = -1, sd = 1; const t = $('#ink feTurbulence:last-of-type');
+    const tick = now => { const f = Math.floor(now / (1000 / K.fps)); if (f !== last) { last = f; const hold = K.amp === 'subtle' ? 3 : 2; if (K.mode === 'boil' && f % hold === 0) { sd = sd % 7 + 1; t.setAttribute('seed', sd); } } requestAnimationFrame(tick); };
+    requestAnimationFrame(tick); })();
+
+  /* ---------- stop-motion helpers (all stepped, use ease 'lin') ---------- */
+  const q = (p, n) => p <= 0 ? 0 : Math.min(1, Math.ceil(p * n) / n);
+  // a figure is cut in: revealed in n hard steps from one side
+  const wipe = (el, dir = 'u', n = 4) => p => { const k = q(p, n), r = `${(100 - k * 100).toFixed(1)}%`; el.style.opacity = k > 0 ? 1 : 0;
+    el.style.clipPath = k >= 1 ? '' : { u: `inset(${r} 0 0 0)`, d: `inset(0 0 ${r} 0)`, r: `inset(0 ${r} 0 0)`, l: `inset(0 0 0 ${r})` }[dir]; };
+  // a dot pops: small, overshoot, settle
+  const POP = [.35, .75, 1.12, 1];
+  const pop = el => p => { el.style.opacity = p > 0 ? 1 : 0; tf(el, `scale(${p >= 1 ? 1 : POP[Math.min(3, Math.floor(p * 4))]})`); };
+  // a card is pasted: lands big and tilted, pressed flat in two frames
+  const PASTE = [[1.07, -2.2, -8], [1.02, .8, -2]];
+  const paste = (el, op = 1, rot = 1) => p => { if (p <= 0) { el.style.opacity = 0; return; } const [s, r, y] = p >= 1 ? [1, 0, 0] : PASTE[Math.min(1, Math.floor(p * 2))];
+    el.style.opacity = op; tf(el, `translateY(${y}px) rotate(${r * rot}deg) scale(${s})`); };
+  const B = el => K.box(el);
+  // dot-ended line, drawn in 5 steps; returns its tween
+  const dot = (g, [x, y], r, fill) => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', r); c.setAttribute('fill', fill); g.appendChild(c); return c; };
+  const dline = (svg, pts, c0 = KK, c1 = KK, n = 5) => {
+    const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'dl'); svg.appendChild(g);
+    const path = document.createElementNS(NS, 'path'); path.setAttribute('d', 'M' + pts.map(p => p.join(' ')).join(' L')); g.appendChild(path);
+    const a = dot(g, pts[0], 3.8, c0), b = dot(g, pts[pts.length - 1], 3.8, c1), L = path.getTotalLength();
+    path.style.strokeDasharray = `${L} ${L}`;
+    const fn = p => { const k = q(p, n); path.style.strokeDashoffset = L * (1 - k); a.style.opacity = p > 0 ? 1 : 0; b.style.opacity = k >= 1 ? 1 : 0; };
+    fn(0); return fn;
+  };
+  const figures = (tl, at, list) => list.forEach(([el, kind, arg], i) => tl.add(at + F(i), F(kind === 'pop' ? 3 : 4), kind === 'pop' ? pop(el) : wipe(el, arg), 'lin'));
+
+  /* ---------- E1 ---------- */
+  K.scene('e1', () => {
+    const st = $('#s1'), svg = K.wires(st), tl = K.timeline(), p1 = $('#p1'), cards = $$('.c1', st), on = $('#on1');
+    p1.style.transform = ''; const DY = 270 - p1.offsetHeight / 2 - p1.offsetTop;
+    figures(tl, 0, [[$('#semi1'), 'wipe', 'u'], [$('#dot1'), 'pop'], [$('#grid1'), 'wipe', 'd'], [$('#dome1'), 'wipe', 'u'], [$('#pind1'), 'pop'], [$('#pinl1'), 'wipe', 'd']]);
+    let t = F(7);
+    tl.add(t, F(2), paste(p1), 'lin'); tl.add(t, F(2), p => { if (p > 0) tf(p1, `translateY(${DY}px)` + (p < 1 ? ' rotate(-1deg) scale(1.03)' : '')); }, 'lin');
+    t += F(3);
+    const n = K.tw(tl, t, $('#p1t'));
+    t += F(n + 3);
+    tl.add(t, F(5), p => { if (p > 0) tf(p1, `translateY(${(DY * (1 - q(p, 5))).toFixed(1)}px)`); }, 'lin');
+    t += F(6);
+    const pb = B(p1), cb = cards.map(B), cy = cb[0].y + cb[0].h / 2;
+    const lines = [
+      dline(svg, [[pb.cx, pb.b], [pb.cx, 220], [cb[0].cx, 220], [cb[0].cx, cb[0].y]], V, KK),
+      dline(svg, [[cb[0].r, cy], [cb[1].x, cy]], G, KK),
+      dline(svg, [[cb[1].r, cy], [cb[2].x, cy]], G, KK),
+    ];
+    cards.forEach((c, i) => {
+      tl.add(t, F(5), lines[i], 'lin'); t += F(5);
+      tl.add(t, F(2), paste(c, 1, i % 2 ? -1 : 1), 'lin'); K.txt(tl, t + F(1), c); t += F(7);
+    });
+    tl.add(t, F(3), pop(on), 'lin');
+    return tl;
+  });
+
+  /* ---------- E2 ---------- */
+  K.scene('e2', () => {
+    const st = $('#s2'), svg = K.wires(st), tl = K.timeline(), srcs = $$('.src2', st), doc = $('#doc2'), rows = $$('.row2', doc), outs = $$('.out2', st);
+    figures(tl, 0, [[$('#circ2'), 'pop'], [$('#rect2'), 'wipe', 'u'], [$('#grid2'), 'wipe', 'r'], [$('#dome2'), 'wipe', 'u']]);
+    let t = F(5);
+    srcs.forEach((s, i) => { tl.add(t + F(i * 2), F(2), paste(s, 1, i % 2 ? -1 : 1), 'lin'); K.txt(tl, t + F(i * 2 + 1), s); });
+    tl.add(t + F(6), F(2), paste(doc), 'lin'); K.txt(tl, t + F(7), $('.ec', doc));
+    t += F(18);
+    const db = B(doc);
+    const COLS = [V, G, KK, V, G];
+    rows.forEach((r, i) => {
+      const sb = B(srcs[i]), sy = sb.y + sb.h / 2, ry = db.y + r.offsetTop + r.offsetHeight / 2, mx = 300 + i * 9;
+      const ln = dline(svg, [[sb.r, sy], [mx, sy], [mx, ry], [db.x, ry]], COLS[i], KK);
+      tl.add(t, F(5), ln, 'lin');
+      const v = $('.val', r);
+      tl.add(t + F(4), F(5), fx.type(v, v.dataset.v), 'lin');
+      tl.add(t + F(9), F(1), fx.mark($('[data-mark]', r), 'done'));
+      t += F(8);
+    });
+    t += F(3);
+    outs.forEach((o, i) => {
+      const ob = B(o);
+      tl.add(t, F(5), dline(svg, [[db.cx, db.b], [db.cx, 378], [ob.cx, 378], [ob.cx, ob.y]], KK, i === 2 ? V : G), 'lin');
+      tl.add(t + F(5), F(2), paste(o, 1, i % 2 ? -1 : 1), 'lin'); K.txt(tl, t + F(6), o);
+      t += F(7);
+    });
+    return tl;
+  });
+
+  /* ---------- E3 ---------- */
+  K.scene('e3', () => {
+    const st = $('#s3'), svg = K.wires(st), tl = K.timeline(), ag = $('#agent3'), rows = $$('.r3', st), out = $('#out3'), cap = $('#cap3'), cnt = $('#cnt3');
+    const ab = B(ag), cx = ab.cx, cy = ab.cy, R = 114;
+    // the ring that closes one step per source
+    const ring = document.createElementNS(NS, 'circle'); ring.setAttribute('class', 'ring'); ring.setAttribute('cx', cx); ring.setAttribute('cy', cy); ring.setAttribute('r', R);
+    ring.setAttribute('transform', `rotate(-90 ${cx} ${cy})`); const CR = 2 * Math.PI * R; ring.style.strokeDasharray = `${CR} ${CR}`; ring.style.strokeDashoffset = CR; svg.appendChild(ring);
+    tl.add(0, F(1), p => { if (p <= 0) { ring.style.strokeDashoffset = CR; cnt.textContent = '0/6'; cap.textContent = 'Opening the Hale file'; } });
+    figures(tl, 0, [[$('#grid3'), 'wipe', 'd'], [$('#vd3'), 'pop'], [$('#kd3'), 'pop']]);
+    tl.add(F(2), F(4), pop(ag), 'lin'); K.txt(tl, F(5), ag);
+    let t = F(8);
+    rows.forEach((r, i) => tl.add(t + F(i), F(2), paste(r, .45, i % 2 ? -1 : 1), 'lin'));
+    t += F(10);
+    const CAP = ['Listening to the call', 'Checking the balance', 'Reading the statement', 'Reading Dana’s email', 'Noting the deadline', 'Matching the household'];
+    const COLS = [V, G, KK, V, G, KK];
+    rows.forEach((r, i) => {
+      const rb = B(r), left = rb.x < cx, sx = left ? rb.r : rb.x, sy = rb.y + rb.h / 2;
+      const dx = sx - cx, dy = sy - cy, d = Math.hypot(dx, dy), ex = cx + dx / d * (R + 9), ey = cy + dy / d * (R + 9);
+      tl.add(t, F(1), p => { r.style.opacity = p >= 1 ? 1 : .45; }, 'lin');
+      tl.add(t, F(1), fx.text(cap, CAP[i]));
+      tl.add(t + F(1), F(5), dline(svg, [[sx, sy], [Math.round(ex), Math.round(ey)]], COLS[i], KK), 'lin');
+      tl.add(t + F(6), F(1), fx.mark($('[data-mark]', r), 'done'));
+      tl.add(t + F(6), F(1), p => { if (p >= 1) { cnt.textContent = `${i + 1}/6`; ring.style.strokeDashoffset = CR * (1 - (i + 1) / 6); } else if (p <= 0 && i === 0) cnt.textContent = '0/6'; }, 'lin');
+      t += F(9);
+    });
+    tl.add(t, F(1), fx.text(cap, 'Plan ready'));
+    const ob = B(out);
+    tl.add(t + F(1), F(4), dline(svg, [[cx, ab.b + 12], [cx, ob.y]], V, KK, 4), 'lin');
+    tl.add(t + F(5), F(2), paste(out), 'lin'); K.txt(tl, t + F(6), out);
+    return tl;
+  });
+
+  /* ---------- E4 ---------- */
+  const AG = [['Account opening', 38, 'key'], ['Money movement', 61, 'coins'], ['Bank links', 24, 'bank'], ['Beneficiary updates', 19, 'people']];
+  const LIT = [[V, G], [G, V], [V, KK], [G, V]];
+  K.scene('e4', () => {
+    const st = $('#s4'), svg = K.wires(st), tl = K.timeline(), bld = $('#bld4');
+    $$('.r4, .win', st).forEach(x => x.remove());
+    // windows: two per floor, four floors
+    const wins = [0, 1, 2, 3].map(f => [38, 118].map(dx => { const w = document.createElement('div'); w.className = 'win'; Object.assign(w.style, { left: `${bld.offsetLeft + dx}px`, top: `${128 + f * 74}px`, zIndex: 4, opacity: 0 }); st.appendChild(w); return w; }));
+    const rows = AG.map(([n, c, g], i) => { const r = document.createElement('div'); r.className = 'card ec r4'; Object.assign(r.style, { left: '520px', width: '390px', zIndex: 6, opacity: 0 });
+      r.innerHTML = `<i class="gl">${glyph(g)}</i><div><div class="t">${n}</div><div class="sub">filed this week</div></div><span class="end"><span class="big cnt">0</span><span class="mk">${K.markSVG('pending')}</span></span>`; st.appendChild(r);
+      const wy = 128 + i * 74 + 27; r.style.top = `${Math.round(wy - r.offsetHeight / 2)}px`; return r; });
+    K.applyIcons();
+    tl.add(0, F(1), p => { if (p <= 0) $('#tot4').textContent = '0'; });
+    figures(tl, 0, [[$('#grid4'), 'wipe', 'd'], [$('#vr4'), 'wipe', 'u'], [bld, 'wipe', 'u'], [$('#corn4'), 'wipe', 'r'], [$('#door4'), 'wipe', 'u'], [$('#leg4a'), 'wipe', 'u'], [$('#leg4b'), 'wipe', 'u'], [$('#tank4'), 'pop'], [$('#cap4'), 'pop'], [$('#kd4'), 'pop'], [$('#gs4'), 'wipe', 'r']]);
+    wins.flat().forEach((w, i) => tl.add(F(4 + i * .5), F(1), p => { w.style.opacity = p > 0 ? 1 : 0; w.style.background = ''; }, 'lin'));
+    tl.add(F(10), F(3), fx.fade($('#hd4')), 'lin'); K.txt(tl, F(10), $('#hd4'));
+    let t = F(14), tot = 0;
+    rows.forEach((r, i) => {
+      const before = tot; tot += AG[i][1];
+      const [wl, wr] = wins[i], wb = B(wr), y = wb.y + wb.h / 2, rb = B(r);
+      tl.add(t, F(1), p => { wl.style.background = p >= 1 ? LIT[i][0] : ''; }, 'lin');
+      tl.add(t + F(1), F(1), p => { wr.style.background = p >= 1 ? LIT[i][1] : ''; }, 'lin');
+      tl.add(t + F(2), F(5), dline(svg, [[wb.r + 4, y], [rb.x, y]], LIT[i][1], KK), 'lin');
+      tl.add(t + F(7), F(2), paste(r, 1, i % 2 ? -1 : 1), 'lin'); K.txt(tl, t + F(8), r);
+      tl.add(t + F(8), F(8), fx.count($('.cnt', r), AG[i][1]), 'lin');
+      tl.add(t + F(8), F(8), p => { if (p > 0) $('#tot4').textContent = Math.round(before + p * AG[i][1]); }, 'lin');
+      tl.add(t + F(16), F(1), p => { $('.mk', r).innerHTML = K.markSVG(p >= 1 ? 'done' : 'pending'); });
+      t += F(12);
+    });
+    return tl;
+  });
+})();
+</script>
+</body>
+</html>
