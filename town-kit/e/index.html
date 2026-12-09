@@ -31,15 +31,15 @@
   .st--wait::before { background: var(--V); }
   .prompt { height: 56px; padding: 0 18px; font-size: 16px; }
   .prompt .litwin { display: none; }
-  body:is(.p-icons-minimal, .p-icons-filled) .prompt .litwin { display: inline-grid; }
-  body:is(.p-icons-minimal, .p-icons-filled) .prompt .pdot { display: none; }
+  body:not(.p-icons-illus) .prompt .litwin { display: inline-grid; }
+  body:not(.p-icons-illus) .prompt .pdot { display: none; }
   .prompt .pdot { width: 12px; height: 12px; border-radius: 50%; background: var(--V); flex: none; }
   /* glyphs: drawn from the same figures; the Icons parameter swaps them for the kit icon sets */
   .gl { width: 40px; height: 40px; flex: none; position: relative; }
   .gl svg { width: 40px; height: 40px; display: block; filter: url(#ink); }
   .gl img { display: none; width: 32px; height: 32px; margin: 4px; object-fit: contain; }
-  body:is(.p-icons-minimal, .p-icons-filled) .gl svg { display: none; }
-  body:is(.p-icons-minimal, .p-icons-filled) .gl img { display: block; }
+  body:not(.p-icons-illus) .gl svg { display: none; }
+  body:not(.p-icons-illus) .gl img { display: block; }
   /* dot-ended lines */
   .dl path { fill: none; stroke: var(--K); stroke-width: 1.1; filter: url(#boilw); }
   .dl circle { filter: url(#boilw); }

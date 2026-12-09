@@ -137,7 +137,8 @@
   K.applyIcons = () => {
     document.querySelectorAll('img[src*="/icons"]').forEach(img => {
       const src = img.getAttribute("src"), m = src.match(/^(.*\/)icons(?:-[a-z]+)?\/([a-z]+)\.(webp|svg)$/); if (!m) return;
-      const want = K.icons === "illus" ? `${m[1]}icons/${m[2]}.webp` : `${m[1]}icons-${K.icons}/${m[2]}.svg`;
+      const ext = { minimal: "svg", filled: "svg" }[K.icons] || "webp";
+      const want = K.icons === "illus" ? `${m[1]}icons/${m[2]}.webp` : `${m[1]}icons-${K.icons}/${m[2]}.${ext}`;
       if (src !== want) img.setAttribute("src", want);
     });
   };
@@ -469,7 +470,7 @@
     ["line", "Card border", [["ink", "Ink"], ["light", "Light"], ["none", "Fill only"]], "ink"],
     ["shadow", "Card shadow", [["print", "Print"], ["soft", "Soft"], ["none", "None"]], "print"],
     ["grain", "Grain", [["fine", "Fine"], ["coarse", "Coarse"], ["off", "Off"]], "fine"],
-    ["icons", "Icons", [["illus", "Illustrated"], ["minimal", "Minimal"], ["filled", "Filled"]], "illus"],
+    ["icons", "Icons", [["illus", "Illustrated"], ["minimal", "Minimal"], ["filled", "Filled"], ["halftone", "Halftone"], ["picto", "Pictogram"]], "illus"],
   ];
   const STORE = "townkit-params";
   let P = {}; try { P = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { P = {}; }

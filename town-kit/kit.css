@@ -71,6 +71,12 @@ body.no-boil .card::after, body.no-boil .boil, body.no-boil .logo { filter: none
 .p-icons-filled .litwin { gap: 1.6px; filter: url(#litfill); }
 .p-icons-filled .litwin i { background: var(--ink); border-color: var(--ink); border-radius: .5px; }
 .p-icons-filled .litwin i.on { background: var(--gold); border-color: var(--gold); }
+.p-icons-halftone .litwin { gap: 1.6px; filter: url(#litfill); }
+.p-icons-halftone .litwin i { border: none; background: radial-gradient(circle, var(--ink) 0 .7px, transparent .9px) 0 0 / 2px 2px, var(--gold); box-shadow: 1px 1px 0 var(--forest); }
+.p-icons-halftone .litwin i.on { background: var(--gold); }
+.p-icons-picto .litwin { filter: url(#litmin); gap: 2.4px; }
+.p-icons-picto .litwin i { border-width: 1.6px; border-radius: 1.4px; }
+.p-icons-picto .litwin i.on { background: var(--ink); }
 
 /* rows */
 .row { display: grid; grid-template-columns: 1fr auto 20px; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--paper-3); font-size: 14.5px; }
