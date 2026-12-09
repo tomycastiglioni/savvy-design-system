@@ -2,7 +2,7 @@
    Savvy Town Kit · motion engine v0.2
    - One global clock that only advances in whole frames (default 10 fps).
    - Boil: three independent displacement filters re-seeded every other frame,
-     so neighbouring elements never wobble in sync.
+     so neighboring elements never wobble in sync.
    - Animated paper grain (offset jumps every frame).
    - Sprite sequences (replacement animation: robot walk, box opening…).
    - Auto connectors measured from layout, with a fixed gap so every arrow
@@ -25,6 +25,7 @@
     <filter id="boilw" filterUnits="userSpaceOnUse" x="-100" y="-100" width="1200" height="800"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter>
     <filter id="boil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter>
     <filter id="boil3" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="still" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter>
     <filter id="pencil" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feComposite in="d" in2="n" operator="arithmetic" k1="0" k2="1" k3="-.35" k4="0"/></filter>
     <filter id="tex" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="5" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.25" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="t"/><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1"/><feDisplacementMap in="t" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter>
   </svg>`;
@@ -77,7 +78,8 @@
     const frame = Math.floor(now / (1000 / K.fps));
     if (frame !== lastFrame) {
       lastFrame = frame;
-      if (K.boil && frame % 2 === 0) {
+      if (frame % 2 === 0) motionVars(frame);   // cheap; demos of every style run side by side
+      if (K.boil && K.mode === "boil" && frame % 2 === 0) {
         ["boil", "boil2", "boil3", "boilw"].forEach((id, i) => {
           const t = document.querySelector(`#${id} feTurbulence`); if (!t) return;
           seeds[i] = ((seeds[i] + i + 1) % 7) + 1; t.setAttribute("seed", seeds[i]);
@@ -99,6 +101,27 @@
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
+
+  /* ---------- motion styles: boil | jitter | redraw | misregister | still ----------
+     Global CSS vars, three independent sets so neighbors never move together. */
+  K.mode = "boil";
+  function rnd(f, i) { const x = Math.sin(f * 12.9898 + i * 78.233) * 43758.5453; return x - Math.floor(x); }
+  const sv = (k, v) => document.documentElement.style.setProperty(k, v);
+  function motionVars(frame) {
+    const f = Math.floor(frame / 2);
+    for (let i = 1; i <= 3; i++) {
+      const r = j => rnd(f, i * 10 + j) * 2 - 1;
+      sv(`--j${i}x`, `${(r(1) * 0.9).toFixed(2)}px`); sv(`--j${i}y`, `${(r(2) * 0.9).toFixed(2)}px`); sv(`--j${i}r`, `${(r(3) * 0.35).toFixed(2)}deg`);
+      const a = j => `${(3 + r(20 + j) * 2.5).toFixed(1)}px`;
+      sv(`--r${i}`, `${a(1)} ${a(2)} ${a(3)} ${a(4)} / ${a(5)} ${a(6)} ${a(7)} ${a(8)}`);
+      sv(`--i${i}`, `${(r(5) * 1.1).toFixed(1)}px ${(r(6) * 1.1).toFixed(1)}px ${(r(7) * 1.1).toFixed(1)}px ${(r(8) * 1.1).toFixed(1)}px`);
+      sv(`--m${i}x`, `${(1.6 + r(9) * 1.2).toFixed(1)}px`); sv(`--m${i}y`, `${(1.2 + r(10) * 1.2).toFixed(1)}px`);
+    }
+  }
+  K.setMode = m => {
+    document.body.classList.remove("m-" + K.mode); K.mode = m; document.body.classList.add("m-" + m);
+    document.querySelectorAll("[data-motion]").forEach(b => b.setAttribute("aria-pressed", b.dataset.motion === m));
+  };
 
   /* ---------- tween helpers: return fn(p, frame) ---------- */
   const tf = (el, s) => { el.style.transform = s; };
@@ -129,7 +152,7 @@
       };
     },
     /* Mac 01 · letter by letter: one letter per frame (or `per` per frame); each new letter lands loose and
-       pulls in to its neighbours, so the tracking tightens as the word grows. Optional light scribble underline
+       pulls in to its neighbors, so the tracking tightens as the word grows. Optional light scribble underline
        draws in and erases itself. Use with ease "lin" and duration F(fn.frames). */
     letters(el, o = {}) {
       const ls = splitLetters(el), N = ls.length, per = o.per || 1, fs = parseFloat(getComputedStyle(el).fontSize);
@@ -148,7 +171,7 @@
       };
       fn.frames = frames; return fn;
     },
-    /* Mac 02 · lines push up: each line appears whole, `gap` frames apart; the block re-centres and drifts up
+    /* Mac 02 · lines push up: each line appears whole, `gap` frames apart; the block re-centers and drifts up
        in stepped ease-out until it settles. Lines are .ln children, or measured from the wrapped text. */
     lines(el, o = {}) {
       const gs = splitLines(el), n = gs.length, gap = o.gap || 4;
@@ -182,6 +205,27 @@
       });
       const frames = subs.reduce((m, s) => Math.max(m, s.at + s.fn.frames), 1);
       const fn = p => { const k = p * frames; subs.forEach(s => s.fn(p >= 1 ? 1 : clamp((k - s.at) / s.fn.frames))); };
+      fn.frames = frames; return fn;
+    },
+    /* typewriter (typed prompts only): characters strike one after another at ~2 per frame, each landing a hair
+       off the baseline with its own ink weight; a pause after punctuation; a carriage caret rides the last letter. */
+    typewrite(el, o = {}) {
+      const ls = splitLetters(el), per = o.per || 2, at = []; let acc = 0;
+      ls.forEach((sp, j) => {
+        at.push(Math.floor(acc)); acc += 1 / per;
+        const ch = sp.textContent, endWord = !sp.nextElementSibling;
+        if (endWord) acc += 0.35; if (endWord && /[.,!?;:]/.test(ch)) acc += 2;
+        if (!sp.dataset.tw) { sp.dataset.tw = 1; sp.style.top = `${((rnd(j, 3) * 2 - 1) * 0.6).toFixed(2)}px`; sp.style.opacity = (0.8 + rnd(j, 5) * 0.2).toFixed(2); }
+      });
+      const caret = el._caret || (el._caret = Object.assign(document.createElement("span"), { className: "tw-caret" }));
+      const steps = Math.ceil(acc), frames = steps + (o.settle ?? 4);
+      const fn = p => {
+        el.style.visibility = "visible";
+        const k = Math.round(p * frames); let last = null;
+        ls.forEach((sp, j) => { const on = p > 0 && k >= at[j]; sp.style.visibility = on ? "visible" : "hidden"; sp.style.left = on && k === at[j] && p < 1 ? "0.6px" : "0px"; if (on) last = sp; });
+        const sc = el.parentElement && el.parentElement.querySelector(":scope > .caret"); if (sc) sc.style.visibility = p > 0 && p < 1 ? "hidden" : "";
+        if (p > 0 && p < 1 && k <= steps + 2) { (last || ls[0]).after(caret); caret.style.visibility = last ? "visible" : "hidden"; } else caret.remove();
+      };
       fn.frames = frames; return fn;
     },
     type(el, text) {
@@ -222,7 +266,7 @@
     /* replacement-animation walk: position steps + walk cycle (use with tl.each) */
     walk(el, img, srcs, x0, x1, y = 0) {
       return (p, f) => {
-        el.style.opacity = 1;
+        if (p > 0) el.style.opacity = 1;
         tf(el, `translate(${lerp(x0, x1, p)}px, ${y}px)`);
         img.src = srcs[p > 0 && p < 1 ? f % srcs.length : 0];
       };
@@ -283,6 +327,7 @@
       [[a, La, da], [b, Lb, db]].forEach(([q, L, d]) => { q.style.strokeDasharray = `${L} ${L}`; q.style.strokeDashoffset = er > 0 ? -L * er : L * (1 - d); q.style.opacity = p > 0 && p < 1 ? 1 : 0; });
     };
   };
+  K.tw = (tl, at, el, o) => { const fn = H.typewrite(el, o); tl.add(at, K.F(fn.frames), fn, "lin"); return fn.frames; };
   K.txt = (tl, at, el, o) => { const fn = H.textIn(el, o); tl.add(at, K.F(fn.frames), fn, "lin"); return fn.frames; };
   K.markSVG = markSVG;
   K.litwin = (on = 1) => `<span class="litwin" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i class="${i === on ? "on" : ""}"></i>`).join("")}</span>`;
@@ -364,7 +409,7 @@
   /* ---------- scenes: auto-play when visible, replay on click ---------- */
   const scenes = new Map();
   K.scene = (id, build) => scenes.set(id, { build });
-  K.play = id => { const s = scenes.get(id); if (!s) return; s.build().play(); };
+  K.play = id => { const s = scenes.get(id); if (!s) return; if (s.tl) running.delete(s.tl); s.tl = s.build(); s.tl.play(); };
   K.playAll = () => scenes.forEach((_, id) => K.play(id));
   K.ready = null;
 
@@ -394,5 +439,7 @@
     $$("[data-fps]").forEach(b => b.addEventListener("click", () => { K.fps = +b.dataset.fps; $$("[data-fps]").forEach(x => x.setAttribute("aria-pressed", x === b)); K.playAll(); }));
     const tog = (id, key, cls) => { const b = document.getElementById(id); if (!b) return; b.addEventListener("click", () => { K[key] = !K[key]; document.body.classList.toggle(cls, !K[key]); b.setAttribute("aria-pressed", K[key]); b.textContent = K[key] ? "On" : "Off"; }); };
     tog("tBoil", "boil", "no-boil"); tog("tGrain", "grain", "no-grain");
+    document.body.classList.add("m-boil");
+    $$("[data-motion]").forEach(b => b.addEventListener("click", () => K.setMode(b.dataset.motion)));
   });
 })();

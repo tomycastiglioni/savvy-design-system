@@ -10,6 +10,10 @@
 @font-face { font-family: "Family"; src: url("fonts/TestFamily-Medium.otf") format("opentype"); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: "Family"; src: url("fonts/TestFamily-Bold.otf") format("opentype"); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "Family"; src: url("fonts/TestFamily-Light.otf") format("opentype"); font-weight: 300; font-style: normal; font-display: swap; }
+/* Manrope (OFL, self-hosted): eyebrows, notes and longer body text. */
+@font-face { font-family: "Manrope"; src: url("fonts-oss/manrope-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("fonts-oss/manrope-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("fonts-oss/manrope-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 
 :root {
   --paper-0: #FBF8F1; --paper: #F3EEE3; --paper-2: #EAE3D3; --paper-3: #DCD2BC;
@@ -18,6 +22,7 @@
   --vermilion: #D4502C; --vermilion-soft: #F2D3C3;
   --gold: #C4952F; --gold-soft: #EAD7A4; --kraft: #E7D6B3; --brick: #C98E78;
   --font: "Family", Georgia, "Times New Roman", serif;
+  --sans: "Manrope", system-ui, sans-serif;
   --stroke: 1.25px; --radius: 3px;
   --print: 4px 4px 0 var(--paper-3);
 }
@@ -35,14 +40,14 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font); fo
 body.no-grain .grain::after { display: none; }
 
 /* ---------- type ---------- */
-.label { font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.label { font-family: var(--sans); font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
 .display { font-weight: 400; letter-spacing: -.01em; line-height: 1.05; }
 .italic { font-style: italic; }
 
 /* ---------- the one card: ink line drawn on a boiling layer ---------- */
 .card { position: relative; background: var(--paper-0); border-radius: var(--radius); box-shadow: var(--print); }
 .card::after { content: ""; position: absolute; inset: 0; border: var(--stroke) solid var(--ink); border-radius: inherit; pointer-events: none; filter: url(#boil2); }
-.card--sage { background: #EEF0E4; } .card--kraft { background: #F5EBD6; } .card--rose { background: #F7E7DD; }
+.card--sage { background: #EEF0E4; } .card--gold { background: #F7EDCC; } .card--kraft { background: #F5EBD6; } .card--rose { background: #F7E7DD; }
 body.no-boil .card::after, body.no-boil .boil, body.no-boil .logo { filter: none !important; }
 .boil { filter: url(#boil); } .boil2 { filter: url(#boil2); } .boil3 { filter: url(#boil3); }
 
@@ -113,7 +118,9 @@ body.no-boil .card::after, body.no-boil .boil, body.no-boil .logo { filter: none
 .page { max-width: 1180px; margin: 0 auto; padding: 0 32px 120px; }
 header.top { padding: 48px 0 24px; }
 header.top h1 { font-size: 60px; margin: 8px 0 12px; }
-header.top p { max-width: 720px; margin: 0; color: var(--ink-2); font-size: 18px; }
+header.top p, .lede, .scene__notes, .tile > div:not(.label):not(.demo):not(.mdemo), .muted, .sans { font-family: var(--sans); }
+p, .lede, .scene__notes div, .tile div { text-wrap: pretty; }
+header.top p { max-width: 720px; margin: 0; color: var(--ink-2); font-size: 16.5px; line-height: 1.55; }
 .optnav { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
 .optnav a { color: var(--ink); text-decoration: none; font-size: 13px; padding: 4px 10px; border: 1px solid var(--paper-3); border-radius: 3px; }
 .optnav a[aria-current] { background: var(--ink); color: var(--paper-0); border-color: var(--ink); }
@@ -125,11 +132,11 @@ section.block { padding: 64px 0 8px; }
 .kicker { display: flex; align-items: baseline; gap: 16px; margin-bottom: 8px; }
 .num { font-size: 13px; color: var(--ink-2); letter-spacing: .08em; }
 section.block > h2 { font-size: 40px; margin: 6px 0 10px; font-weight: 400; letter-spacing: -.01em; }
-.lede { max-width: 720px; color: var(--ink-2); margin: 0 0 28px; font-size: 17px; }
+.lede { max-width: 720px; color: var(--ink-2); margin: 0 0 28px; font-size: 16px; line-height: 1.55; }
 .scene { margin: 0 0 56px; }
 .scene__cap { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 16px; margin-bottom: 12px; }
 .scene__cap h3 { margin: 4px 0 0; font-size: 26px; font-weight: 400; }
-.scene__notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 14px; font-size: 14px; color: var(--ink-2); }
+.scene__notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 14px; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
 .scene__notes b { display: block; color: var(--ink); font-weight: 500; margin-bottom: 2px; }
 .stage-wrap { position: relative; width: 100%; overflow: hidden; border: var(--stroke) solid var(--ink); border-radius: var(--radius); }
 .stage { position: absolute; left: 0; top: 0; width: 960px; height: 540px; transform-origin: 0 0; background: var(--paper); overflow: hidden; }
@@ -147,3 +154,29 @@ section.block > h2 { font-size: 40px; margin: 6px 0 10px; font-weight: 400; lett
 .nw { white-space: nowrap; } .lt { position: relative; }
 svg.scribble { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 svg.scribble path { fill: none; stroke: #FFFDF8; stroke-linecap: round; filter: url(#pencil); }
+
+/* typewriter carriage caret */
+.tw-caret { display: inline-block; width: 0; height: 1em; position: relative; vertical-align: baseline; }
+.tw-caret::after { content: ""; position: absolute; left: 1px; bottom: -.16em; width: .5em; height: 2px; background: var(--ink); }
+
+/* ---------- motion styles (bar: Motion) ----------
+   boil = default. The others swap the moving displacement for a still one and move elements another way. */
+.m-jitter .card::after, .m-redraw .card::after, .m-misreg .card::after, .m-still .card::after,
+.m-jitter :is(.icon, .mark, .boil, .boil2, .boil3, .seal-img, .stamp, .holdtag, .wire, .avatar),
+.m-redraw :is(.icon, .mark, .boil, .boil2, .boil3, .seal-img, .stamp, .holdtag, .wire, .avatar),
+.m-misreg :is(.icon, .mark, .boil, .boil2, .boil3, .seal-img, .stamp, .holdtag, .wire, .avatar),
+.m-still :is(.icon, .mark, .boil, .boil2, .boil3, .seal-img, .stamp, .holdtag, .wire, .avatar) { filter: url(#still); }
+/* jitter: whole objects shuffle a fraction of a pixel on twos */
+.m-jitter :is(.card, .illus, .icon, .seal-img, .plaque) { translate: var(--j1x) var(--j1y); rotate: var(--j1r); }
+.m-jitter :is(.card, .illus, .icon, .seal-img, .plaque):nth-child(3n+2) { translate: var(--j2x) var(--j2y); rotate: var(--j2r); }
+.m-jitter :is(.card, .illus, .icon, .seal-img, .plaque):nth-child(3n) { translate: var(--j3x) var(--j3y); rotate: var(--j3r); }
+/* redraw: the ink line is re-drawn on twos: corners and edges land slightly differently, objects stay put */
+.m-redraw .card::after { inset: var(--i1); border-radius: var(--r1); }
+.m-redraw .card:nth-child(3n+2)::after { inset: var(--i2); border-radius: var(--r2); }
+.m-redraw .card:nth-child(3n)::after { inset: var(--i3); border-radius: var(--r3); }
+.m-redraw :is(.icon, .illus, .seal-img) { rotate: var(--j1r); }
+/* misregister: the ink layer prints a little off the paper layer, and the offset shifts on twos */
+.m-misreg .card::after { translate: var(--m1x) var(--m1y); }
+.m-misreg .card:nth-child(3n+2)::after { translate: calc(var(--m2x) * -1) var(--m2y); }
+.m-misreg .card:nth-child(3n)::after { translate: var(--m3x) calc(var(--m3y) * -1); }
+.m-misreg :is(.icon, .illus) { filter: drop-shadow(var(--m1x) var(--m1y) 0 rgba(212, 80, 44, .28)); }

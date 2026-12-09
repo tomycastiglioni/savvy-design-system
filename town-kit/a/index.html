@@ -6,13 +6,13 @@
 <title>Town Kit · Option A — Ink &amp; Paper</title>
 <link rel="stylesheet" href="../kit.css">
 <style>
-  /* ---------- Option A skin: ink on paper, colour through tinted cards, icons and logos ---------- */
+  /* ---------- Option A skin: ink on paper, color through tinted cards, icons and logos ---------- */
   .src { display: flex; align-items: center; gap: 8px; font-size: 14.5px; color: var(--ink-2); }
   .tab { width: 8px; height: 8px; border-radius: 2px; flex: none; }
   .wave { display: flex; align-items: center; gap: 3px; height: 26px; margin: 6px 0 4px; }
   .wave i { width: 3px; border-radius: 2px; background: var(--pencil); display: block; }
   .wave i.hot { background: var(--vermilion); }
-  .hl { background: linear-gradient(transparent 55%, var(--vermilion-soft) 55%); }
+  .hl { background: linear-gradient(transparent 55%, var(--vermilion-soft) 55%) 0 0 / var(--hl, 100%) 100% no-repeat; }
   .avatar { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 500; letter-spacing: .04em; color: var(--paper-0); flex: none; filter: url(#boil2); }
   .chip { font-size: 11.5px; padding: 2px 8px; border: 1px solid var(--paper-3); border-radius: 2px; color: var(--ink-2); background: var(--paper-0); }
   .bar-hatch { height: 8px; border: 1px solid var(--ink); border-radius: 1px; position: relative; overflow: hidden; filter: url(#boil2); }
@@ -24,24 +24,41 @@
   .ornband { height: 34px; background-size: auto 100%; background-repeat: repeat-x; filter: url(#boil3); }
   .orn-img { height: 120px; object-fit: contain; filter: url(#boil3); }
   .textdemo .ln { display: block; }
+  .demo.stage { position: relative; width: auto; height: 150px; transform: none; }
   table.rules { width: 100%; border-collapse: collapse; font-size: 15px; }
   table.rules th, table.rules td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--paper-3); vertical-align: top; }
   table.rules th { font-weight: 500; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); border-bottom: var(--stroke) solid var(--ink); }
+  /* A3: collapsed source cards, the one being read lights up */
+  .col3 { top: 0; height: 540px; width: 256px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+  .src3 { padding: 10px 14px; opacity: 0; transition: none; }
+  .src3 .body3 { max-height: 0; overflow: hidden; }
+  .src3 .src .muted { font-size: 10.5px; white-space: nowrap; }
+  .src3 .src [data-mark] { margin-left: 6px; }
+  .src3.on { box-shadow: 0 0 0 4px var(--gold-soft), 0 0 22px 6px rgba(234, 215, 164, .75), var(--print); }
+  .stage .card div { text-wrap: pretty; }
+  .rowtab.on { background: linear-gradient(90deg, var(--gold-soft), transparent); }
+  .peek { z-index: 0; } .peek img { height: 110px; display: block; filter: url(#boil); }
+  .peek i { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--ink); }
+  /* motion styles exploration */
+  .mdemo { position: relative; height: 170px; background: var(--paper); border-radius: 2px; overflow: hidden; }
+  .mdemo .card { position: absolute; left: 18px; right: 18px; top: 22px; display: flex; gap: 12px; align-items: center; padding: 12px 14px; }
+  .mdemo .illus { left: auto; right: 20px; bottom: 6px; height: 64px; }
+  .mdemo .seal-img { position: absolute; left: 24px; bottom: 14px; width: 50px; height: 50px; }
   .swatch { overflow: hidden; } .swatch i { display: block; height: 70px; } .swatch div { padding: 8px 10px; font-size: 13px; } .swatch code { font-family: inherit; color: var(--ink-2); font-size: 12px; }
 </style>
 </head>
 <body>
 <div class="page">
   <header class="top">
-    <nav class="optnav"><a href="../">All options</a><a href="../a/" aria-current="page">A · Ink &amp; Paper</a><a href="../b/">B · Brownstone ornament</a><a href="../c/">C · Objects at work</a></nav>
-    <div class="label">Savvy · Rebrand 2027 · Dummy UX · Town Kit v0.2</div>
+    <nav class="optnav"><a href="../">All options</a><a href="../a/" aria-current="page">A · Ink &amp; Paper</a><a href="../b/">B · Brownstone ornament</a><a href="../c/">C · Objects at work</a><a href="../d/">D · Side by side</a></nav>
+    <div class="label">Savvy · Rebrand 2027 · Dummy UX · Town Kit v0.3</div>
     <h1 class="display">Option A <span class="italic">Ink &amp; Paper</span></h1>
-    <p>The v0.1 kit revised with your notes: logos, icons and small graphics are back (in the Town style), colour comes from tinted paper, everything boils a little, arrows share one length, the robot actually takes the job and walks off, and a pencil marks what matters.</p>
+    <p>Ink cards on tinted paper, with logos, icons and small graphics in the Town style. Typed prompts use the typewriter and start centered; layouts re-center as cards come and go; sources light up one at a time; status is green for done and yellow for waiting.</p>
   </header>
 
   <nav class="bar">
     <div class="group"><span class="label">Frame rate</span><button class="btn" data-fps="8">8</button><button class="btn" data-fps="10" aria-pressed="true">10</button><button class="btn" data-fps="12">12</button><button class="btn" data-fps="24">24</button></div>
-    <div class="group"><span class="label">Boil</span><button class="btn" id="tBoil" aria-pressed="true">On</button></div>
+    <div class="group"><span class="label">Motion</span><button class="btn" data-motion="boil" aria-pressed="true">Boil</button><button class="btn" data-motion="jitter">Jitter</button><button class="btn" data-motion="redraw">Redraw</button><button class="btn" data-motion="misreg">Misregister</button><button class="btn" data-motion="still">Still</button></div>
     <div class="group"><span class="label">Grain</span><button class="btn" id="tGrain" aria-pressed="true">On</button></div>
     <div class="group" style="margin-left:auto"><button class="btn" onclick="TownKit.playAll()">Replay all</button></div>
   </nav>
@@ -57,7 +74,7 @@
       <div class="stage-wrap" data-scene="a1">
         <div class="stage grain" id="s1">
           <svg class="wires" viewBox="0 0 960 540"></svg>
-          <div class="card prompt" id="p1" style="left:270px;top:40px;width:420px;height:50px"><span data-litwin="1"></span><span id="p1t">Tell me when any account’s cash goes above <span id="p1amt">$50,000</span>.</span><span class="caret"></span></div>
+          <div class="card prompt" id="p1" style="left:270px;top:40px;width:420px;height:50px"><span data-litwin="1"></span><span id="p1t" data-noanim>Tell me when any account’s cash goes above <span id="p1amt">$50,000</span>.</span><span class="caret"></span></div>
           <div class="card card--sage" id="n1" style="left:330px;top:130px;width:300px;height:70px;display:flex;align-items:center;gap:14px;padding:0 16px"><img class="icon" src="../assets/icons/clock.webp" alt=""><div><div class="label">Trigger</div><div style="font-size:19px">Daily balance check</div></div></div>
           <div class="card card--kraft" id="n2" style="left:330px;top:240px;width:300px;height:70px;display:flex;align-items:center;gap:14px;padding:0 16px"><img class="icon" src="../assets/icons/coins.webp" alt=""><div><div class="label">Condition · <span data-logo="schwab"></span></div><div style="font-size:19px">Cash above $50,000</div></div></div>
           <div class="card card--rose" id="n3" style="left:330px;top:350px;width:300px;height:70px;display:flex;align-items:center;gap:14px;padding:0 16px"><img class="icon" src="../assets/icons/checklist.webp" alt=""><div><div class="label">Action · <svg class="logo" style="display:inline-block;width:14px;height:14px;vertical-align:-2px" viewBox="0 0 24 24"><path id="hsp"/></svg> CRM</div><div style="font-size:19px">Create a task for the advisor</div></div></div>
@@ -70,9 +87,9 @@
         </div>
       </div>
       <div class="scene__notes">
-        <div><b>Arrows</b>Measured from the layout with one fixed gap, so every arrow is the same length.</div>
+                <div><b>Typewriter</b>Only typed requests use it: the prompt sits in the middle while it types, then moves up and the workflow builds under it.</div>
         <div><b>Robot</b>Four-frame walk cycle. It walks in, takes the Action card and carries it out of frame.</div>
-        <div><b>Pencil</b>Underlines the number that matters in the request before the workflow builds.</div>
+        <div><b>Pencil</b>Underlines the number that matters once the request has moved up.</div>
       </div>
     </article>
 
@@ -82,8 +99,8 @@
       <div class="stage-wrap" data-scene="a2">
         <div class="stage grain" id="s2">
           <svg class="wires" viewBox="0 0 960 540"></svg>
-          <div class="card prompt" id="p2" style="left:180px;top:30px;width:600px;height:50px"><span data-litwin="1"></span><span id="p2t">Open a Roth IRA for the Hale household and fund it from checking.</span><span class="caret"></span></div>
-          <div id="list2" style="left:40px;top:122px;width:240px">
+          <div class="card prompt" id="p2" style="left:180px;top:30px;width:600px;height:50px"><span data-litwin="1"></span><span id="p2t" data-noanim>Open a Roth IRA for the Hale household and fund it from checking.</span><span class="caret"></span></div>
+          <div id="list2" style="left:170px;top:146px;width:240px">
             <div class="label" style="margin-bottom:6px">Reading</div>
             <div class="row"><span class="src"><span data-logo="salesforce"></span>Client record</span><span></span><span data-mark="pending"></span></div>
             <div class="row"><span class="src"><span data-logo="fidelity"></span>Account rules</span><span></span><span data-mark="pending"></span></div>
@@ -91,7 +108,7 @@
             <div class="row"><span class="src"><span data-logo="box"></span>ID on file</span><span></span><span data-mark="pending"></span></div>
             <div class="row"><span class="src"><span data-logo="docusign"></span>Envelope</span><span></span><span data-mark="pending"></span></div>
           </div>
-          <div class="card" id="doc2" style="left:330px;top:116px;width:320px">
+          <div class="card" id="doc2" style="left:470px;top:130px;width:320px">
             <div class="card__head"><img class="icon" src="../assets/icons/document.webp" alt="" style="width:26px;height:26px"><span class="card__title">Roth IRA application</span><span class="label"><span data-logo="fidelity"></span></span></div>
             <div class="rule"></div>
             <div class="card__body">
@@ -101,20 +118,20 @@
               <div class="row"><span>ID</span><span class="val" data-v="Driver’s license"></span><span data-mark="pending"></span></div>
               <div class="row"><span>Signature</span><span class="val" data-v="Envelope ready"></span><span data-mark="pending"></span></div>
             </div>
-            <img class="seal-img" id="seal2" src="../assets/orn/seal-gold.webp" alt="" style="position:absolute;right:120px;bottom:-86px;width:72px;height:72px;opacity:0">
+            <img class="seal-img" id="seal2" src="../assets/orn/seal-gold.webp" alt="" style="position:absolute;left:112px;bottom:-30px;width:64px;height:64px;opacity:0;z-index:3">
           </div>
-          <div id="out2" style="left:560px;top:130px;width:250px;display:grid;gap:14px">
+          <div id="out2" style="left:550px;top:150px;width:250px;display:grid;gap:14px">
             <div class="card card--sage" style="padding:11px 14px;display:flex;gap:12px;align-items:center"><img class="icon" src="../assets/icons/bank.webp" alt=""><div style="flex:1"><div style="font-size:16.5px">Account opened</div><div class="label"><span data-logo="fidelity"></span></div></div><span data-mark="done"></span></div>
-            <div class="card card--kraft" style="padding:11px 14px;display:flex;gap:12px;align-items:center"><img class="icon" src="../assets/icons/key.webp" alt=""><div style="flex:1"><div style="font-size:16.5px">Bank linked</div><div class="label">Checking ·4821</div></div><span data-mark="done"></span></div>
-            <div class="card card--rose" style="padding:11px 14px"><div style="display:flex;gap:12px;align-items:center"><img class="icon" src="../assets/icons/coins.webp" alt=""><div style="flex:1;font-size:16.5px">Move &nbsp;<span id="amt2">$25,000</span></div><span data-mark="person"></span></div><div style="margin:8px 0 0 42px"><span class="holdtag">Held for <b>M. Ortiz</b></span></div></div>
+            <div class="card card--sage" style="padding:11px 14px;display:flex;gap:12px;align-items:center"><img class="icon" src="../assets/icons/key.webp" alt=""><div style="flex:1"><div style="font-size:16.5px">Bank linked</div><div class="label">Checking ·4821</div></div><span data-mark="done"></span></div>
+            <div class="card card--gold" style="padding:11px 14px"><div style="display:flex;gap:12px;align-items:center"><img class="icon" src="../assets/icons/coins.webp" alt=""><div style="flex:1;font-size:16.5px">Move &nbsp;<span id="amt2">$25,000</span></div><span data-mark="person"></span></div><div style="margin:8px 0 0 42px"><span class="holdtag">Held for <b>M. Ortiz</b></span></div></div>
           </div>
           <img class="pencil-tool" id="pen2" src="../assets/obj/pencil.webp" alt="">
         </div>
       </div>
       <div class="scene__notes">
         <div><b>Logos</b>Real source logos in one forest green, with paper texture and boil, so they read as records.</div>
-        <div><b>Less at the end</b>Once the sources are read, that column leaves and the document slides over, so the end frame is simple.</div>
-        <div><b>Seal + pencil</b>A gold seal files the document; the pencil circles the one thing waiting on a person.</div>
+        <div><b>Always centered</b>Sources and document sit centered; once read, the sources leave and the document and outcomes re-center.</div>
+        <div><b>Status color</b>Done outcomes are green, the item waiting on a person is yellow and gets the pencil circle. The seal sits on the card edge, clear of the text.</div>
       </div>
     </article>
 
@@ -124,36 +141,47 @@
       <div class="stage-wrap" data-scene="a3">
         <div class="stage grain" id="s3">
           <svg class="wires" viewBox="0 0 960 540"></svg>
-          <!-- left -->
-          <div class="card card--rose src3" style="left:36px;top:40px;width:256px;height:122px;padding:10px 14px">
-            <div class="src"><svg class="logo" viewBox="0 0 24 24" data-p="zoom"></svg><span style="color:var(--ink)">Client call</span><span class="muted" style="margin-left:auto">Tue 2:14 pm</span></div>
-            <div class="wave" id="wave"></div>
-            <div style="font-size:13.5px;line-height:1.35">“…we should <span class="hl" id="hl3">roll over the old 401(k)</span> this year.”</div>
+          <div class="col3" style="left:36px">
+            <div class="card card--rose src3">
+              <div class="src"><svg class="logo" viewBox="0 0 24 24" data-p="zoom"></svg><span style="color:var(--ink)">Client call</span><span class="muted" style="margin-left:auto">Tue 2:14 PM</span><span data-mark="pending"></span></div>
+              <div class="body3"><div class="wave" id="wave" style="margin:12px 0 12px"></div>
+              <div style="font-size:13.5px;line-height:1.4;padding-bottom:2px">“…we should <span class="hl" id="hl3">roll over the old 401(k)</span> this year.”</div></div>
+            </div>
+            <div class="card card--sage src3">
+              <div class="src"><span data-logo="schwab"></span><span style="color:var(--ink)">Checking ·4821</span><span class="muted" style="margin-left:auto">Balance</span><span data-mark="pending"></span></div>
+              <div class="body3"><div style="display:flex;align-items:flex-end;gap:10px;margin-top:10px;padding-bottom:2px"><div><div class="big">$25,000</div><div class="muted" style="margin-top:7px">Idle for 30 days</div></div>
+                <svg width="110" height="52" viewBox="0 0 110 52" style="margin-left:auto;overflow:visible">
+                  <path d="M2 46 H108" stroke="var(--paper-3)" stroke-width="1" fill="none"/>
+                  <path d="M2 30 H108" stroke="var(--paper-3)" stroke-width="1" stroke-dasharray="2 3" fill="none"/>
+                  <path d="M2 14 H108" stroke="var(--paper-3)" stroke-width="1" stroke-dasharray="2 3" fill="none"/>
+                  <path id="sparkA" d="M2 40 C 18 38, 26 34, 38 35 S 58 28, 68 22 S 88 10, 104 8 L104 46 L2 46 Z" fill="var(--sage-soft)" opacity="0"/>
+                  <path class="pencil-line" id="spark" d="M2 40 C 18 38, 26 34, 38 35 S 58 28, 68 22 S 88 10, 104 8" style="stroke:var(--forest);stroke-width:2"/>
+                  <circle id="sparkD" cx="104" cy="8" r="3.2" fill="var(--forest)" opacity="0"/>
+                  <g font-family="Manrope, sans-serif" font-size="8" fill="var(--ink-2)"><text x="2" y="52">Nov</text><text x="92" y="52">Dec</text></g>
+                </svg></div></div>
+            </div>
+            <div class="card card--kraft src3">
+              <div class="src"><span data-logo="box"></span><span style="color:var(--ink)">401(k) statement</span><span class="muted" style="margin-left:auto">PDF · 3 pp</span><span data-mark="pending"></span></div>
+              <div class="body3"><div style="display:flex;gap:12px;align-items:center;margin-top:10px;padding-bottom:2px"><img class="icon icon--lg" src="../assets/icons/document.webp" alt=""><div style="font-size:13.5px">Vested balance <b style="font-weight:500">$184,200</b><br><span class="muted">Plan · Former employer</span></div></div></div>
+            </div>
           </div>
-          <div class="card card--sage src3" style="left:36px;top:192px;width:256px;height:122px;padding:10px 14px">
-            <div class="src"><span data-logo="schwab"></span><span style="color:var(--ink)">Checking ·4821</span><span class="muted" style="margin-left:auto">Balance</span></div>
-            <div style="display:flex;align-items:flex-end;gap:10px;margin-top:8px"><div><div class="big">$25,000</div><div class="muted">Idle for 30 days</div></div><svg width="96" height="44" viewBox="0 0 96 44" style="margin-left:auto;overflow:visible"><path class="pencil-line" id="spark" d="M2 38 C 18 36, 26 30, 38 32 S 58 24, 68 18 S 86 6, 94 4" style="stroke:var(--forest);stroke-width:2"/></svg></div>
+          <div class="col3" style="left:668px">
+            <div class="card card--rose src3">
+              <div class="src"><span data-logo="gmail"></span><span style="color:var(--ink)">Dana Hale</span><span class="muted" style="margin-left:auto">Email · 9:02 AM</span><span data-mark="pending"></span></div>
+              <div class="body3"><div style="display:flex;gap:10px;margin-top:10px;padding-bottom:2px"><span class="avatar" style="background:var(--brick)">DH</span><div style="font-size:13.5px;line-height:1.38"><b style="font-weight:500">Before year end?</b><br><span class="muted">“Can we get the rollover done before December&nbsp;31?”</span></div></div></div>
+            </div>
+            <div class="card card--rose src3">
+              <div class="src"><span data-logo="salesforce"></span><span style="color:var(--ink)">Deadline</span><span class="muted" style="margin-left:auto">Task due</span><span data-mark="pending"></span></div>
+              <div class="body3"><div style="display:flex;gap:14px;align-items:flex-end;margin-top:10px;padding-bottom:2px"><div><div class="big">Dec 31</div><div class="muted" style="margin-top:7px">Contributions close</div></div><div style="flex:1"><div class="bar-hatch"><i id="hatch" style="width:72%"></i></div><div class="muted" style="text-align:right;margin-top:4px">45 days left</div></div></div></div>
+            </div>
+            <div class="card card--sage src3">
+              <div class="src"><span data-logo="salesforce"></span><span style="color:var(--ink)">Hale household</span><span class="muted" style="margin-left:auto">2 accounts</span><span data-mark="pending"></span></div>
+              <div class="body3"><div style="display:flex;align-items:center;gap:6px;margin-top:12px;padding-bottom:2px"><span class="avatar" style="background:var(--brick)">DH</span><span class="avatar" style="background:var(--forest-2);margin-left:-10px">SH</span><div style="margin-left:auto;display:grid;gap:4px;justify-items:end"><span class="chip">Joint ·7730</span><span class="chip">Checking ·4821</span></div></div></div>
+            </div>
           </div>
-          <div class="card card--kraft src3" style="left:36px;top:344px;width:256px;height:122px;padding:10px 14px">
-            <div class="src"><span data-logo="box"></span><span style="color:var(--ink)">401(k) statement</span><span class="muted" style="margin-left:auto">PDF · 3 pp</span></div>
-            <div style="display:flex;gap:12px;align-items:center;margin-top:10px"><img class="icon icon--lg" src="../assets/icons/document.webp" alt=""><div style="font-size:13.5px">Vested balance <b style="font-weight:500">$184,200</b><br><span class="muted">Plan · Former employer</span></div></div>
-          </div>
-          <!-- right -->
-          <div class="card card--rose src3" style="left:668px;top:40px;width:256px;height:122px;padding:10px 14px">
-            <div class="src"><span data-logo="gmail"></span><span style="color:var(--ink)">Email from Dana Hale</span><span class="muted" style="margin-left:auto">9:02</span></div>
-            <div style="display:flex;gap:10px;margin-top:10px"><span class="avatar" style="background:var(--brick)">DH</span><div style="font-size:13.5px;line-height:1.35"><b style="font-weight:500">Before year end?</b><br><span class="muted">“Can we get the rollover done before December 31?”</span></div></div>
-          </div>
-          <div class="card card--rose src3" style="left:668px;top:192px;width:256px;height:122px;padding:10px 14px">
-            <div class="src"><span data-logo="salesforce"></span><span style="color:var(--ink)">Deadline</span><span class="muted" style="margin-left:auto">Task due</span></div>
-            <div style="display:flex;gap:14px;align-items:flex-end;margin-top:8px"><div><div class="big">Dec 31</div><div class="muted">Contributions close</div></div><div style="flex:1"><div class="bar-hatch"><i id="hatch" style="width:72%"></i></div><div class="muted" style="text-align:right;margin-top:4px">45 days left</div></div></div>
-          </div>
-          <div class="card card--sage src3" style="left:668px;top:344px;width:256px;height:122px;padding:10px 14px">
-            <div class="src"><span data-logo="salesforce"></span><span style="color:var(--ink)">Hale household</span><span class="muted" style="margin-left:auto">2 accounts</span></div>
-            <div style="display:flex;align-items:center;gap:6px;margin-top:14px"><span class="avatar" style="background:var(--brick)">DH</span><span class="avatar" style="background:var(--forest-2);margin-left:-10px">SH</span><div style="margin-left:auto;display:grid;gap:4px;justify-items:end"><span class="chip">Joint ·7730</span><span class="chip">Checking ·4821</span></div></div>
-          </div>
-          <!-- agent -->
-          <img class="illus" id="bot3" src="../assets/illus/bot-tall.webp" alt="" style="left:454px;top:22px;height:96px">
-          <div class="card" id="agent3" style="left:352px;top:116px;width:256px">
+          <!-- agent, with the robot peeking over it -->
+          <div class="peek" id="peek3" style="left:423px;top:80px;width:117px;height:110px"><img src="../assets/illus/bot-peek.webp" alt=""><i style="left:42px;top:66px"></i><i style="left:76px;top:66px"></i></div>
+          <div class="card" id="agent3" style="left:352px;top:186px;width:256px;z-index:2">
             <div class="card__head"><span class="card__title">Onboarding agent</span><span class="label" id="cnt3">0 of 6</span></div>
             <div class="rule"></div>
             <div class="card__body" id="rows3" style="padding-top:4px">
@@ -170,8 +198,8 @@
       </div>
       <div class="scene__notes">
         <div><b>Back from the original</b>Waveform, sparkline, statement, avatars, deadline bar, account chips: same content, redrawn in ink, pencil and tinted paper.</div>
-        <div><b>Colour</b>Each source keeps a tint and a matching tab in the agent’s list, the way the original colour-coded it, but quieter.</div>
-        <div><b>Sequence</b>One source at a time: card enters, its wire draws, its row checks. Read cards step back to keep focus.</div>
+        <div><b>One at a time</b>Sources wait folded to a single line. On its turn a card lights up and opens; once read it folds back with a check. No wires.</div>
+        <div><b>Robot</b>Peeks over the agent card while it works, and its eyes follow your cursor.</div>
       </div>
     </article>
 
@@ -183,14 +211,14 @@
           <svg class="wires" viewBox="0 0 960 540"></svg>
           <div id="wins4"></div>
           <img class="illus boil" id="house4" src="../assets/illus/brownstone.webp" alt="" style="left:110px;top:50px;height:440px;z-index:1">
-          <img class="illus" id="pigeon4" src="../assets/illus/pigeon.webp" alt="" style="left:282px;top:428px;height:52px;z-index:2">
+          <img class="illus" id="pigeon4" src="../assets/seq/pigeon-up.webp" alt="" style="left:270px;top:424px;height:60px;z-index:2">
           <div id="agents4"></div>
         </div>
       </div>
       <div class="scene__notes">
         <div><b>Straight lines</b>Each card sits level with its window, so the gold leader is one straight line.</div>
         <div><b>Icons</b>Each agent gets an illustrated icon: key, coins, bank, people.</div>
-        <div><b>Idle</b>The pigeon hops now and then; the house boils very slightly.</div>
+        <div><b>Idle</b>The pigeon pecks at the sidewalk (two drawings from Figma); the house boils very slightly.</div>
       </div>
     </article>
   </section>
@@ -199,7 +227,7 @@
   <section class="block">
     <div class="kicker"><span class="num">02</span><span class="label">Foundations</span></div>
     <h2>One card, tinted paper, illustrated icons</h2>
-    <p class="lede">One container only: the ink card. Colour comes from four paper tints and the illustrations, never from coloured borders or pills.</p>
+    <p class="lede">One container only: the ink card. Color comes from four paper tints and the illustrations, never from colored borders or pills.</p>
     <div class="grid g4">
       <div class="card tile"><div class="label">Card</div><div>Ink line on its own boiling layer, offset print shadow.</div></div>
       <div class="card card--sage tile"><div class="label">Card · sage</div><div>Money in, accounts, households.</div></div>
@@ -244,16 +272,25 @@
   <section class="block">
     <div class="kicker"><span class="num">03</span><span class="label">Motion</span></div>
     <h2>Text, pencil, sprites</h2>
-    <p class="lede">Matched to Mac’s two tests (Title Option 02 and Two Lines Option 01), held on the same 10 fps clock as everything else. These are now the default text motion in all three options: titles use letter by letter, paragraphs and prompts use lines or letters at 3 per frame.</p>
+    <p class="lede">Matched to Mac’s two tests (Title Option 02 and Two Lines Option 01), held on the same 10 fps clock as everything else. Card text uses letter by letter (single lines) and lines push up (wrapped text). Only typed prompts use the typewriter.</p>
     <div class="grid g3">
       <div class="card tile"><div class="demo"><div id="t1" style="position:absolute;left:0;right:0;top:34px;text-align:center;font-size:52px;font-weight:700;letter-spacing:-.01em">Strategy</div></div><div><div class="label">Mac 01 · letter by letter</div>One letter per frame. Each lands loose and pulls in, so the tracking tightens as the word builds; a light scribble draws under it and erases.</div><button class="btn" data-replay="t1">Play</button></div>
-      <div class="card tile"><div class="demo"><div id="t2" style="position:absolute;left:20px;right:20px;top:34px;font-size:30px;font-weight:700;line-height:1.02;letter-spacing:-.01em"><span class="ln" style="display:block">Run a frontier</span><span class="ln" style="display:block">wealth management</span><span class="ln" style="display:block">practice.</span></div></div><div><div class="label">Mac 02 · lines push up</div>Each line pops in whole, one frame apart. The block re-centres and drifts up in stepped ease-out until it settles.</div><button class="btn" data-replay="t2">Play</button></div>
-      <div class="card tile"><div class="demo"><div style="position:absolute;left:16px;right:16px;top:30px;font-size:17px;line-height:1.35"><span id="t3">Open a Roth IRA for the Hale household and fund it from checking.</span></div></div><div><div class="label">Mac 01 · in a prompt</div>The same letter-by-letter at 3 letters a frame, so a typed request reads in about two seconds.</div><button class="btn" data-replay="t3">Play</button></div>
+      <div class="card tile"><div class="demo"><div id="t2" style="position:absolute;left:20px;right:20px;top:34px;font-size:30px;font-weight:700;line-height:1.02;letter-spacing:-.01em"><span class="ln" style="display:block">Run a frontier</span><span class="ln" style="display:block">wealth management</span><span class="ln" style="display:block">practice.</span></div></div><div><div class="label">Mac 02 · lines push up</div>Each line pops in whole, one frame apart. The block re-centers and drifts up in stepped ease-out until it settles.</div><button class="btn" data-replay="t2">Play</button></div>
+      <div class="card tile"><div class="demo"><div style="position:absolute;left:16px;right:16px;top:30px;font-size:17px;line-height:1.35"><span id="t3">Open a Roth IRA for the Hale household and fund it from checking.</span></div></div><div><div class="label">Typewriter · prompts only</div>Typed requests strike in about two characters a frame, each a hair off the baseline, with a pause after punctuation and a carriage caret.</div><button class="btn" data-replay="t3">Play</button></div>
     </div>
     <div class="grid g3" style="margin-top:24px">
       <div class="card tile"><div class="demo" id="m1"><svg class="wires" width="100%" height="150" style="position:absolute;left:0;top:0;overflow:visible"></svg><div id="m1w" style="position:absolute;left:40px;top:52px;font-size:22px">Before December 31</div><img class="pencil-tool" src="../assets/obj/pencil.webp" alt="" style="width:44px"></div><div><div class="label">Pencil · underline</div>The pencil rides the tip of the line.</div><button class="btn" data-replay="m1">Play</button></div>
       <div class="card tile"><div class="demo" id="m2"><svg class="wires" width="100%" height="150" style="position:absolute;left:0;top:0;overflow:visible"></svg><div id="m2w" style="position:absolute;left:96px;top:50px;font-size:26px">$25,000</div><img class="pencil-tool" src="../assets/obj/pencil.webp" alt="" style="width:44px"></div><div><div class="label">Pencil · circle</div>For the one number someone must act on.</div><button class="btn" data-replay="m2">Play</button></div>
       <div class="card tile"><div class="demo" id="m3"><img id="m3r" src="../assets/seq/robot0.webp" style="position:absolute;left:0;top:14px;height:124px" alt=""></div><div><div class="label">Sprite · walk cycle</div>Four drawings, one per frame, position steps.</div><button class="btn" data-replay="m3">Play</button></div>
+    </div>
+    <h3 style="font-size:24px;font-weight:400;margin:48px 0 6px">Motion styles · how still things stay alive</h3>
+    <p class="lede" style="margin-bottom:18px">Boil is one way to keep a frame breathing. Here are four others on the same card, seal and drawing, all on the same 10 fps clock. Use the Motion buttons in the bar to try any of them across the whole page.</p>
+    <div class="grid g3">
+      <div class="card tile"><div class="mdemo m-boil"><div class="card card--sage"><img class="icon" src="../assets/icons/coins.webp" alt=""><div style="flex:1"><div style="font-size:16px">Cash above $50,000</div><div class="label">Condition</div></div><span data-mark="done"></span></div><img class="seal-img" src="../assets/orn/seal-wax-green.webp" alt=""><img class="illus boil" src="../assets/seq/pigeon-up.webp" alt=""></div><div><div class="label">Boil</div>Lines re-trace on twos through a moving displacement. Lively, a little nervous.</div></div>
+      <div class="card tile"><div class="mdemo m-jitter"><div class="card card--sage"><img class="icon" src="../assets/icons/coins.webp" alt=""><div style="flex:1"><div style="font-size:16px">Cash above $50,000</div><div class="label">Condition</div></div><span data-mark="done"></span></div><img class="seal-img" src="../assets/orn/seal-wax-green.webp" alt=""><img class="illus boil" src="../assets/seq/pigeon-up.webp" alt=""></div><div><div class="label">Jitter</div>Each object shifts under a pixel and turns a fraction of a degree on twos. Lines stay clean.</div></div>
+      <div class="card tile"><div class="mdemo m-redraw"><div class="card card--sage"><img class="icon" src="../assets/icons/coins.webp" alt=""><div style="flex:1"><div style="font-size:16px">Cash above $50,000</div><div class="label">Condition</div></div><span data-mark="done"></span></div><img class="seal-img" src="../assets/orn/seal-wax-green.webp" alt=""><img class="illus boil" src="../assets/seq/pigeon-up.webp" alt=""></div><div><div class="label">Redraw</div>The ink outline is re-drawn on twos: corners and edges land a little differently, objects stay put.</div></div>
+      <div class="card tile"><div class="mdemo m-misreg"><div class="card card--sage"><img class="icon" src="../assets/icons/coins.webp" alt=""><div style="flex:1"><div style="font-size:16px">Cash above $50,000</div><div class="label">Condition</div></div><span data-mark="done"></span></div><img class="seal-img" src="../assets/orn/seal-wax-green.webp" alt=""><img class="illus boil" src="../assets/seq/pigeon-up.webp" alt=""></div><div><div class="label">Misregister</div>Ink prints slightly off the paper, like letterpress, and the offset drifts on twos.</div></div>
+      <div class="card tile"><div class="mdemo m-still"><div class="card card--sage"><img class="icon" src="../assets/icons/coins.webp" alt=""><div style="flex:1"><div style="font-size:16px">Cash above $50,000</div><div class="label">Condition</div></div><span data-mark="done"></span></div><img class="seal-img" src="../assets/orn/seal-wax-green.webp" alt=""><img class="illus boil" src="../assets/seq/pigeon-up.webp" alt=""></div><div><div class="label">Still</div>Hand-drawn edges, no idle motion. Only the scene animation moves.</div></div>
     </div>
     <table class="rules" style="margin-top:36px">
       <tr><th>Moment</th><th>Frames @10fps</th><th>Notes</th></tr>
@@ -275,6 +312,7 @@
 (() => {
   const K = TownKit, fx = K.fx, F = K.F, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const ROBOT = [0, 1, 2, 3].map(i => `../assets/seq/robot${i}.webp`); K.preload(ROBOT);
+  const PIG = ['../assets/seq/pigeon-up.webp', '../assets/seq/pigeon-peck.webp']; K.preload(PIG);
   // inline logo paths that were authored as raw svgs
   $$('svg[data-p]').forEach(s => s.innerHTML = `<path d="${TownLogos[s.dataset.p]}"/>`);
   $('#hsp').setAttribute('d', TownLogos.hubspot);
@@ -293,9 +331,11 @@
     const ul = K.pencilMark(svg, $('#p1amt'), 'underline', 3);
     const bot = $('#bot1'), img = $('#bot1img'), paper = $('#bot1paper');
     let t = 0;
-    tl.add(t, F(4), fx.rise($('#p1')));
-    const lt1 = fx.letters($('#p1t'), { per: 3 }); tl.add(t + F(3), F(lt1.frames), lt1, 'lin'); t += F(lt1.frames - 3);
-    tl.add(t += F(6), F(7), fx.pencilDraw(ul, $('#pen1')), 'lin');
+    const p1 = $('#p1'), DY = 205;   // the prompt types in the middle of the frame, then moves up
+    tl.add(t, F(4), p => { p1.style.opacity = p; p1.style.transform = `translateY(${DY + 6 * (1 - p)}px)`; });
+    t += F(3) + F(K.tw(tl, t + F(3), $('#p1t')));
+    tl.add(t += F(4), F(6), p => { if (p > 0) p1.style.transform = `translateY(${DY * (1 - p)}px)`; }, 'inOut');
+    tl.add(t += F(7), F(7), fx.pencilDraw(ul, $('#pen1')), 'lin');
     tl.add(t += F(9), F(5), fx.draw(w1), 'inOut');
     tl.add(t += F(5), F(4), fx.rise($('#n1'))); K.txt(tl, t + F(2), $('#n1'));
     tl.add(t += F(6), F(5), fx.draw(w2), 'inOut');
@@ -306,10 +346,11 @@
     t += F(8);
     tl.each(t, F(14), fx.walk(bot, img, ROBOT, -120, 236, 0));
     t += F(15);
-    // takes the card: card shrinks toward the robot's hands, paper appears in hand
-    tl.add(t, F(4), p => { const n3 = $('#n3'); n3.style.transformOrigin = '0 30%'; n3.style.transform = `translate(${-p * 42}px, ${-p * 14}px) scale(${1 - p * 0.86})`; n3.style.opacity = 1 - p * 0.9; if (p >= 1) n3.style.opacity = 0; }, 'in');
+    // takes the card: card shrinks toward the robot's hands, paper appears in hand (p = 0 leaves the card alone)
+    tl.add(t, F(4), p => { if (p <= 0) return; const n3 = $('#n3'); n3.style.transformOrigin = '0 30%'; n3.style.transform = `translate(${-p * 42}px, ${-p * 14}px) scale(${1 - p * 0.86})`; n3.style.opacity = p >= 1 ? 0 : 1 - p * 0.9; }, 'in');
     tl.add(t + F(3), F(1), p => { paper.style.opacity = p >= 1 ? 1 : 0; });
     tl.add(t + F(3), F(3), p => { $('#ghost3').style.opacity = p; $('#ghost3').style.border = '1.25px dashed var(--pencil)'; });
+    tl.add(0, F(1), p => { if (p <= 0) { bot.style.opacity = 0; paper.style.opacity = 0; img.src = ROBOT[0]; } });
     tl.add(t + F(6), F(3), fx.stamp($('#st1'), -4));
     // carries it out of frame
     tl.each(t + F(9), F(22), fx.walk(bot, img, ROBOT, 236, 1000, 0));
@@ -320,19 +361,19 @@
   K.scene('a2', () => {
     const st = $('#s2'), svg = K.wires(st), tl = K.timeline();
     const list = $('#list2'), doc = $('#doc2'), outs = $$('#out2 > .card'), lrows = $$('#list2 .row'), drows = $$('#doc2 .row');
-    const wIn = K.link(svg, list, 'r', doc, 'l', { y1: K.box(doc).y + 140, y2: K.box(doc).y + 140 });
-    const SHIFT = -150;
-    // outcome wires are drawn from the document's final (shifted) position
+    const SHIFT = -310;   // sources + document centered → document + outcomes centered
     const db = K.box(doc), dx = db.r + SHIFT, dy = db.y + 60;
     const outW = outs.map(o => { const b = K.box(o); const x2 = b.x - 6, y2 = b.cy; const mx = Math.round((dx + b.x) / 2); return K.svgPath(svg, Math.abs(dy - y2) < 1 ? `M${dx} ${dy} L${x2} ${y2}` : `M${dx} ${dy} H${mx} V${y2} H${x2}`); });
     const circ = K.pencilMark(svg, $('#amt2'), 'circle', 2);
+    const p2 = $('#p2'), DY = 215;
     let t = 0;
-    tl.add(t, F(4), fx.rise($('#p2')));
-    const lt2 = fx.letters($('#p2t'), { per: 3 }); tl.add(t + F(3), F(lt2.frames), lt2, 'lin'); t += F(lt2.frames - 3);
-    tl.add(t += F(5), F(4), fx.rise(list)); K.txt(tl, t + F(2), list);
-    tl.add(t += F(5), F(4), fx.rise(doc)); K.txt(tl, t + F(2), doc);
-    tl.add(t, F(5), fx.draw(wIn), 'inOut');
-    t += F(6);
+    tl.add(t, F(4), p => { p2.style.opacity = p; p2.style.transform = `translateY(${DY + 6 * (1 - p)}px)`; });
+    t += F(3) + F(K.tw(tl, t + F(3), $('#p2t')));
+    tl.add(t += F(4), F(6), p => { if (p > 0) p2.style.transform = `translateY(${DY * (1 - p)}px)`; }, 'inOut');
+    tl.add(t += F(7), F(4), fx.rise(list)); K.txt(tl, t + F(2), list);
+    tl.add(t += F(3), F(4), fx.rise(doc)); K.txt(tl, t + F(2), doc);
+    tl.add(0, F(1), p => { if (p <= 0) { doc.style.transform = ''; list.style.opacity = 0; } });
+    t += F(8);
     lrows.forEach((r, i) => {
       const v = $('.val', drows[i]);
       tl.add(t, F(1), fx.mark($('[data-mark]', r), 'done'));
@@ -341,41 +382,58 @@
       t += F(8);
     });
     tl.add(t += F(2), F(3), fx.stamp($('#seal2'), -8));
-    // the read column leaves; the document slides over
-    tl.add(t += F(8), F(4), p => { list.style.opacity = 1 - p; wIn.style.opacity = 1 - p; });
-    tl.add(t + F(3), F(6), p => { doc.style.transform = `translateX(${SHIFT * p}px)`; }, 'inOut');
-    t += F(10);
+    // the read column leaves; the document slides over and everything re-centers
+    tl.add(t += F(8), F(4), p => { if (p > 0) list.style.opacity = 1 - p; });
+    tl.add(t + F(3), F(7), p => { doc.style.transform = `translateX(${SHIFT * p}px)`; }, 'inOut');
+    t += F(11);
     outs.forEach((o, i) => { tl.add(t, F(5), fx.draw(outW[i]), 'inOut'); tl.add(t + F(4), F(4), fx.rise(o)); K.txt(tl, t + F(6), o); t += F(6); });
     tl.add(t += F(6), F(8), fx.pencilDraw(circ, $('#pen2')), 'lin');
     return tl;
   });
 
   /* ---------- A3 ---------- */
+  const WAVE = [6,10,8,14,9,18,12,20,16,22,18,24,20,14,22,12,16,10,14,8,12,6,10,7];
+  const waveAt = f => $$('#wave i').forEach((b, i) => { b.style.height = `${Math.max(3, WAVE[i] * (0.45 + 0.55 * Math.abs(Math.sin(f * 0.9 + i * 0.7))))}px`; });
+  // the peeking robot's eyes follow the cursor
+  (() => {
+    const peek = $('#peek3'), eyes = $$('#peek3 i'), home = [[42, 66], [76, 66]];
+    addEventListener('pointermove', e => {
+      const r = peek.getBoundingClientRect(); if (!r.width) return;
+      const k = r.width / 117;
+      eyes.forEach((el, i) => {
+        const cx = r.left + home[i][0] * k, cy = r.top + home[i][1] * k, dx = e.clientX - cx, dy = e.clientY - cy, d = Math.hypot(dx, dy) || 1, m = Math.min(4.2, d / 40);
+        el.style.transform = `translate(${(dx / d * m).toFixed(1)}px, ${(dy / d * m).toFixed(1)}px)`;
+      });
+    });
+  })();
   K.scene('a3', () => {
     const st = $('#s3'), svg = K.wires(st), tl = K.timeline();
-    const cards = $$('.src3', st), rows = $$('#rows3 .rowtab'), agent = $('#agent3');
-    const LX = [318, 326, 334], RX = [642, 634, 626];
-    const wires = cards.map((c, i) => {
-      const b = K.box(c), r = K.box(rows[i]), ry = Math.round(r.cy);
-      return i < 3 ? K.svgPath(svg, `M${b.r} ${b.cy} H${LX[i]} V${ry} H${K.box(agent).x - 6}`)
-                   : K.svgPath(svg, `M${b.x} ${b.cy} H${RX[i - 3]} V${ry} H${K.box(agent).r + 6}`);
-    });
-    const ul = K.pencilMark(svg, $('#hl3'), 'underline', 2);
+    const cards = $$('.src3', st), rows = $$('#rows3 .rowtab'), agent = $('#agent3'), peek = $('#peek3');
+    const bodyH = cards.map(c => $('.body3', c).scrollHeight);
+    const open = (c, i) => p => { $('.body3', c).style.maxHeight = `${bodyH[i] * p}px`; };
+    const setOn = (c, r) => p => { c.classList.toggle('on', p > 0 && p < 1); r.classList.toggle('on', p > 0 && p < 1); c.style.opacity = p > 0 && p < 1 ? 1 : 0.55; };
     let t = 0;
-    tl.add(t, F(4), fx.rise(agent)); K.txt(tl, t + F(2), agent); tl.add(t, F(4), fx.rise($('#bot3')));
-    t += F(8);
+    tl.add(t, F(4), fx.rise(agent)); K.txt(tl, t + F(2), agent);
+    tl.add(t + F(4), F(5), p => { peek.style.transform = `translateY(${(1 - p) * 96}px)`; }, 'out');
+    tl.add(0, F(1), p => { if (p <= 0) { cards.forEach((c, i) => { $('.body3', c).style.maxHeight = '0px'; c.classList.remove('on'); }); rows.forEach(r => r.classList.remove('on')); $('#sparkA').style.opacity = 0; $('#sparkD').style.opacity = 0; waveAt(0); } });
+    t += F(6);
+    cards.forEach((c, i) => tl.add(t + F(i), F(3), p => { c.style.opacity = 0.55 * p; c.style.transform = `translateY(${4 * (1 - p)}px)`; }));
+    t += F(10);
     cards.forEach((c, i) => {
-      tl.add(t, F(4), fx.rise(c)); K.txt(tl, t + F(2), c);
-      if (i === 0) { tl.add(t + F(4), F(6), fx.pencilDraw(ul, $('#pen3')), 'lin'); t += F(6); }
-      if (i === 1) tl.add(t + F(3), F(6), fx.draw($('#spark')), 'lin');
-      if (i === 4) tl.add(t + F(3), F(6), p => $('#hatch').style.width = `${72 * p}%`, 'out');
-      tl.add(t + F(4), F(6), fx.draw(wires[i]), 'inOut');
-      tl.add(t + F(10), F(1), fx.mark($('[data-mark]', rows[i]), 'done'));
-      tl.add(t + F(10), F(1), fx.text($('#cnt3'), `${i + 1} of 6`));
-      tl.add(t + F(12), F(3), p => c.style.opacity = 1 - p * 0.45);
-      t += F(13);
+      const span = i === 0 ? 30 : 22;
+      tl.add(t, F(span), setOn(c, rows[i]), 'lin');
+      tl.add(t, F(4), open(c, i));
+      K.txt(tl, t + F(3), $('.body3', c));
+      if (i === 0) { tl.each(t, F(span), (p, f) => waveAt(p > 0 && p < 1 ? f : 0)); tl.add(t + F(12), F(6), p => $('#hl3').style.setProperty('--hl', `${100 * p}%`), 'lin'); }
+      if (i === 1) { tl.add(t + F(5), F(7), fx.draw($('#spark')), 'lin'); tl.add(t + F(8), F(4), p => $('#sparkA').style.opacity = p * 0.9); tl.add(t + F(12), F(1), p => $('#sparkD').style.opacity = p >= 1 ? 1 : 0); }
+      if (i === 4) tl.add(t + F(5), F(6), p => $('#hatch').style.width = `${72 * p}%`, 'out');
+      tl.add(t + F(span - 4), F(1), fx.mark($('.src [data-mark]', c), 'done'));
+      tl.add(t + F(span - 4), F(1), fx.mark($('[data-mark]', rows[i]), 'done'));
+      tl.add(t + F(span - 4), F(1), fx.text($('#cnt3'), `${i + 1} of 6`));
+      tl.add(t + F(span - 3), F(4), p => { if (p > 0) $('.body3', c).style.maxHeight = `${bodyH[i] * (1 - p)}px`; }, 'inOut');
+      t += F(span + 1);
     });
-    tl.add(t, F(3), p => cards.forEach(c => c.style.opacity = 0.55 + 0.45 * p));
+    tl.add(t, F(3), p => { if (p > 0) cards.forEach(c => c.style.opacity = 0.55 + 0.45 * p); });
     return tl;
   });
 
@@ -409,16 +467,18 @@
       tl.add(t + F(16), F(1), p => { if (p >= 1) c.lastElementChild.outerHTML = K.markSVG('done'); else if (!c.querySelector('.mark--pending')) c.lastElementChild.outerHTML = K.markSVG('pending'); });
       t += F(12);
     });
-    tl.each(t, F(40), (p, f) => { $('#pigeon4').style.transform = (f % 14 === 3 || f % 14 === 4) ? 'translate(6px,-5px)' : (f % 14 > 4 ? 'translate(6px,0)' : ''); });
+    // pecking loop from the two Figma drawings: up · peck peck · up · peck · up …
+    const PECK = 'uuuuuuuuppuupuuuuuuuuuuppppuuuuuuuuupupu';
+    tl.each(0, F(900), (p, f) => { $('#pigeon4').src = PIG[PECK[f % PECK.length] === 'p' ? 1 : 0]; $('#pigeon4').style.transform = Math.floor(f / PECK.length) % 2 ? 'translateX(8px)' : ''; });
     return tl;
   });
 
   /* ---------- motion demos ---------- */
   K.scene('t1', () => { const fn = fx.letters($('#t1'), { scribble: true }); return K.timeline().add(F(2), F(fn.frames), fn, 'lin'); });
   K.scene('t2', () => { const fn = fx.lines($('#t2')); return K.timeline().add(F(2), F(fn.frames), fn, 'lin'); });
-  K.scene('t3', () => { const fn = fx.letters($('#t3'), { per: 3 }); return K.timeline().add(F(2), F(fn.frames), fn, 'lin'); });
-  K.scene('m1', () => { const s = $('#m1 svg'); s.innerHTML = ''; const p = K.pencilMark(s, $('#m1w'), 'underline', 3); s.parentElement.classList.add('stage'); return K.timeline().add(F(2), F(8), fx.pencilDraw(p, $('#m1 .pencil-tool')), 'lin'); });
-  K.scene('m2', () => { const s = $('#m2 svg'); s.innerHTML = ''; const p = K.pencilMark(s, $('#m2w'), 'circle', 2); s.parentElement.classList.add('stage'); return K.timeline().add(F(2), F(9), fx.pencilDraw(p, $('#m2 .pencil-tool')), 'lin'); });
+  K.scene('t3', () => { const fn = fx.typewrite($('#t3')); return K.timeline().add(F(2), F(fn.frames), fn, 'lin'); });
+  K.scene('m1', () => { const s = $('#m1 svg'); s.innerHTML = ''; s.parentElement.classList.add('stage'); const p = K.pencilMark(s, $('#m1w'), 'underline', 3); return K.timeline().add(F(2), F(8), fx.pencilDraw(p, $('#m1 .pencil-tool')), 'lin'); });
+  K.scene('m2', () => { const s = $('#m2 svg'); s.innerHTML = ''; s.parentElement.classList.add('stage'); const p = K.pencilMark(s, $('#m2w'), 'circle', 2); return K.timeline().add(F(2), F(9), fx.pencilDraw(p, $('#m2 .pencil-tool')), 'lin'); });
   K.scene('m3', () => { const w = $('#m3r'); return K.timeline().each(0, F(30), fx.walk(w, w, ROBOT, -70, 300, 0)); });
   ['t1', 't2', 't3', 'm1', 'm2', 'm3'].forEach(id => $('#' + id).closest('.tile').dataset.scene = id);
 })();

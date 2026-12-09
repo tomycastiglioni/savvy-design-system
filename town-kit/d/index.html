@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Town Kit · Option D — Side by side</title>
+<link rel="stylesheet" href="../kit.css">
+<style>
+  /* ---------- Option D skin: a framed illustration beside a quiet, conventional UI ---------- */
+  :root { --line: #DCD3C1; --soft: #F6F1E6; --ok-bg: #E4ECDD; --ok: #2E6A50; --wait-bg: #F7EDCC; --wait: #7A5A12; }
+  .ill { background: var(--soft); border-radius: 14px; box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+  .ill .pic { position: absolute; left: 0; right: 0; top: 0; bottom: 84px; display: grid; place-items: center; }
+  .ill .pic img { display: block; max-width: 78%; max-height: 82%; object-fit: contain; filter: url(#boil); }
+  .ill .cap { position: absolute; left: 24px; right: 24px; bottom: 22px; }
+  .ill .cap .t { font-size: 19px; margin-top: 3px; }
+  .ui { background: #FFFDF8; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line), 0 10px 24px -16px rgba(28,27,24,.25); }
+  .ui-head { display: flex; align-items: center; gap: 10px; padding: 16px 20px 12px; }
+  .ui-head .ttl { font-size: 18px; }
+  .ui-head .meta { margin-left: auto; font-family: var(--sans); font-size: 12px; color: var(--ink-2); }
+  .ui-row { display: flex; align-items: center; gap: 12px; padding: 11px 20px; border-top: 1px solid #EEE7D8; font-size: 15px; }
+  .ui-row .sub { font-family: var(--sans); font-size: 12px; color: var(--ink-2); }
+  .ui-row .end { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+  .ui-row.on { background: #FBF4E1; }
+  .ui-row .val { font-family: var(--sans); font-size: 13px; color: var(--ink-2); }
+  .dprompt { display: flex; align-items: center; gap: 12px; padding: 0 18px; font-size: 16px; border-radius: 10px; background: #FFFDF8; box-shadow: inset 0 0 0 1px var(--line), 0 10px 24px -16px rgba(28,27,24,.25); }
+  .dprompt .caret { width: 1px; height: 1.1em; background: var(--ink); margin-left: auto; flex: none; }
+  .stepn { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); background: #FFFDF8; flex: none; position: relative; z-index: 1; }
+  .pill { font-family: var(--sans); font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+  .pill--ok { background: var(--ok-bg); color: var(--ok); } .pill--wait { background: var(--wait-bg); color: var(--wait); }
+  .prog { height: 4px; border-radius: 4px; background: #EEE7D8; margin: 0 20px 14px; overflow: hidden; } .prog i { display: block; height: 100%; width: 0; background: var(--ok); }
+  .mini { padding: 14px 16px; }
+  .mini .t { font-size: 16px; margin: 6px 0 8px; }
+  .stage .ui div, .stage .ill div { text-wrap: pretty; }
+  .glow4 { position: absolute; background: var(--gold); opacity: 0; mix-blend-mode: multiply; z-index: 2; }
+  .stage > .ui, .stage > .ill, .stage > .dprompt { position: absolute; }
+  /* the UI side stays crisp: no boil on its lines */
+  .ui .icon, .ui .mark, .ui .logo { filter: none; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <nav class="optnav"><a href="../">All options</a><a href="../a/">A · Ink &amp; Paper</a><a href="../b/">B · Brownstone ornament</a><a href="../c/">C · Objects at work</a><a href="../d/" aria-current="page">D · Side by side</a></nav>
+    <div class="label">Savvy · Rebrand 2027 · Dummy UX · Town Kit v0.3</div>
+    <h1 class="display">Option D <span class="italic">Side by side</span></h1>
+    <p>The most conventional of the four. Every scene is two panels: on the left, one illustration in its own card, boiling quietly and reacting to what happens; on the right, a clean product UI with hairline cards, status pills and plain motion. The stop-motion lives in the picture, the interface stays calm.</p>
+  </header>
+
+  <nav class="bar">
+    <div class="group"><span class="label">Frame rate</span><button class="btn" data-fps="8">8</button><button class="btn" data-fps="10" aria-pressed="true">10</button><button class="btn" data-fps="12">12</button><button class="btn" data-fps="24">24</button></div>
+    <div class="group"><span class="label">Motion</span><button class="btn" data-motion="boil" aria-pressed="true">Boil</button><button class="btn" data-motion="jitter">Jitter</button><button class="btn" data-motion="redraw">Redraw</button><button class="btn" data-motion="misreg">Misregister</button><button class="btn" data-motion="still">Still</button></div>
+    <div class="group"><span class="label">Grain</span><button class="btn" id="tGrain" aria-pressed="true">On</button></div>
+    <div class="group" style="margin-left:auto"><button class="btn" onclick="TownKit.playAll()">Replay all</button></div>
+  </nav>
+
+  <section class="block">
+    <div class="kicker"><span class="num">01</span><span class="label">Scenes</span></div>
+    <h2>Picture on the left, work on the right</h2>
+
+    <!-- D1 -->
+    <article class="scene">
+      <div class="scene__cap"><div><span class="label">Simple · 3 steps</span><h3>A typed request becomes a workflow</h3></div><button class="btn" data-replay="d1">Replay</button></div>
+      <div class="stage-wrap" data-scene="d1">
+        <div class="stage grain" id="s1">
+          <div class="ill" id="ill1" style="left:40px;top:40px;width:360px;height:460px"><div class="pic"><img id="tw1" src="../assets/illus/typewriter.webp" alt=""></div><div class="cap"><div class="label">The request</div><div class="t">Typed once, in plain words</div></div></div>
+          <div class="dprompt" id="p1" style="left:440px;top:40px;width:480px;height:54px"><span data-litwin="1"></span><span id="p1t" data-noanim>Tell me when any account’s cash goes above $50,000.</span><span class="caret"></span></div>
+          <div class="ui" id="wf1" style="left:440px;top:122px;width:480px">
+            <div class="ui-head"><span class="ttl">Workflow</span><span class="meta">3 steps</span></div>
+            <div id="rail1" style="position:absolute;left:32px;top:72px;width:1px;height:0;background:var(--line)"></div>
+            <div class="ui-row step1"><span class="stepn">1</span><div><div class="label">Trigger</div><div>Daily balance check</div></div><span class="end"><img class="icon" src="../assets/icons/clock.webp" style="width:24px;height:24px" alt=""></span></div>
+            <div class="ui-row step1"><span class="stepn">2</span><div><div class="label">Condition</div><div>Cash above $50,000 · <span data-logo="schwab" style="display:inline-block"></span></div></div><span class="end"><img class="icon" src="../assets/icons/coins.webp" style="width:24px;height:24px" alt=""></span></div>
+            <div class="ui-row step1"><span class="stepn">3</span><div><div class="label">Action</div><div>Create a task for the advisor</div></div><span class="end"><span class="pill pill--ok" id="on1" style="opacity:0">On</span><img class="icon" src="../assets/icons/checklist.webp" style="width:24px;height:24px" alt=""></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="scene__notes">
+        <div><b>Two panels</b>The illustration sits in its own card with a caption. The UI keeps to hairlines, rounded corners and one green.</div>
+        <div><b>Picture reacts</b>The typewriter shakes on the frames a key strikes, then rests. That is the only stop-motion on the right-hand story.</div>
+        <div><b>UI motion</b>Typewriter text in the prompt, steps join one at a time along a thin rail, a green pill turns it on.</div>
+      </div>
+    </article>
+
+    <!-- D2 -->
+    <article class="scene">
+      <div class="scene__cap"><div><span class="label">Medium · 5 fields → 3 outcomes</span><h3>It builds and files the paperwork</h3></div><button class="btn" data-replay="d2">Replay</button></div>
+      <div class="stage-wrap" data-scene="d2">
+        <div class="stage grain" id="s2">
+          <div class="ill" id="ill2" style="left:40px;top:40px;width:360px;height:460px"><div class="pic"><img id="fold2" src="../assets/seq/folder0.webp" alt=""></div><div class="cap"><div class="label">Filing</div><div class="t">The form rises out of the folder</div></div></div>
+          <div class="ui" id="doc2" style="left:440px;top:40px;width:480px">
+            <div class="ui-head"><img class="icon" src="../assets/icons/document.webp" style="width:24px;height:24px" alt=""><span class="ttl">Roth IRA application</span><span class="meta"><span data-logo="fidelity"></span></span></div>
+            <div class="ui-row"><span>Client</span><span class="end"><span class="val" data-v="Dana Hale"></span><span data-mark="pending"></span></span></div>
+            <div class="ui-row"><span>Registration</span><span class="end"><span class="val" data-v="Roth IRA"></span><span data-mark="pending"></span></span></div>
+            <div class="ui-row"><span>Funding</span><span class="end"><span class="val" data-v="From checking ·4821"></span><span data-mark="pending"></span></span></div>
+            <div class="ui-row"><span>ID</span><span class="end"><span class="val" data-v="Driver’s license"></span><span data-mark="pending"></span></span></div>
+            <div class="ui-row"><span>Signature</span><span class="end"><span class="val" data-v="Envelope ready"></span><span data-mark="pending"></span></span></div>
+          </div>
+          <div class="ui mini out2" style="left:440px;top:350px;width:150px"><span class="pill pill--ok">Done</span><div class="t">Account opened</div><div class="sub" style="font-family:var(--sans);font-size:12px;color:var(--ink-2)">Fidelity</div></div>
+          <div class="ui mini out2" style="left:605px;top:350px;width:150px"><span class="pill pill--ok">Done</span><div class="t">Bank linked</div><div style="font-family:var(--sans);font-size:12px;color:var(--ink-2)">Checking ·4821</div></div>
+          <div class="ui mini out2" style="left:770px;top:350px;width:150px;background:#FFF9E8"><span class="pill pill--wait">Waiting</span><div class="t">Move $25,000</div><div style="font-family:var(--sans);font-size:12px;color:var(--ink-2)">Held for M. Ortiz</div></div>
+        </div>
+      </div>
+      <div class="scene__notes">
+        <div><b>Picture reacts</b>The folder opens in four drawings as the form fills: one drawing for every second field.</div>
+        <div><b>Status color</b>Green pills for done, yellow for the item waiting on a person. Nothing else carries color.</div>
+        <div><b>Calm</b>Values type in, checks land, outcome cards rise 6px. No connectors needed.</div>
+      </div>
+    </article>
+
+    <!-- D3 -->
+    <article class="scene">
+      <div class="scene__cap"><div><span class="label">Complex · 6 sources → 1 agent</span><h3>Onboarding agent reads six sources</h3></div><button class="btn" data-replay="d3">Replay</button></div>
+      <div class="stage-wrap" data-scene="d3">
+        <div class="stage grain" id="s3">
+          <div class="ill" id="ill3" style="left:40px;top:40px;width:360px;height:460px"><div class="pic"><img id="bot3" src="../assets/illus/bot-desk.webp" alt=""></div><div class="cap"><div class="label">At the desk</div><div class="t" id="cap3">Reading the Hale file</div></div>
+            <img class="seal-img" id="seal3" src="../assets/orn/seal-wax-green.webp" alt="" style="position:absolute;right:20px;top:20px;width:64px;height:64px;opacity:0"></div>
+          <div class="ui" id="agent3" style="left:440px;top:40px;width:480px">
+            <div class="ui-head"><span class="ttl">Onboarding agent</span><span class="meta" id="cnt3">0 of 6</span></div>
+            <div class="prog"><i id="prog3"></i></div>
+            <div class="ui-row r3"><svg class="logo" viewBox="0 0 24 24" data-p="zoom"></svg><div><div>Client call</div><div class="sub">“…roll over the old 401(k) this year.”</div></div><span class="end"><span data-mark="pending"></span></span></div>
+            <div class="ui-row r3"><span data-logo="schwab"></span><div><div>Checking ·4821</div><div class="sub">$25,000 idle for 30 days</div></div><span class="end"><span data-mark="pending"></span></span></div>
+            <div class="ui-row r3"><span data-logo="box"></span><div><div>401(k) statement</div><div class="sub">Vested balance $184,200</div></div><span class="end"><span data-mark="pending"></span></span></div>
+            <div class="ui-row r3"><span data-logo="gmail"></span><div><div>Email from Dana Hale</div><div class="sub">Before December&nbsp;31?</div></div><span class="end"><span data-mark="pending"></span></span></div>
+            <div class="ui-row r3"><span data-logo="salesforce"></span><div><div>Deadline</div><div class="sub">Contributions close Dec 31</div></div><span class="end"><span data-mark="pending"></span></span></div>
+            <div class="ui-row r3"><span data-logo="salesforce"></span><div><div>Hale household</div><div class="sub">Joint ·7730 · Checking ·4821</div></div><span class="end"><span data-mark="pending"></span></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="scene__notes">
+        <div><b>Picture reacts</b>The robot works at its desk while sources are read, and the card gets a green wax seal when the file is done.</div>
+        <div><b>One list</b>All six sources live in one list. The row being read is tinted, then checks; a thin bar tracks progress.</div>
+        <div><b>Caption</b>The caption under the picture says what the agent is doing right now.</div>
+      </div>
+    </article>
+
+    <!-- D4 -->
+    <article class="scene">
+      <div class="scene__cap"><div><span class="label">Illustration + UX · one house, every window</span><h3>Your team, at work behind every window</h3></div><button class="btn" data-replay="d4">Replay</button></div>
+      <div class="stage-wrap" data-scene="d4">
+        <div class="stage grain" id="s4">
+          <div class="ill" id="ill4" style="left:40px;top:40px;width:360px;height:460px"><div class="pic" id="pic4"><img id="house4" src="../assets/illus/brownstone.webp" alt="" style="height:350px;max-height:none;max-width:none;margin-top:12px"></div><div class="cap"><div class="label">Your house</div><div class="t">A light for every agent at work</div></div></div>
+          <div class="ui" id="team4" style="left:440px;top:40px;width:480px">
+            <div class="ui-head"><span class="ttl">Your team this week</span><span class="meta" id="tot4">0 filed</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="scene__notes">
+        <div><b>Picture reacts</b>A window lights in the house each time an agent's row comes in.</div>
+        <div><b>Plain rows</b>Icon, name, count, check. Counts tick up; the total in the header follows.</div>
+        <div><b>No leaders</b>Picture and list are linked by timing, not lines.</div>
+      </div>
+    </article>
+  </section>
+
+  <section class="block">
+    <div class="kicker"><span class="num">02</span><span class="label">Foundations</span></div>
+    <h2>Two kinds of card</h2>
+    <p class="lede">The illustration card is soft paper with a caption; the UI card is white with a hairline and a soft shadow. Small text is Manrope, titles are Family. Color is reserved for status.</p>
+    <div class="grid g3">
+      <div style="position:relative;height:260px" class="ill"><div class="pic"><img src="../assets/seq/lamp1.webp" alt=""></div><div class="cap"><div class="label">Illustration card</div><div class="t">One picture, one caption</div></div></div>
+      <div class="ui" style="align-self:start"><div class="ui-head"><span class="ttl">UI card</span><span class="meta">Hairline · 12px radius</span></div><div class="ui-row"><span>Row</span><span class="end"><span class="val">Value</span><span data-mark="done"></span></span></div><div class="ui-row"><span>Row</span><span class="end"><span class="val">Value</span><span data-mark="pending"></span></span></div></div>
+      <div class="ui" style="align-self:start;padding:20px;display:grid;gap:12px;justify-items:start"><div class="label">Status</div><span class="pill pill--ok">Done</span><span class="pill pill--wait">Waiting on a person</span><div class="dprompt" style="height:48px;width:100%;position:relative"><span data-litwin="1"></span><span style="font-size:15px">Prompt field</span><span class="caret"></span></div></div>
+    </div>
+  </section>
+</div>
+
+<script src="../logos.js"></script>
+<script src="../kit.js"></script>
+<script>
+(() => {
+  const K = TownKit, fx = K.fx, F = K.F, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const tf = (el, v) => el.style.transform = v;
+  $$('svg[data-p]').forEach(s => s.innerHTML = `<path d="${TownLogos[s.dataset.p]}"/>`);
+  const FOLD = [0, 1, 2, 3].map(i => `../assets/seq/folder${i}.webp`); K.preload(FOLD);
+  const rise = el => fx.rise(el, 6);
+
+  /* ---------- D1 ---------- */
+  K.scene('d1', () => {
+    const tl = K.timeline(), p1 = $('#p1'), wf = $('#wf1'), steps = $$('.step1', wf), tw = $('#tw1'), rail = $('#rail1');
+    const DY = 200;
+    let t = 0;
+    tl.add(0, F(1), p => { if (p <= 0) { tf(tw, ''); rail.style.height = '0px'; } });
+    tl.add(t, F(4), rise($('#ill1')));
+    tl.add(t + F(2), F(4), p => { p1.style.opacity = p; tf(p1, `translateY(${DY + 6 * (1 - p)}px)`); });
+    t += F(5);
+    const n = K.tw(tl, t, $('#p1t'));
+    // the machine shakes a little on the frames a key strikes
+    tl.each(t, F(n), (p, f) => tf(tw, p > 0 && p < 1 && f % 2 ? `translate(${f % 4 ? 1 : -1}px, 1px)` : ''));
+    t += F(n + 3);
+    tl.add(t, F(6), p => { if (p > 0) tf(p1, `translateY(${DY * (1 - p)}px)`); }, 'inOut');
+    t += F(7);
+    tl.add(t, F(4), p => { wf.style.opacity = p; tf(wf, `translateY(${6 * (1 - p)}px)`); }); K.txt(tl, t + F(2), $('.ui-head', wf));
+    steps.forEach(s => s.style.opacity = 0);
+    const r0 = steps[0].offsetTop + steps[0].offsetHeight / 2, rowH = steps[1].offsetTop - steps[0].offsetTop; rail.style.top = `${r0}px`; rail.style.left = `${20 + 13}px`;
+    tl.add(0, F(1), p => { if (p <= 0) steps.forEach(s => s.style.opacity = 0); });
+    t += F(5);
+    steps.forEach((s, i) => {
+      tl.add(t, F(4), p => { s.style.opacity = p; tf(s, `translateY(${6 * (1 - p)}px)`); }); K.txt(tl, t + F(1), s);
+      if (i > 0) tl.add(t - F(2), F(4), p => { if (p > 0) rail.style.height = `${(i - 1 + p) * rowH}px`; });
+      t += F(9);
+    });
+    tl.add(t, F(3), fx.fade($('#on1')));
+    return tl;
+  });
+
+  /* ---------- D2 ---------- */
+  K.scene('d2', () => {
+    const tl = K.timeline(), doc = $('#doc2'), rows = $$('.ui-row', doc), outs = $$('.out2'), fold = $('#fold2');
+    let t = 0;
+    tl.add(0, F(1), p => { if (p <= 0) fold.src = FOLD[0]; });
+    tl.add(t, F(4), rise($('#ill2')));
+    tl.add(t + F(3), F(4), rise(doc)); K.txt(tl, t + F(5), doc);
+    t += F(12);
+    rows.forEach((r, i) => {
+      const v = $('.val', r);
+      tl.add(t, F(5), fx.type(v, v.dataset.v), 'lin');
+      tl.add(t + F(5), F(1), fx.mark($('[data-mark]', r), 'done'));
+      if (i % 2 === 1 || i === rows.length - 1) tl.add(t + F(5), F(1), p => { if (p >= 1) fold.src = FOLD[Math.min(3, Math.ceil((i + 1) / 2) + (i === rows.length - 1 ? 1 : 0))]; });
+      t += F(7);
+    });
+    t += F(4);
+    outs.forEach(o => { tl.add(t, F(4), rise(o)); K.txt(tl, t + F(2), o); t += F(5); });
+    return tl;
+  });
+
+  /* ---------- D3 ---------- */
+  K.scene('d3', () => {
+    const tl = K.timeline(), ag = $('#agent3'), rows = $$('.r3', ag), bot = $('#bot3'), cap = $('#cap3');
+    const CAP = ['Listening to the client call', 'Checking the balance', 'Reading the statement', 'Reading Dana’s email', 'Noting the deadline', 'Matching the household'];
+    let t = 0;
+    tl.add(0, F(1), p => { if (p <= 0) { $('#prog3').style.width = '0%'; rows.forEach(r => r.classList.remove('on')); cap.textContent = 'Reading the Hale file'; tf(bot, ''); } });
+    tl.add(t, F(4), rise($('#ill3')));
+    tl.add(t + F(3), F(4), rise(ag)); K.txt(tl, t + F(5), ag);
+    t += F(16);
+    tl.each(t, F(rows.length * 9), (p, f) => tf(bot, p > 0 && p < 1 && f % 3 === 0 ? 'translateY(-1.5px) rotate(-.4deg)' : ''));
+    rows.forEach((r, i) => {
+      tl.add(t, F(9), p => r.classList.toggle('on', p > 0 && p < 1), 'lin');
+      tl.add(t, F(1), p => { if (p >= 1) cap.textContent = CAP[i]; });
+      tl.add(t + F(7), F(1), fx.mark($('[data-mark]', r), 'done'));
+      tl.add(t + F(7), F(1), fx.text($('#cnt3'), `${i + 1} of 6`));
+      tl.add(t + F(6), F(3), p => { if (p > 0) $('#prog3').style.width = `${(i + p) / 6 * 100}%`; });
+      t += F(9);
+    });
+    tl.add(t, F(1), p => { if (p >= 1) cap.textContent = 'Rollover plan ready'; });
+    tl.add(t + F(2), F(3), fx.stamp($('#seal3'), -8));
+    return tl;
+  });
+
+  /* ---------- D4 ---------- */
+  const AG = [['Account opening', 38, 'key'], ['Money movement', 61, 'coins'], ['Bank links', 24, 'bank'], ['Beneficiary updates', 19, 'people']];
+  const WINS = [[.205, .245, .19, .095], [.205, .412, .19, .095], [.205, .58, .19, .095], [.16, .745, .3, .1]];
+  K.scene('d4', () => {
+    const tl = K.timeline(), team = $('#team4'), img = $('#house4'), pic = $('#pic4');
+    $$('.ui-row', team).forEach(r => r.remove()); $$('.glow4', pic).forEach(g => g.remove());
+    const rows = AG.map(([n, c, ic]) => { const r = document.createElement('div'); r.className = 'ui-row'; r.style.opacity = 0;
+      r.innerHTML = `<img class="icon" src="../assets/icons/${ic}.webp" style="width:28px;height:28px" alt=""><div><div>${n}</div><div class="sub"><span class="cnt">0</span> filed this week</div></div><span class="end">${K.markSVG('pending')}</span>`; team.appendChild(r); return r; });
+    const ib = { x: img.offsetLeft, y: img.offsetTop, w: img.offsetWidth, h: img.offsetHeight };
+    const glows = WINS.map(([fx_, fy, fw, fh]) => { const g = document.createElement('div'); g.className = 'glow4'; Object.assign(g.style, { left: `${ib.x + ib.w * fx_}px`, top: `${ib.y + ib.h * fy}px`, width: `${ib.w * fw}px`, height: `${ib.h * fh}px` }); pic.appendChild(g); return g; });
+    let t = 0, tot = 0;
+    tl.add(t, F(4), rise($('#ill4')));
+    tl.add(t + F(3), F(4), rise(team)); K.txt(tl, t + F(5), $('.ui-head', team));
+    tl.add(0, F(1), p => { if (p <= 0) $('#tot4').textContent = '0 filed'; });
+    t += F(10);
+    rows.forEach((r, i) => {
+      const before = tot; tot += AG[i][1];
+      tl.add(t, F(2), p => glows[i].style.opacity = 0.85 * p, 'lin');
+      tl.add(t + F(2), F(4), rise(r)); K.txt(tl, t + F(3), r);
+      tl.add(t + F(4), F(8), fx.count($('.cnt', r), AG[i][1]));
+      tl.add(t + F(4), F(8), p => { if (p > 0) $('#tot4').textContent = `${Math.round(before + p * AG[i][1])} filed`; });
+      tl.add(t + F(12), F(1), p => { const m = r.querySelector('.end'); m.innerHTML = K.markSVG(p >= 1 ? 'done' : 'pending'); });
+      t += F(11);
+    });
+    return tl;
+  });
+})();
+</script>
+</body>
+</html>
