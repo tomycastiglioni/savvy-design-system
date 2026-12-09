@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Town Kit · Option B — Brownstone ornament</title>
+<link rel="stylesheet" href="../kit.css">
+<style>
+  /* ---------- Option B skin: carved stone, brass and wrought iron ---------- */
+  :root { --stone: #EDE3CF; --stone-2: #DCCDB0; --stone-3: #B9A684; --brass: #B88A3A; }
+  /* Plaque: a stone tablet with a bevel and four brass rivets */
+  .plaque { position: relative; background: var(--stone); border-radius: 3px; box-shadow: inset 0 0 0 5px var(--stone), inset 0 0 0 6px var(--stone-3), 3px 4px 0 rgba(28,27,24,.16); }
+  .plaque::after { content: ""; position: absolute; inset: 0; border: 1.4px solid var(--ink); border-radius: 3px; filter: url(#boil2); pointer-events: none; }
+  .plaque::before { content: ""; position: absolute; inset: 9px; pointer-events: none; z-index: 1;
+    background: radial-gradient(circle, var(--brass) 0 2.6px, var(--ink) 2.7px 3.4px, transparent 3.5px) 0 0 / 8px 8px no-repeat,
+                radial-gradient(circle, var(--brass) 0 2.6px, var(--ink) 2.7px 3.4px, transparent 3.5px) 100% 0 / 8px 8px no-repeat,
+                radial-gradient(circle, var(--brass) 0 2.6px, var(--ink) 2.7px 3.4px, transparent 3.5px) 0 100% / 8px 8px no-repeat,
+                radial-gradient(circle, var(--brass) 0 2.6px, var(--ink) 2.7px 3.4px, transparent 3.5px) 100% 100% / 8px 8px no-repeat; filter: url(#boil3); }
+  /* Arch: a window opening, keystone on top */
+  .arch { position: relative; background: var(--paper-0); border-radius: 130px 130px 3px 3px / 46px 46px 3px 3px; box-shadow: 3px 4px 0 rgba(28,27,24,.14); }
+  .arch::after { content: ""; position: absolute; inset: 0; border: 1.4px solid var(--ink); border-radius: inherit; filter: url(#boil2); pointer-events: none; }
+  .arch .ks { position: absolute; left: 50%; top: -20px; width: 30px; transform: translateX(-50%); filter: url(#boil3); z-index: 2; }
+  .arch--sage { background: #EEF0E4; } .arch--kraft { background: #F5EBD6; } .arch--rose { background: #F7E7DD; }
+  /* Brass nameplate */
+  .nameplate { display: inline-flex; align-items: center; gap: 8px; padding: 3px 12px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: #3B2A10;
+    background: linear-gradient(180deg, #E2C27A, #C49A45 60%, #B08532); border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35), 0 0 0 1px var(--ink); filter: url(#boil2); }
+  .stage > .plaque, .stage > .arch { position: absolute; }
+  .src { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink); }
+  .muted { color: var(--ink-2); font-size: 12.5px; }
+  .big { font-size: 28px; line-height: 1; }
+  .glow { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,214,120,.95), rgba(255,196,80,.35) 45%, transparent 70%); opacity: 0; pointer-events: none; mix-blend-mode: screen; z-index: 3; }
+  .ornband { height: 34px; background-size: auto 100%; background-repeat: repeat-x; filter: url(#boil3); }
+  .orn-img { object-fit: contain; filter: url(#boil3); }
+  .step { position: absolute; background: var(--stone); border: 1.4px solid var(--ink); border-bottom-width: 6px; border-bottom-color: var(--stone-3); }
+  .doorlight { position: absolute; background: radial-gradient(ellipse at 50% 0, rgba(255,210,110,.9), rgba(255,200,90,.25) 60%, transparent 80%); opacity: 0; mix-blend-mode: multiply; pointer-events: none; }
+  table.rules { width: 100%; border-collapse: collapse; font-size: 15px; }
+  table.rules th, table.rules td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--paper-3); vertical-align: top; }
+  table.rules th { font-weight: 500; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); border-bottom: var(--stroke) solid var(--ink); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <nav class="optnav"><a href="../">All options</a><a href="../a/">A · Ink &amp; Paper</a><a href="../b/" aria-current="page">B · Brownstone ornament</a><a href="../c/">C · Objects at work</a></nav>
+    <div class="label">Savvy · Rebrand 2027 · Dummy UX · Town Kit v0.2</div>
+    <h1 class="display">Option B <span class="italic">Brownstone ornament</span></h1>
+    <p>Built from the New York ornament references in “New Direction &amp; New Concepts”: stone plaques with brass rivets, arched windows with keystones, wrought-iron connectors with finials, a brass buzzer panel. The UI is part of the building.</p>
+  </header>
+
+  <nav class="bar">
+    <div class="group"><span class="label">Frame rate</span><button class="btn" data-fps="8">8</button><button class="btn" data-fps="10" aria-pressed="true">10</button><button class="btn" data-fps="12">12</button><button class="btn" data-fps="24">24</button></div>
+    <div class="group"><span class="label">Boil</span><button class="btn" id="tBoil" aria-pressed="true">On</button></div>
+    <div class="group"><span class="label">Grain</span><button class="btn" id="tGrain" aria-pressed="true">On</button></div>
+    <div class="group" style="margin-left:auto"><button class="btn" onclick="TownKit.playAll()">Replay all</button></div>
+  </nav>
+
+  <section class="block">
+    <div class="kicker"><span class="num">01</span><span class="label">Scenes</span></div>
+    <h2>The building does the work</h2>
+
+    <!-- B1 stoop -->
+    <article class="scene">
+      <div class="scene__cap"><div><span class="label">Simple · 3 steps up the stoop</span><h3>A request climbs the steps to the door</h3></div><button class="btn" data-replay="b1">Replay</button></div>
+      <div class="stage-wrap" data-scene="b1">
+        <div class="stage grain" id="s1">
+          <div class="ornband" id="band1" style="left:0;top:0;width:960px;background-image:url(../assets/obj/band-cornice.webp)"></div>
+          <svg class="wires" viewBox="0 0 960 540"></svg>
+          <div class="plaque prompt" id="p1" style="left:40px;top:62px;width:440px;height:54px"><span data-litwin="1"></span><span>Tell me when any account’s cash goes above <span id="amt1">$50,000</span>.</span></div>
+          <div class="step" id="st1" style="left:40px;top:460px;width:620px;height:46px"></div>
+          <div class="step" id="st2" style="left:240px;top:400px;width:420px;height:46px"></div>
+          <div class="step" id="st3" style="left:440px;top:340px;width:220px;height:46px"></div>
+          <div class="plaque" id="n1" style="left:50px;top:392px;width:190px;height:62px;display:flex;align-items:center;gap:10px;padding:0 18px"><img class="icon" src="../assets/icons/clock.webp" alt=""><div><div class="label">Trigger</div><div style="font-size:16px">Daily check</div></div></div>
+          <div class="plaque" id="n2" style="left:250px;top:332px;width:190px;height:62px;display:flex;align-items:center;gap:10px;padding:0 18px"><img class="icon" src="../assets/icons/coins.webp" alt=""><div><div class="label">Condition</div><div style="font-size:16px">Cash &gt; $50,000</div></div></div>
+          <div class="plaque" id="n3" style="left:450px;top:272px;width:200px;height:62px;display:flex;align-items:center;gap:10px;padding:0 18px"><img class="icon" src="../assets/icons/checklist.webp" alt=""><div><div class="label">Action</div><div style="font-size:16px">Advisor task</div></div></div>
+          <!-- the door -->
+          <img class="orn-img" id="fan1" src="../assets/orn/fanlight.webp" alt="" style="left:700px;top:96px;width:200px">
+          <div class="doorlight" id="dl1" style="left:700px;top:96px;width:200px;height:114px;border-radius:100px 100px 0 0"></div>
+          <div class="arch" id="door1" style="left:710px;top:210px;width:180px;height:296px;border-radius:3px;padding:18px 16px;background:#E8EFE6">
+            <div class="label">Front door</div>
+            <div style="font-size:18px;margin-top:8px;line-height:1.2">Task created for <b style="font-weight:500">M. Ortiz</b></div>
+            <div class="muted" style="margin-top:6px">Hale household · cash $61,240</div>
+            <img class="seal-img" id="seal1" src="../assets/orn/seal-wax-green.webp" alt="" style="position:absolute;left:54px;bottom:26px;width:72px;height:72px;opacity:0">
+          </div>
+          <img class="orn-img" id="fin1" src="../assets/orn/finial.webp" alt="" style="left:668px;top:430px;height:76px;opacity:0">
+        </div>
+      </div>
+      <div class="scene__notes">
+        <div><b>Plaques</b>Stone tablets with a bevel and four brass rivets replace the plain card. They settle onto each step.</div>
+        <div><b>Iron rail</b>The connector is a wrought-iron rail: rivet at the start, finial at the end, same gap everywhere.</div>
+        <div><b>The door</b>The result is the front door. The fanlight warms up, the door gets a wax seal.</div>
+      </div>
+    </article>
+
+    <!-- B2 facade -->
+    <article class="scene">
+      <div class="scene__cap"><div><span class="label">Complex · 6 windows → 1 door</span><h3>Onboarding, read window by window</h3></div><button class="btn" data-replay="b2">Replay</button></div>
+      <div class="stage-wrap" data-scene="b2">
+        <div class="stage grain" id="s2">
+          <svg class="wires" viewBox="0 0 960 540"></svg>
+          <div class="arch arch--rose win" style="left:30px;top:52px;width:236px;height:128px;padding:30px 16px 0"><img class="ks" src="../assets/orn/keystone.webp" alt=""><div class="src"><svg class="logo" viewBox="0 0 24 24" data-p="zoom"></svg>Client call</div><div class="muted" style="margin-top:6px">“…roll over the old 401(k) this year.”</div></div>
+          <div class="arch arch--sage win" style="left:30px;top:206px;width:236px;height:128px;padding:30px 16px 0"><img class="ks" src="../assets/orn/keystone.webp" alt=""><div class="src"><span data-logo="schwab"></span>Checking ·4821</div><div class="big" style="margin-top:6px">$25,000</div><div class="muted">Idle for 30 days</div></div>
+          <div class="arch arch--kraft win" style="left:30px;top:360px;width:236px;height:128px;padding:30px 16px 0"><img class="ks" src="../assets/orn/keystone.webp" alt=""><div class="src"><svg class="logo" viewBox="0 0 24 24" data-p="box"></svg>401(k) statement</div><div class="muted" style="margin-top:6px">Vested balance $184,200</div></div>
+          <div class="arch arch--rose win" style="left:694px;top:52px;width:236px;height:128px;padding:30px 16px 0"><img class="ks" src="../assets/orn/keystone.webp" alt=""><div class="src"><svg class="logo" viewBox="0 0 24 24" data-p="gmail"></svg>Dana Hale</div><div class="muted" style="margin-top:6px">“Before December 31?”</div></div>
+          <div class="arch arch--rose win" style="left:694px;top:206px;width:236px;height:128px;padding:30px 16px 0"><img class="ks" src="../assets/orn/keystone.webp" alt=""><div class="src"><span data-logo="salesforce"></span>Deadline</div><div class="big" style="margin-top:6px">Dec 31</div><div class="muted">45 days left</div></div>
+          <div class="arch arch--sage win" style="left:694px;top:360px;width:236px;height:128px;padding:30px 16px 0"><img class="ks" src="../assets/orn/keystone.webp" alt=""><div class="src"><span data-logo="salesforce"></span>Hale household</div><div class="muted" style="margin-top:6px">Joint ·7730 · Checking ·4821</div></div>
+          <!-- door -->
+          <img class="orn-img" id="fan2" src="../assets/orn/fanlight.webp" alt="" style="left:356px;top:34px;width:248px">
+          <div class="doorlight" id="dl2" style="left:356px;top:34px;width:248px;height:141px;border-radius:124px 124px 0 0"></div>
+          <div class="plaque" id="door2" style="left:356px;top:176px;width:248px;height:330px;padding:18px 20px">
+            <div style="text-align:center"><span class="nameplate">Onboarding agent</span></div>
+            <div id="rows2" style="margin-top:12px">
+              <div class="row"><span>Call note</span><span></span><span data-mark="pending"></span></div>
+              <div class="row"><span>Balance</span><span></span><span data-mark="pending"></span></div>
+              <div class="row"><span>Statement</span><span></span><span data-mark="pending"></span></div>
+              <div class="row"><span>Request</span><span></span><span data-mark="pending"></span></div>
+              <div class="row"><span>Deadline</span><span></span><span data-mark="pending"></span></div>
+              <div class="row"><span>Household</span><span></span><span data-mark="pending"></span></div>
+            </div>
+            <div id="ready2" style="position:absolute;left:20px;right:20px;bottom:16px;text-align:center;font-size:15px;opacity:0">Rollover plan ready</div>
+          </div>
+          <img class="seal-img" id="seal2" src="../assets/orn/seal-brass.webp" alt="" style="left:566px;top:136px;width:84px;height:84px;opacity:0;z-index:8">
+        </div>
+      </div>
+      <div class="scene__notes">
+        <div><b>Arched windows</b>Each source is a window with a carved keystone. It swings in from its top, like a sign on a hook.</div>
+        <div><b>Simpler at the end</b>Once a window is read its rail goes, and at the end the windows fade back so the door is the only thing left.</div>
+        <div><b>Door + fanlight</b>The agent is the front door: brass nameplate, fanlight warming as it works, a brass medallion when done.</div>
+      </div>
+    </article>
+
+    <!-- B3 buzzer -->
+    <article class="scene">
+      <div class="scene__cap"><div><span class="label">Illustration + UX · ring a bell, an agent answers</span><h3>Your team, on the buzzer panel</h3></div><button class="btn" data-replay="b3">Replay</button></div>
+      <div class="stage-wrap" data-scene="b3">
+        <div class="stage grain" id="s3">
+          <svg class="wires" viewBox="0 0 960 540"></svg>
+          <img class="orn-img" id="buzz" src="../assets/orn/buzzer.webp" alt="" style="left:150px;top:80px;height:390px">
+          <div id="glows3"></div>
+          <div id="agents3"></div>
+          <img class="orn-img" src="../assets/orn/sscroll.webp" alt="" style="left:60px;top:220px;height:60px;transform:rotate(90deg)">
+        </div>
+      </div>
+      <div class="scene__notes">
+        <div><b>Buzzer</b>Each brass button lights in turn, and the agent behind it answers on its own plate.</div>
+        <div><b>Nameplates</b>Agent names sit on brass plates; counts tick up like a meter.</div>
+        <div><b>Straight rails</b>Each plate sits level with its button, so every rail is one straight iron line.</div>
+      </div>
+    </article>
+  </section>
+
+  <section class="block">
+    <div class="kicker"><span class="num">02</span><span class="label">Foundations</span></div>
+    <h2>Cards, connectors and motion in stone and iron</h2>
+    <div class="grid g3">
+      <div class="tile" style="padding:0;background:none"><div class="plaque" style="padding:22px 24px;min-height:120px"><div class="label">Plaque</div><div style="font-size:18px;margin-top:6px">Stone tablet, bevel, four brass rivets. Default container.</div></div></div>
+      <div class="tile" style="padding:0;background:none"><div class="arch arch--sage" style="padding:34px 24px 20px;min-height:120px;margin-top:20px"><img class="ks" src="../assets/orn/keystone.webp" alt=""><div class="label">Arched window</div><div style="font-size:18px;margin-top:6px">Sources and inputs. Keystone on top.</div></div></div>
+      <div class="tile" style="padding:0;background:none;justify-content:center;align-items:flex-start;gap:14px"><span class="nameplate">Account opening</span><span class="nameplate">Held for M. Ortiz</span><div class="muted">Brass nameplate · names and status</div></div>
+    </div>
+    <h3 style="font-size:24px;font-weight:400;margin:48px 0 14px">Connectors</h3>
+    <div class="plaque" style="padding:26px">
+      <svg viewBox="0 0 900 120" width="100%" style="overflow:visible" id="connDemo"></svg>
+      <div class="grid g3" style="margin-top:10px"><div class="muted">Wrought iron · rivet tail, finial head</div><div class="muted">Gold rail · lit connections, one per scene</div><div class="muted">Iron with scroll · elbows get an S-scroll</div></div>
+    </div>
+    <h3 style="font-size:24px;font-weight:400;margin:48px 0 14px">Ornament set</h3>
+    <div class="plaque" style="padding:24px;display:grid;gap:20px">
+      <div class="ornband" style="background-image:url(../assets/obj/band-cornice.webp)"></div>
+      <div style="display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap">
+        <img class="orn-img" src="../assets/orn/keystone.webp" style="height:100px" alt=""><img class="orn-img" src="../assets/orn/corbel.webp" style="height:100px" alt=""><img class="orn-img" src="../assets/orn/rosette.webp" style="height:84px" alt=""><img class="orn-img" src="../assets/orn/quatrefoil.webp" style="height:84px" alt=""><img class="orn-img" src="../assets/orn/fanlight.webp" style="height:84px" alt=""><img class="orn-img" src="../assets/orn/buzzer.webp" style="height:110px" alt=""><img class="orn-img" src="../assets/orn/finial.webp" style="height:110px" alt=""><img class="orn-img" src="../assets/orn/sscroll.webp" style="height:70px" alt=""><img class="orn-img" src="../assets/orn/tile.webp" style="height:84px" alt="">
+      </div>
+      <div class="ornband" style="height:44px;background-image:url(../assets/obj/band-rail.webp)"></div>
+    </div>
+    <table class="rules" style="margin-top:36px">
+      <tr><th>Moment</th><th>Frames @10fps</th><th>Notes</th></tr>
+      <tr><td>Window swings in</td><td>6</td><td>Hangs from the keystone: −6° → +3° → 0, stepped.</td></tr>
+      <tr><td>Plaque settles</td><td>4</td><td>Drops 10px onto its step and stops dead. No bounce.</td></tr>
+      <tr><td>Iron rail</td><td>6</td><td>Draws from the rivet; the finial lands on the last frame.</td></tr>
+      <tr><td>Light</td><td>3</td><td>Fanlight and buzzer buttons warm in three steps.</td></tr>
+      <tr><td>Seal</td><td>3</td><td>Wax or brass, pressed big, seats at full ink.</td></tr>
+    </table>
+  </section>
+</div>
+
+<script src="../logos.js"></script>
+<script src="../kit.js"></script>
+<script>
+(() => {
+  const K = TownKit, fx = K.fx, F = K.F, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  $$('svg[data-p]').forEach(s => s.innerHTML = `<path d="${TownLogos[s.dataset.p]}"/>`);
+  const tf = (el, v) => el.style.transform = v;
+  // hangs from the top centre and swings to rest (stepped by the frame clock)
+  const swing = el => { el.style.transformOrigin = '50% -20px'; return p => { el.style.opacity = p > 0 ? 1 : 0; const a = p >= 1 ? 0 : [-6, -6, 3, 3, -1, 0][Math.min(5, Math.floor(p * 6))]; tf(el, `rotate(${a}deg)`); }; };
+  const settle = el => p => { el.style.opacity = p; tf(el, `translateY(${(1 - p) * -10}px)`); };
+  const iron = (svg, d) => { const p = K.svgPath(svg, d, 'wire wire--iron', 'finial'); p.setAttribute('marker-start', 'url(#rivet)'); return p; };
+  const light = el => p => el.style.opacity = [0, .35, .7, 1][Math.min(3, Math.floor(p * 4))];
+
+  /* ---------- B1 ---------- */
+  K.scene('b1', () => {
+    const st = $('#s1'), svg = K.wires(st), tl = K.timeline();
+    const b = id => K.box($(id));
+    const p1 = b('#p1'), n1 = b('#n1'), n2 = b('#n2'), n3 = b('#n3'), d = b('#door1');
+    const w = [
+      iron(svg, `M${n1.cx} ${p1.b + 4} V${n1.y - 8}`),
+      iron(svg, `M${n1.r + 4} ${n1.cy} H${n2.cx} V${n2.b + 8}`),
+      iron(svg, `M${n2.r + 4} ${n2.cy} H${n3.cx} V${n3.b + 8}`),
+      iron(svg, `M${n3.r + 4} ${n3.cy} H${d.x - 10}`)
+    ];
+    let t = 0;
+    tl.add(t, F(4), fx.rise($('#band1'), 0));
+    ['#st1', '#st2', '#st3'].forEach((s, i) => tl.add(t + F(i * 2), F(3), settle($(s))));
+    tl.add(t += F(6), F(4), settle($('#p1')));
+    tl.add(t, F(4), settle($('#fan1'))); tl.add(t, F(4), settle($('#door1')));
+    t += F(6);
+    [['#n1', 0], ['#n2', 1], ['#n3', 2]].forEach(([n, i]) => { tl.add(t, F(6), fx.draw(w[i]), 'inOut'); tl.add(t + F(5), F(4), settle($(n))); t += F(9); });
+    tl.add(t, F(6), fx.draw(w[3]), 'inOut');
+    tl.add(t += F(6), F(3), light($('#dl1')));
+    tl.add(t + F(1), F(4), settle($('#fin1')));
+    tl.add(t += F(5), F(3), fx.stamp($('#seal1'), -6));
+    return tl;
+  });
+
+  /* ---------- B2 ---------- */
+  K.scene('b2', () => {
+    const st = $('#s2'), svg = K.wires(st), tl = K.timeline();
+    const wins = $$('.win', st), rows = $$('#rows2 .row'), door = $('#door2'), db = K.box(door);
+    const XL = [300, 312, 324], XR = [660, 648, 636];
+    const wires = wins.map((c, i) => { const b = K.box(c), ry = Math.round(K.box(rows[i]).cy);
+      return i < 3 ? iron(svg, `M${b.r + 4} ${b.cy} H${XL[i]} V${ry} H${db.x - 10}`) : iron(svg, `M${b.x - 4} ${b.cy} H${XR[i - 3]} V${ry} H${db.r + 10}`); });
+    let t = 0;
+    tl.add(t, F(4), settle($('#fan2'))); tl.add(t, F(4), settle(door));
+    t += F(7);
+    const order = [0, 3, 1, 4, 2, 5];
+    order.forEach((i, k) => {
+      tl.add(t, F(6), swing(wins[i]));
+      tl.add(t + F(5), F(6), fx.draw(wires[i]), 'inOut');
+      tl.add(t + F(11), F(1), fx.mark($('[data-mark]', rows[i]), 'done'));
+      tl.add(t + F(11), F(1), p => $('#dl2').style.opacity = p >= 1 ? (k + 1) / 6 : k / 6);
+      tl.add(t + F(13), F(3), p => { wires[i].style.opacity = 1 - p; wins[i].style.opacity = 1 - p * 0.5; });
+      t += F(11);
+    });
+    tl.add(t += F(6), F(4), p => wins.forEach(w => w.style.opacity = 0.5 - 0.3 * p));
+    tl.add(t + F(2), F(4), fx.fade($('#ready2')));
+    tl.add(t += F(6), F(3), fx.stamp($('#seal2'), -10));
+    return tl;
+  });
+
+  /* ---------- B3 ---------- */
+  const AG = [['Account opening', 38, 'key'], ['Money movement', 61, 'coins'], ['Bank links', 24, 'bank'], ['Beneficiaries', 19, 'people']];
+  const BTN = [.185, .395, .605, .815];
+  K.scene('b3', () => {
+    const st = $('#s3'), svg = K.wires(st), tl = K.timeline(), img = $('#buzz');
+    const h = 390, w = img.naturalWidth * h / img.naturalHeight, x = 150, y = 80;
+    $('#glows3').innerHTML = ''; $('#agents3').innerHTML = '';
+    const glows = [], plates = [], rails = [];
+    BTN.forEach((fy, i) => {
+      const cy = Math.round(y + h * fy), cx = x + w / 2;
+      const g = document.createElement('div'); g.className = 'glow'; Object.assign(g.style, { left: `${cx - 34}px`, top: `${cy - 34}px`, width: '68px', height: '68px' }); $('#glows3').appendChild(g); glows.push(g);
+      const c = document.createElement('div'); c.className = 'plaque';
+      Object.assign(c.style, { position: 'absolute', left: '440px', top: `${cy - 34}px`, width: '440px', height: '68px', display: 'flex', alignItems: 'center', gap: '14px', padding: '0 22px', opacity: 0 });
+      c.innerHTML = `<img class="icon" src="../assets/icons/${AG[i][2]}.webp" alt=""><span class="nameplate">${AG[i][0]}</span><span class="muted" style="margin-left:auto"><span class="cnt">0</span> filed</span>${K.markSVG('pending')}`;
+      $('#agents3').appendChild(c); plates.push(c);
+      rails.push(iron(svg, `M${Math.round(x + w + 6)} ${cy} H${440 - 10}`));
+    });
+    let t = 0;
+    tl.add(t, F(4), settle(img));
+    t += F(7);
+    plates.forEach((c, i) => {
+      tl.add(t, F(3), light(glows[i]));
+      tl.add(t + F(2), F(6), fx.draw(rails[i]), 'inOut');
+      tl.add(t + F(7), F(4), settle(c));
+      tl.add(t + F(9), F(8), fx.count($('.cnt', c), AG[i][1]));
+      tl.add(t + F(17), F(1), p => { const m = c.lastElementChild; if (p >= 1 && m.classList.contains('mark--pending')) m.outerHTML = K.markSVG('done'); else if (p < 1 && !m.classList.contains('mark--pending')) m.outerHTML = K.markSVG('pending'); });
+      tl.add(t + F(12), F(3), p => glows[i].style.opacity = 1 - p * 0.6);
+      t += F(12);
+    });
+    return tl;
+  });
+
+  /* connector demo (static) */
+  const cd = $('#connDemo'); cd.innerHTML = K.defs;
+  const a = K.svgPath(cd, 'M10 60 H260', 'wire wire--iron', 'finial'); a.setAttribute('marker-start', 'url(#rivet)');
+  K.svgPath(cd, 'M320 60 H570', 'wire wire--gold', 'arrow-gold');
+  const c = K.svgPath(cd, 'M630 20 H740 V100 H880', 'wire wire--iron', 'finial'); c.setAttribute('marker-start', 'url(#rivet)');
+  cd.insertAdjacentHTML('beforeend', '<image href="../assets/orn/sscroll.webp" x="716" y="38" width="48" height="44"/>');
+})();
+</script>
+</body>
+</html>

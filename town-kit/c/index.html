@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Town Kit · Option C — Objects at work</title>
+<link rel="stylesheet" href="../kit.css">
+<style>
+  /* ---------- Option C skin: the illustrations hold, produce and light the UI ---------- */
+  /* Index card: ruled stock, a red head rule, pencil-grey edge */
+  .index { position: absolute; background: #FBF6EA; border-radius: 2px; box-shadow: 2px 3px 0 rgba(28,27,24,.13);
+    background-image: linear-gradient(transparent 0 25px, #D9867A 25px 26px, transparent 26px), repeating-linear-gradient(transparent 0 19px, #D7DCE3 19px 20px); background-position: 0 0, 0 26px; background-repeat: no-repeat, repeat; }
+  .index::after { content: ""; position: absolute; inset: 0; border: 1.1px solid var(--graphite); border-radius: 2px; filter: url(#boil2); pointer-events: none; }
+  .index .hd { height: 26px; display: flex; align-items: center; gap: 7px; padding: 0 10px; font-size: 13px; }
+  .index .bd { padding: 4px 10px 0; font-size: 14px; line-height: 20px; }
+  .index--kraft { background-color: #EBD9B5; background-image: none; }
+  .index--kraft .hd { border-bottom: 1px dashed rgba(91,87,78,.5); }
+  /* Sheet: typing paper fed by the machine */
+  .sheet { position: absolute; background: #FBF7EC; box-shadow: inset 0 -6px 8px -6px rgba(0,0,0,.12); font-family: "Courier New", ui-monospace, monospace; font-size: 11.5px; line-height: 17px; color: #2a2722; padding: 10px 12px; overflow: hidden; }
+  .sheet::after { content: ""; position: absolute; inset: 0; border: 1px solid rgba(91,87,78,.55); border-bottom: none; filter: url(#boil2); pointer-events: none; }
+  .sheet p { margin: 0; }
+  .stage > .card, .stage > .index { position: absolute; }
+  .src { display: flex; align-items: center; gap: 7px; }
+  .muted { color: var(--ink-2); font-size: 12.5px; }
+  .cone { position: absolute; pointer-events: none; opacity: 0; mix-blend-mode: multiply; background: linear-gradient(180deg, rgba(255,214,120,.85), rgba(255,214,120,.25) 70%, rgba(255,214,120,0)); clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); z-index: 2; }
+  .lit { transition: none; }
+  .btn-ui { display: inline-block; font-size: 13px; padding: 5px 14px; border: 1.25px solid var(--ink); border-radius: 2px; background: var(--paper-0); }
+  .btn-ui.pressed { background: var(--forest); color: var(--paper-0); border-color: var(--forest); transform: translateY(1px); }
+  .rows4 .row { padding: 5px 0; font-size: 13.5px; }
+  .drape { position: absolute; top: 46px; height: 494px; z-index: 12; background: repeating-linear-gradient(90deg, #8FA36F 0 10px, #A9B78F 10px 26px, #9BAE7E 26px 34px, #B9C59E 34px 46px); box-shadow: inset 0 -10px 18px -8px rgba(0,0,0,.25); filter: url(#boil3); }
+  table.rules { width: 100%; border-collapse: collapse; font-size: 15px; }
+  table.rules th, table.rules td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--paper-3); vertical-align: top; }
+  table.rules th { font-weight: 500; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); border-bottom: var(--stroke) solid var(--ink); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <nav class="optnav"><a href="../">All options</a><a href="../a/">A · Ink &amp; Paper</a><a href="../b/">B · Brownstone ornament</a><a href="../c/" aria-current="page">C · Objects at work</a></nav>
+    <div class="label">Savvy · Rebrand 2027 · Dummy UX · Town Kit v0.2</div>
+    <h1 class="display">Option C <span class="italic">Objects at work</span></h1>
+    <p>The illustrations aren’t decoration here; they do the work. The typewriter types the request, the box opens and hands over the sources, a folder produces the application, the desk lamp lights the one card that needs you, and the gilt frame and curtain present the result.</p>
+  </header>
+
+  <nav class="bar">
+    <div class="group"><span class="label">Frame rate</span><button class="btn" data-fps="8">8</button><button class="btn" data-fps="10" aria-pressed="true">10</button><button class="btn" data-fps="12">12</button><button class="btn" data-fps="24">24</button></div>
+    <div class="group"><span class="label">Boil</span><button class="btn" id="tBoil" aria-pressed="true">On</button></div>
+    <div class="group"><span class="label">Grain</span><button class="btn" id="tGrain" aria-pressed="true">On</button></div>
+    <div class="group" style="margin-left:auto"><button class="btn" onclick="TownKit.playAll()">Replay all</button></div>
+  </nav>
+
+  <section class="block">
+    <div class="kicker"><span class="num">01</span><span class="label">Scenes</span></div>
+    <h2>Every object has a job</h2>
+
+    <!-- C1 typewriter -->
+    <article class="scene">
+      <div class="scene__cap"><div><span class="label">Simple · the request is typed, then filed</span><h3>The typewriter writes the workflow</h3></div><button class="btn" data-replay="c1">Replay</button></div>
+      <div class="stage-wrap" data-scene="c1">
+        <div class="stage grain" id="s1">
+          <svg class="wires" viewBox="0 0 960 540"></svg>
+          <div class="sheet" id="sheet1" style="left:120px;top:312px;width:173px;height:0;z-index:3"><p class="ln">Tell me when any</p><p class="ln">account’s cash goes</p><p class="ln">above <span id="amt1">$50,000</span>.</p><p class="ln" style="margin-top:8px;color:#8E877A">— D. Hale household</p></div>
+          <img class="illus" id="tw1" src="../assets/obj/typewriter-paper.webp" alt="" style="left:56px;top:226px;height:300px;z-index:2">
+          <div class="index" id="c1a" style="left:420px;top:70px;width:220px;height:100px;opacity:0"><div class="hd"><img class="icon" src="../assets/icons/clock.webp" style="width:18px;height:18px" alt="">Trigger</div><div class="bd">Every morning, check balances.</div></div>
+          <div class="index" id="c1b" style="left:560px;top:210px;width:220px;height:100px;opacity:0"><div class="hd"><img class="icon" src="../assets/icons/coins.webp" style="width:18px;height:18px" alt="">Condition</div><div class="bd">Cash above $50,000 in any <span data-logo="schwab"></span> account.</div></div>
+          <div class="index" id="c1c" style="left:700px;top:350px;width:220px;height:100px;opacity:0"><div class="hd"><img class="icon" src="../assets/icons/checklist.webp" style="width:18px;height:18px" alt="">Action</div><div class="bd">Create a task for the advisor.</div></div>
+          <img class="illus" id="clip1" src="../assets/obj/clip.webp" alt="" style="left:880px;top:334px;height:46px;opacity:0;z-index:8">
+          <img class="illus" id="man1" src="../assets/obj/manicule.webp" alt="" style="left:530px;top:380px;width:150px;opacity:0;z-index:8">
+          <img class="pencil-tool" id="pen1" src="../assets/obj/pencil.webp" alt="">
+        </div>
+      </div>
+      <div class="scene__notes">
+        <div><b>Paper feeds</b>The sheet rises out of the roller one typed line at a time, in a typewriter face.</div>
+        <div><b>Index cards</b>Steps are ruled index cards, dealt diagonally. A paperclip pins the last one.</div>
+        <div><b>Hand arrows</b>Pencil arrows, dashed and curved, drawn by the pencil; a brass manicule points at the result.</div>
+      </div>
+    </article>
+
+    <!-- C2 box + folder -->
+    <article class="scene">
+      <div class="scene__cap"><div><span class="label">Medium · a box of sources → a filed application</span><h3>The box hands over the sources; the folder produces the form</h3></div><button class="btn" data-replay="c2">Replay</button></div>
+      <div class="stage-wrap" data-scene="c2">
+        <div class="stage grain" id="s2">
+          <svg class="wires" viewBox="0 0 960 540"></svg>
+          <img class="illus" id="box2" src="../assets/seq/box0.webp" alt="" style="left:40px;top:300px;height:210px;z-index:3">
+          <div id="srcs2">
+            <div class="index index--kraft src2" style="left:290px;top:60px;width:190px;height:52px"><div class="hd"><span data-logo="salesforce"></span>Client record</div><div class="bd muted" style="padding-top:2px">Dana Hale</div></div>
+            <div class="index index--kraft src2" style="left:290px;top:124px;width:190px;height:52px"><div class="hd"><span data-logo="fidelity"></span>Account rules</div><div class="bd muted" style="padding-top:2px">Roth IRA</div></div>
+            <div class="index index--kraft src2" style="left:290px;top:188px;width:190px;height:52px"><div class="hd"><span data-logo="gmail"></span>Funding request</div><div class="bd muted" style="padding-top:2px">From checking</div></div>
+            <div class="index index--kraft src2" style="left:290px;top:252px;width:190px;height:52px"><div class="hd"><span data-logo="box"></span>ID on file</div><div class="bd muted" style="padding-top:2px">Driver’s license</div></div>
+            <div class="index index--kraft src2" style="left:290px;top:316px;width:190px;height:52px"><div class="hd"><span data-logo="docusign"></span>Envelope</div><div class="bd muted" style="padding-top:2px">Ready to sign</div></div>
+          </div>
+          <div class="card" id="app2" style="left:652px;top:300px;width:238px;z-index:2;opacity:0">
+            <div class="card__head"><img class="icon" src="../assets/icons/document.webp" alt="" style="width:22px;height:22px"><span class="card__title" style="font-size:15px">Roth IRA application</span></div>
+            <div class="rule"></div>
+            <div class="card__body" style="padding-top:2px">
+              <div class="row"><span>Client</span><span>Dana Hale</span><span data-mark="done"></span></div>
+              <div class="row"><span>Funding</span><span>Checking ·4821</span><span data-mark="done"></span></div>
+              <div class="row"><span>Signature</span><span>Envelope</span><span data-mark="done"></span></div>
+            </div>
+          </div>
+          <img class="illus" id="fold2" src="../assets/seq/folder0.webp" alt="" style="left:640px;top:300px;height:220px;z-index:3">
+          <img class="seal-img" id="seal2" src="../assets/orn/seal-gold.webp" alt="" style="left:846px;top:56px;width:70px;height:70px;opacity:0;z-index:6">
+        </div>
+      </div>
+      <div class="scene__notes">
+        <div><b>Out of the box</b>The lid opens in four drawings; each source card flies out on an arc and lands in a stack.</div>
+        <div><b>Out of the folder</b>The finished application rises out of the file folder, the way paper is pulled from a drawer.</div>
+        <div><b>Then it clears</b>Read sources drop back into the box, so the end frame is just the filed form.</div>
+      </div>
+    </article>
+
+    <!-- C3 lamp -->
+    <article class="scene">
+      <div class="scene__cap"><div><span class="label">Attention · the one thing that needs a person</span><h3>The lamp lights the card that needs you</h3></div><button class="btn" data-replay="c3">Replay</button></div>
+      <div class="stage-wrap" data-scene="c3">
+        <div class="stage grain" id="s3">
+          <svg class="wires" viewBox="0 0 960 540"></svg>
+          <div class="card card--sage dim3" style="left:60px;top:330px;width:230px;height:120px;padding:14px 16px"><div class="label">Done</div><div style="font-size:17px;margin-top:4px">Account opened</div><div class="muted"><span data-logo="fidelity"></span> · Roth IRA</div></div>
+          <div class="card card--kraft dim3" style="left:670px;top:330px;width:230px;height:120px;padding:14px 16px"><div class="label">Done</div><div style="font-size:17px;margin-top:4px">Bank linked</div><div class="muted">Checking ·4821</div></div>
+          <img class="illus" id="lamp3" src="../assets/seq/lamp0.webp" alt="" style="left:380px;top:20px;height:200px;z-index:4">
+          <div class="cone" id="cone3" style="left:310px;top:96px;width:340px;height:240px"></div>
+          <div class="card" id="ask3" style="left:300px;top:300px;width:360px;white-space:nowrap;padding:16px 18px;z-index:3">
+            <div class="label">Needs your approval</div>
+            <div style="display:flex;gap:12px;align-items:center;margin-top:8px"><img class="icon" src="../assets/icons/coins.webp" alt=""><div style="font-size:20px">Move <span id="amt3">$25,000</span></div></div>
+            <div class="muted" style="margin-top:4px">Checking ·4821 → Roth IRA</div>
+            <div style="display:flex;gap:10px;margin-top:12px;align-items:center"><span class="btn-ui" id="ok3">Approve</span><span class="btn-ui" style="border-color:var(--paper-3);color:var(--ink-2)">Not yet</span><span class="holdtag" style="margin-left:auto">Held for <b>M. Ortiz</b></span></div>
+            <img class="seal-img" id="seal3" src="../assets/orn/seal-wax-green.webp" alt="" style="position:absolute;right:-24px;top:-26px;width:72px;height:72px;opacity:0">
+          </div>
+          <img class="illus" id="man3" src="../assets/obj/manicule.webp" alt="" style="left:160px;top:448px;width:150px;opacity:0;z-index:9">
+        </div>
+      </div>
+      <div class="scene__notes">
+        <div><b>Lamp</b>Two drawings, off and on. When it clicks on, the light falls on one card and the rest of the desk dims.</div>
+        <div><b>Lit card</b>The card warms in three steps under the light. That’s the attention state; no red badges.</div>
+        <div><b>Manicule</b>The brass hand presses Approve; a green wax seal closes it.</div>
+      </div>
+    </article>
+
+    <!-- C4 frame + curtain -->
+    <article class="scene">
+      <div class="scene__cap"><div><span class="label">Reveal · the result, presented</span><h3>Curtain up on the week’s work</h3></div><button class="btn" data-replay="c4">Replay</button></div>
+      <div class="stage-wrap" data-scene="c4">
+        <div class="stage grain" id="s4">
+          <svg class="wires" viewBox="0 0 960 540"></svg>
+          <div id="inner4" style="left:311px;top:245px;width:338px;height:232px;background:var(--paper-0);padding:14px 18px;z-index:1">
+            <div class="label">This week · Hale household</div>
+            <div style="font-size:21px;margin:2px 0 4px">142 tasks filed</div>
+            <div class="rows4" style="font-size:13.5px">
+              <div class="row"><span style="display:flex;gap:8px;align-items:center"><img class="icon" src="../assets/icons/key.webp" style="width:20px;height:20px" alt="">Account opening</span><span class="cnt" data-n="38">0</span><span data-mark="done"></span></div>
+              <div class="row"><span style="display:flex;gap:8px;align-items:center"><img class="icon" src="../assets/icons/coins.webp" style="width:20px;height:20px" alt="">Money movement</span><span class="cnt" data-n="61">0</span><span data-mark="done"></span></div>
+              <div class="row"><span style="display:flex;gap:8px;align-items:center"><img class="icon" src="../assets/icons/bank.webp" style="width:20px;height:20px" alt="">Bank links</span><span class="cnt" data-n="24">0</span><span data-mark="done"></span></div>
+              <div class="row"><span style="display:flex;gap:8px;align-items:center"><img class="icon" src="../assets/icons/people.webp" style="width:20px;height:20px" alt="">Beneficiaries</span><span class="cnt" data-n="19">0</span><span data-mark="done"></span></div>
+            </div>
+          </div>
+          <img class="illus boil3" id="frame4" src="../assets/obj/frame-gilt.webp" alt="" style="left:260px;top:196px;width:440px;z-index:2">
+          <div class="drape" id="dL" style="left:150px;width:330px"></div>
+          <div class="drape" id="dR" style="left:480px;width:330px"></div>
+          <img class="illus" id="cur4" src="../assets/obj/curtain.webp" alt="" style="left:180px;top:0;width:600px;z-index:14">
+        </div>
+      </div>
+      <div class="scene__notes">
+        <div><b>Curtain</b>Your valance-and-drapes cutout tops the stage; the drapes draw back in five stepped frames.</div>
+        <div><b>Gilt frame</b>The result card sits in the gilt frame, as the thing worth looking at.</div>
+        <div><b>Counts</b>Numbers tick up only after the reveal.</div>
+      </div>
+    </article>
+  </section>
+
+  <section class="block">
+    <div class="kicker"><span class="num">02</span><span class="label">Foundations</span></div>
+    <h2>Paper goods, hand arrows, working objects</h2>
+    <div class="grid g3">
+      <div class="tile" style="padding:0;background:none"><div class="index" style="position:relative;height:150px"><div class="hd"><img class="icon" src="../assets/icons/checklist.webp" style="width:18px;height:18px" alt="">Index card</div><div class="bd">Ruled stock with a red head rule. For steps and tasks.</div></div></div>
+      <div class="tile" style="padding:0;background:none"><div class="index index--kraft" style="position:relative;height:150px"><div class="hd"><span data-logo="gmail"></span>Kraft card</div><div class="bd">Sources and records. Dashed rule under the head.</div></div></div>
+      <div class="tile" style="padding:0;background:none"><div class="sheet" style="position:relative;height:150px"><p>Typing sheet.</p><p>For what the user wrote, in a typewriter face.</p></div></div>
+    </div>
+    <h3 style="font-size:24px;font-weight:400;margin:48px 0 14px">Hand arrows</h3>
+    <div class="card" style="padding:24px"><svg viewBox="0 0 900 130" width="100%" style="overflow:visible" id="arrowDemo"></svg>
+      <div class="grid g3" style="margin-top:8px"><div class="muted">Pencil, dashed, curved · default</div><div class="muted">Pencil, looped · “comes back to”</div><div class="muted">Manicule · points at the result</div></div></div>
+    <h3 style="font-size:24px;font-weight:400;margin:48px 0 14px">Working objects · sprite frames</h3>
+    <div class="card" style="padding:24px;display:flex;gap:26px;align-items:flex-end;flex-wrap:wrap" id="objRow"></div>
+    <table class="rules" style="margin-top:36px">
+      <tr><th>Moment</th><th>Frames @10fps</th><th>Notes</th></tr>
+      <tr><td>Object changes state</td><td>1 drawing per frame</td><td>Box opens 0→3, folder rises 0→3, lamp off→on.</td></tr>
+      <tr><td>Card flies out</td><td>5</td><td>Arc from the object’s mouth to its slot; lands flat.</td></tr>
+      <tr><td>Card rises from folder</td><td>6</td><td>Hidden behind the front flap until it clears.</td></tr>
+      <tr><td>Paper feeds</td><td>2 per line</td><td>The sheet steps up one line height per typed line.</td></tr>
+      <tr><td>Light</td><td>3</td><td>Cone and card warm in three steps; others dim to 45%.</td></tr>
+      <tr><td>Curtain</td><td>5</td><td>Drapes draw back in five stepped positions.</td></tr>
+    </table>
+  </section>
+</div>
+
+<script src="../logos.js"></script>
+<script src="../kit.js"></script>
+<script>
+(() => {
+  const K = TownKit, fx = K.fx, F = K.F, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const tf = (el, v) => el.style.transform = v;
+  const SEQ = (n, k) => [...Array(k)].map((_, i) => `../assets/seq/${n}${i}.webp`);
+  const BOX = SEQ('box', 4), FOLD = SEQ('folder', 4), LAMP = SEQ('lamp', 2); K.preload([...BOX, ...FOLD, ...LAMP]);
+  const step = (p, n) => Math.min(n, Math.floor(p * n)) / n;            // quantise a tween into n held positions
+  // fly from (x0,y0) offset to rest on a quadratic arc, slight tilt that settles
+  const fly = (el, dx, dy, lift = 120) => p => { const q = 1 - p, x = dx * q, y = dy * q - lift * 4 * p * q; el.style.opacity = p > 0 ? 1 : 0; tf(el, `translate(${x}px, ${y}px) rotate(${q * -12}deg) scale(${0.5 + 0.5 * p})`); };
+  const pencilArrow = (svg, d) => K.svgPath(svg, d, 'pencil-line', 'arrow-pencil');
+  const dash = path => { path.style.strokeDasharray = '6 7'; return path; };
+  // a dashed path can't use the dash trick to draw, so it reveals with a mask-like clip instead
+  const drawDashed = (path, pencil) => { const L = path.getTotalLength(), m = path.getAttribute('marker-end');
+    return p => { path.style.opacity = p > 0 ? 1 : 0; const n = Math.max(0, Math.round(L * p)); path.style.strokeDasharray = n >= L ? '6 7' : `${dashTo(n)} ${L}`; p >= 1 ? path.setAttribute('marker-end', m) : path.removeAttribute('marker-end');
+      if (pencil) { const pt = path.getPointAtLength(Math.min(L, n)); pencil.style.opacity = p > 0 && p < 1 ? 1 : 0; tf(pencil, `translate(${pt.x}px, ${pt.y - pencil.offsetHeight}px)`); } }; };
+  const dashTo = n => { const a = []; let s = 0; while (s + 13 <= n) { a.push(6, 7); s += 13; } a.push(Math.min(6, n - s), 0); return a.join(' '); };
+
+  /* ---------- C1 ---------- */
+  K.scene('c1', () => {
+    const st = $('#s1'), svg = K.wires(st), tl = K.timeline(), sheet = $('#sheet1'), lines = $$('.ln', sheet);
+    const cards = ['#c1a', '#c1b', '#c1c'].map(s => $(s));
+    const a1 = pencilArrow(svg, 'M304 196 C 330 130, 370 108, 412 116');
+    const a2 = pencilArrow(svg, 'M600 176 C 640 186, 660 192, 662 202');
+    const a3 = pencilArrow(svg, 'M740 316 C 780 326, 800 334, 802 342');
+    const arrows = [a1, a2, a3].map(dash);
+    let t = 0;
+    tl.add(t, F(4), fx.rise($('#tw1')));
+    tl.add(t, F(1), p => { sheet.style.height = '0px'; sheet.style.top = '312px'; });
+    t += F(6);
+    lines.forEach((l, i) => {
+      tl.add(t, F(4), fx.write(l), 'lin');
+      tl.add(t, F(2), p => { const h = 22 + (i + step(p, 2)) * 22; sheet.style.height = `${h + 22}px`; sheet.style.top = `${312 - h - 22}px`; }, 'lin');
+      t += F(6);
+    });
+    t += F(4);
+    cards.forEach((c, i) => { tl.add(t, F(6), drawDashed(arrows[i], $('#pen1')), 'lin'); tl.add(t + F(5), F(4), fx.rise(c, 10)); t += F(9); });
+    tl.add(t, F(3), fx.stamp($('#clip1'), 8));
+    tl.add(t += F(4), F(5), p => { $('#man1').style.opacity = p > 0 ? 1 : 0; tf($('#man1'), `translateX(${-60 * (1 - step(p, 5))}px)`); });
+    return tl;
+  });
+
+  /* ---------- C2 ---------- */
+  K.scene('c2', () => {
+    const st = $('#s2'), svg = K.wires(st), tl = K.timeline(), srcs = $$('.src2', st), app = $('#app2');
+    const mouth = { x: 135, y: 330 };
+    const arrow = dash(pencilArrow(svg, 'M492 214 C 560 214, 600 300, 650 360'));
+    let t = 0;
+    tl.add(t, F(4), fx.rise($('#box2'))); tl.add(t, F(4), fx.rise($('#fold2')));
+    tl.add(t, F(1), p => { $('#box2').src = BOX[0]; $('#fold2').src = FOLD[0]; app.style.opacity = 0; });
+    t += F(6);
+    tl.add(t, F(4), fx.seq($('#box2'), BOX));
+    t += F(5);
+    srcs.forEach((s, i) => { const b = K.box(s); tl.add(t, F(5), fly(s, mouth.x - b.cx, mouth.y - b.cy, 70 + i * 10), 'out'); t += F(3); });
+    t += F(5);
+    tl.add(t, F(6), drawDashed(arrow), 'lin');
+    tl.add(t += F(6), F(4), fx.seq($('#fold2'), FOLD));
+    tl.add(t += F(4), F(6), p => { app.style.opacity = 1; tf(app, `translateY(${-226 * step(p, 6)}px)`); });
+    tl.add(t += F(7), F(3), fx.stamp($('#seal2'), -10));
+    // the read sources fall back into the box
+    t += F(6);
+    tl.add(t, F(3), p => { arrow.style.opacity = 1 - p; });
+    srcs.slice().reverse().forEach((s, i) => { const b = K.box(s); tl.add(t + F(i * 2), F(4), p => { const q = step(p, 4); s.style.opacity = 1 - q; tf(s, `translate(${(mouth.x - b.cx) * q}px, ${(mouth.y - b.cy) * q}px) scale(${1 - 0.5 * q})`); }); });
+    return tl;
+  });
+
+  /* ---------- C3 ---------- */
+  K.scene('c3', () => {
+    const st = $('#s3'); K.wires(st); const tl = K.timeline(), ask = $('#ask3'), dims = $$('.dim3', st);
+    let t = 0;
+    tl.add(t, F(1), p => { $('#lamp3').src = LAMP[0]; $('#ok3').classList.remove('pressed'); ask.style.background = ''; });
+    tl.add(t, F(4), fx.rise($('#lamp3'))); dims.forEach((d, i) => tl.add(t + F(2 + i), F(4), fx.rise(d)));
+    tl.add(t + F(4), F(4), fx.rise(ask));
+    t += F(12);
+    tl.add(t, F(1), fx.seq($('#lamp3'), LAMP));
+    tl.add(t + F(1), F(3), p => { const q = step(p, 3); $('#cone3').style.opacity = q; ask.style.background = `color-mix(in srgb, #FFE7A8 ${q * 70}%, var(--paper-0))`; dims.forEach(d => d.style.opacity = 1 - 0.55 * q); });
+    t += F(10);
+    tl.add(t, F(6), p => { const m = $('#man3'); m.style.opacity = p > 0 ? 1 : 0; tf(m, `translate(${step(p, 6) * 140}px, ${-step(p, 6) * 80}px)`); });
+    tl.add(t += F(7), F(1), p => $('#ok3').classList.toggle('pressed', p >= 1));
+    tl.add(t + F(3), F(3), fx.stamp($('#seal3'), -8));
+    tl.add(t + F(7), F(3), p => { $('#man3').style.opacity = 1 - p; });
+    return tl;
+  });
+
+  /* ---------- C4 ---------- */
+  K.scene('c4', () => {
+    const st = $('#s4'); K.wires(st); const tl = K.timeline(), cnts = $$('#s4 .cnt');
+    let t = 0;
+    tl.add(t, F(1), p => { tf($('#dL'), ''); tf($('#dR'), ''); $('#dL').style.opacity = $('#dR').style.opacity = 1; cnts.forEach(c => c.textContent = '0'); });
+    t += F(6);
+    tl.add(t, F(5), p => { const q = step(p, 5); $('#dL').style.opacity = $('#dR').style.opacity = q >= 1 ? 0 : 1; tf($('#dL'), `translateX(${-330 * q}px) scaleX(${1 - 0.55 * q})`); $('#dL').style.transformOrigin = '0 0'; tf($('#dR'), `translateX(${330 * q}px) scaleX(${1 - 0.55 * q})`); $('#dR').style.transformOrigin = '100% 0'; });
+    t += F(8);
+    cnts.forEach((c, i) => { tl.add(t, F(8), fx.count(c, +c.dataset.n)); t += F(3); });
+    return tl;
+  });
+
+  /* demos */
+  const ad = $('#arrowDemo'); ad.innerHTML = K.defs;
+  dash(pencilArrow(ad, 'M20 90 C 90 20, 180 20, 260 70'));
+  pencilArrow(ad, 'M330 90 C 380 20, 470 20, 450 70 C 435 105, 400 80, 440 50 C 480 25, 540 40, 570 70');
+  ad.insertAdjacentHTML('beforeend', '<image href="../assets/obj/manicule.webp" x="660" y="30" width="170" height="100"/>');
+  $('#objRow').innerHTML = [...BOX, ...FOLD, ...LAMP].map(s => `<img src="${s}" style="height:110px" alt="">`).join('') + '<img src="../assets/obj/clip.webp" style="height:70px" alt=""><img src="../assets/obj/pencil.webp" style="height:90px" alt="">';
+})();
+</script>
+</body>
+</html>
