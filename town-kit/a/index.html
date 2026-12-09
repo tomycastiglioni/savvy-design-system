@@ -35,8 +35,8 @@
   <header class="top">
     <nav class="optnav"><a href="../">All options</a><a href="../a/" aria-current="page">A · Ink &amp; Paper</a><a href="../b/">B · Brownstone ornament</a><a href="../c/">C · Objects at work</a></nav>
     <div class="label">Savvy · Rebrand 2027 · Dummy UX · Town Kit v0.2</div>
-    <h1 class="display">Option A <span class="italic">Ink &amp; Paper</span></h1>
-    <p>The v0.1 kit revised with your notes: logos, icons and small graphics are back (in the Town style), colour comes from tinted paper, everything boils a little, arrows share one length, the robot actually takes the job and walks off, and a pencil marks what matters.</p>
+    <h1 class="display" data-anim="letters" data-scribble>Option A <span class="italic">Ink &amp; Paper</span></h1>
+    <p data-anim="lines" data-delay="18">The v0.1 kit revised with your notes: logos, icons and small graphics are back (in the Town style), colour comes from tinted paper, everything boils a little, arrows share one length, the robot actually takes the job and walks off, and a pencil marks what matters.</p>
   </header>
 
   <nav class="bar">
@@ -57,7 +57,7 @@
       <div class="stage-wrap" data-scene="a1">
         <div class="stage grain" id="s1">
           <svg class="wires" viewBox="0 0 960 540"></svg>
-          <div class="card prompt" id="p1" style="left:270px;top:40px;width:420px;height:50px"><span data-litwin="1"></span><span>Tell me when any account’s cash goes above <span id="p1amt">$50,000</span>.</span><span class="caret"></span></div>
+          <div class="card prompt" id="p1" style="left:270px;top:40px;width:420px;height:50px"><span data-litwin="1"></span><span id="p1t">Tell me when any account’s cash goes above <span id="p1amt">$50,000</span>.</span><span class="caret"></span></div>
           <div class="card card--sage" id="n1" style="left:330px;top:130px;width:300px;height:70px;display:flex;align-items:center;gap:14px;padding:0 16px"><img class="icon" src="../assets/icons/clock.webp" alt=""><div><div class="label">Trigger</div><div style="font-size:19px">Daily balance check</div></div></div>
           <div class="card card--kraft" id="n2" style="left:330px;top:240px;width:300px;height:70px;display:flex;align-items:center;gap:14px;padding:0 16px"><img class="icon" src="../assets/icons/coins.webp" alt=""><div><div class="label">Condition · <span data-logo="schwab"></span></div><div style="font-size:19px">Cash above $50,000</div></div></div>
           <div class="card card--rose" id="n3" style="left:330px;top:350px;width:300px;height:70px;display:flex;align-items:center;gap:14px;padding:0 16px"><img class="icon" src="../assets/icons/checklist.webp" alt=""><div><div class="label">Action · <svg class="logo" style="display:inline-block;width:14px;height:14px;vertical-align:-2px" viewBox="0 0 24 24"><path id="hsp"/></svg> CRM</div><div style="font-size:19px">Create a task for the advisor</div></div></div>
@@ -101,7 +101,7 @@
               <div class="row"><span>ID</span><span class="val" data-v="Driver’s license"></span><span data-mark="pending"></span></div>
               <div class="row"><span>Signature</span><span class="val" data-v="Envelope ready"></span><span data-mark="pending"></span></div>
             </div>
-            <img class="seal-img" id="seal2" src="../assets/orn/seal-gold.webp" alt="" style="position:absolute;right:18px;bottom:-40px;width:72px;height:72px;opacity:0">
+            <img class="seal-img" id="seal2" src="../assets/orn/seal-gold.webp" alt="" style="position:absolute;right:120px;bottom:-86px;width:72px;height:72px;opacity:0">
           </div>
           <div id="out2" style="left:560px;top:130px;width:250px;display:grid;gap:14px">
             <div class="card card--sage" style="padding:11px 14px;display:flex;gap:12px;align-items:center"><img class="icon" src="../assets/icons/bank.webp" alt=""><div style="flex:1"><div style="font-size:16.5px">Account opened</div><div class="label"><span data-logo="fidelity"></span></div></div><span data-mark="done"></span></div>
@@ -244,11 +244,11 @@
   <section class="block">
     <div class="kicker"><span class="num">03</span><span class="label">Motion</span></div>
     <h2>Text, pencil, sprites</h2>
-    <p class="lede">Three text treatments to pick from. Your reference (image 8) came through blank on my side, so these are my best reading of Mac’s tests. Point me at the closest and I’ll match it exactly.</p>
+    <p class="lede">Matched to Mac’s two tests (Title Option 02 and Two Lines Option 01), held on the same 10 fps clock as everything else. These are now the default text motion in all three options: titles use letter by letter, paragraphs and prompts use lines or letters at 3 per frame.</p>
     <div class="grid g3">
-      <div class="card tile"><div class="demo textdemo" id="t1"><div style="position:absolute;left:16px;top:24px;font-size:23px;line-height:1.25"><span class="ln">Wind it up and</span><span class="ln">the legwork</span><span class="ln">gets done.</span></div></div><div><div class="label">1 · Ink settle</div>Each line goes from soft to sharp in 3 frames.</div><button class="btn" data-replay="t1">Play</button></div>
-      <div class="card tile"><div class="demo textdemo" id="t2"><div style="position:absolute;left:16px;top:24px;font-size:23px;line-height:1.25"><span class="ln">Wind it up and</span><span class="ln">the legwork</span><span class="ln">gets done.</span></div></div><div><div class="label">2 · Write-on</div>Each line is written left to right in 4 stepped frames, boiling while it writes.</div><button class="btn" data-replay="t2">Play</button></div>
-      <div class="card tile"><div class="demo textdemo" id="t3"><div style="position:absolute;left:16px;top:24px;font-size:23px;line-height:1.25"><span class="ln">Wind it up and</span><span class="ln">the legwork</span><span class="ln">gets done.</span></div></div><div><div class="label">3 · Jitter-in</div>Each line drops in and shuffles on alternate frames, like re-placed type.</div><button class="btn" data-replay="t3">Play</button></div>
+      <div class="card tile"><div class="demo"><div id="t1" style="position:absolute;left:0;right:0;top:34px;text-align:center;font-size:52px;font-weight:700;letter-spacing:-.01em">Strategy</div></div><div><div class="label">Mac 01 · letter by letter</div>One letter per frame. Each lands loose and pulls in, so the tracking tightens as the word builds; a light scribble draws under it and erases.</div><button class="btn" data-replay="t1">Play</button></div>
+      <div class="card tile"><div class="demo"><div id="t2" style="position:absolute;left:20px;right:20px;top:34px;font-size:30px;font-weight:700;line-height:1.02;letter-spacing:-.01em"><span class="ln" style="display:block">Run a frontier</span><span class="ln" style="display:block">wealth management</span><span class="ln" style="display:block">practice.</span></div></div><div><div class="label">Mac 02 · lines push up</div>Each line pops in whole, one frame apart. The block re-centres and drifts up in stepped ease-out until it settles.</div><button class="btn" data-replay="t2">Play</button></div>
+      <div class="card tile"><div class="demo"><div style="position:absolute;left:16px;right:16px;top:30px;font-size:17px;line-height:1.35"><span id="t3">Open a Roth IRA for the Hale household and fund it from checking.</span></div></div><div><div class="label">Mac 01 · in a prompt</div>The same letter-by-letter at 3 letters a frame, so a typed request reads in about two seconds.</div><button class="btn" data-replay="t3">Play</button></div>
     </div>
     <div class="grid g3" style="margin-top:24px">
       <div class="card tile"><div class="demo" id="m1"><svg class="wires" width="100%" height="150" style="position:absolute;left:0;top:0;overflow:visible"></svg><div id="m1w" style="position:absolute;left:40px;top:52px;font-size:22px">Before December 31</div><img class="pencil-tool" src="../assets/obj/pencil.webp" alt="" style="width:44px"></div><div><div class="label">Pencil · underline</div>The pencil rides the tip of the line.</div><button class="btn" data-replay="m1">Play</button></div>
@@ -294,6 +294,7 @@
     const bot = $('#bot1'), img = $('#bot1img'), paper = $('#bot1paper');
     let t = 0;
     tl.add(t, F(4), fx.rise($('#p1')));
+    const lt1 = fx.letters($('#p1t'), { per: 3 }); tl.add(t + F(3), F(lt1.frames), lt1, 'lin'); t += F(lt1.frames - 3);
     tl.add(t += F(6), F(7), fx.pencilDraw(ul, $('#pen1')), 'lin');
     tl.add(t += F(9), F(5), fx.draw(w1), 'inOut');
     tl.add(t += F(5), F(4), fx.rise($('#n1')));
@@ -327,6 +328,7 @@
     const circ = K.pencilMark(svg, $('#amt2'), 'circle', 2);
     let t = 0;
     tl.add(t, F(4), fx.rise($('#p2')));
+    const lt2 = fx.letters($('#p2t'), { per: 3 }); tl.add(t + F(3), F(lt2.frames), lt2, 'lin'); t += F(lt2.frames - 3);
     tl.add(t += F(5), F(4), fx.rise(list));
     tl.add(t += F(5), F(4), fx.rise(doc));
     tl.add(t, F(5), fx.draw(wIn), 'inOut');
@@ -412,8 +414,9 @@
   });
 
   /* ---------- motion demos ---------- */
-  const lines = (id, mk, step = 5, dur = 3) => K.scene(id, () => { const tl = K.timeline(); $$(`#${id} .ln`).forEach((l, i) => tl.add(i * F(step), F(dur), mk(l), 'lin')); return tl; });
-  lines('t1', fx.ink); lines('t2', fx.write, 6, 4); lines('t3', fx.jitter, 5, 4);
+  K.scene('t1', () => { const fn = fx.letters($('#t1'), { scribble: true }); return K.timeline().add(F(2), F(fn.frames), fn, 'lin'); });
+  K.scene('t2', () => { const fn = fx.lines($('#t2')); return K.timeline().add(F(2), F(fn.frames), fn, 'lin'); });
+  K.scene('t3', () => { const fn = fx.letters($('#t3'), { per: 3 }); return K.timeline().add(F(2), F(fn.frames), fn, 'lin'); });
   K.scene('m1', () => { const s = $('#m1 svg'); s.innerHTML = ''; const p = K.pencilMark(s, $('#m1w'), 'underline', 3); s.parentElement.classList.add('stage'); return K.timeline().add(F(2), F(8), fx.pencilDraw(p, $('#m1 .pencil-tool')), 'lin'); });
   K.scene('m2', () => { const s = $('#m2 svg'); s.innerHTML = ''; const p = K.pencilMark(s, $('#m2w'), 'circle', 2); s.parentElement.classList.add('stage'); return K.timeline().add(F(2), F(9), fx.pencilDraw(p, $('#m2 .pencil-tool')), 'lin'); });
   K.scene('m3', () => { const w = $('#m3r'); return K.timeline().each(0, F(30), fx.walk(w, w, ROBOT, -70, 300, 0)); });

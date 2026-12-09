@@ -128,6 +128,41 @@
         el.style.letterSpacing = p > 0 && p < 1 ? `${lerp(0.06, 0, p)}em` : "";
       };
     },
+    /* Mac 01 · letter by letter: one letter per frame (or `per` per frame); each new letter lands loose and
+       pulls in to its neighbours, so the tracking tightens as the word grows. Optional light scribble underline
+       draws in and erases itself. Use with ease "lin" and duration F(fn.frames). */
+    letters(el, o = {}) {
+      const ls = splitLetters(el), N = ls.length, per = o.per || 1, fs = parseFloat(getComputedStyle(el).fontSize);
+      const loose = (o.loose ?? 0.09) * fs, steps = Math.ceil(N / per), sc = o.scribble ? scribble(el, ls) : null;
+      const frames = steps + (o.settle ?? (sc ? 11 : 6));
+      const fn = p => {
+        el.style.visibility = "visible";
+        const k = Math.round(p * frames); let acc = 0;
+        ls.forEach((sp, j) => {
+          const age = k - Math.floor(j / per), on = p > 0 && age >= 0;
+          sp.style.visibility = on ? "visible" : "hidden";
+          if (on && j > 0) acc += loose * Math.pow(0.42, age);
+          sp.style.left = on && p < 1 ? `${acc.toFixed(1)}px` : "0px";
+        });
+        if (sc) sc(p, k, steps);
+      };
+      fn.frames = frames; return fn;
+    },
+    /* Mac 02 · lines push up: each line appears whole, `gap` frames apart; the block re-centres and drifts up
+       in stepped ease-out until it settles. Lines are .ln children, or measured from the wrapped text. */
+    lines(el, o = {}) {
+      const gs = splitLines(el), n = gs.length, gap = o.gap || 1;
+      const lh = n > 1 ? gs[1][0].offsetTop - gs[0][0].offsetTop : el.offsetHeight;
+      const frames = (n - 1) * gap + (o.settle ?? 8), off = []; let cur = null;
+      for (let k = 0; k <= frames; k++) { const vis = Math.min(n, Math.floor(k / gap) + 1), target = (n - vis) * lh / 2; cur = cur === null ? target : target + (cur - target) * 0.48; off.push(cur); }
+      const fn = p => {
+        el.style.visibility = "visible";
+        const k = Math.round(p * frames), vis = p > 0 ? Math.min(n, Math.floor(k / gap) + 1) : 0;
+        gs.forEach((g, i) => g.forEach(w => (w.style.visibility = i < vis ? "visible" : "hidden")));
+        tf(el, p > 0 && p < 1 ? `translateY(${off[k].toFixed(1)}px)` : "");
+      };
+      fn.frames = frames; return fn;
+    },
     type(el, text) {
       text = text ?? el.dataset.text ?? el.textContent; el.dataset.text = text;
       if (!el.firstChild) el.appendChild(document.createTextNode(""));
@@ -183,6 +218,50 @@
     if (type === "person") return `<svg class="mark mark--person" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 6.5 V10.5 M10 13.2 V13.4" stroke="#1C1B18" stroke-width="1.6"/></svg>`;
     return `<svg class="mark mark--pending" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/></svg>`;
   }
+
+  /* ---------- text splitting (once per element, nesting kept) ---------- */
+  const walkText = (el, wrapWord) => {
+    const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+    while (tw.nextNode()) if (tw.currentNode.nodeValue.trim()) nodes.push(tw.currentNode);
+    nodes.forEach(t => {
+      const frag = document.createDocumentFragment();
+      t.nodeValue.split(/(\s+)/).forEach(part => { if (!part) return; if (/^\s+$/.test(part)) frag.appendChild(document.createTextNode(part)); else frag.appendChild(wrapWord(part)); });
+      t.replaceWith(frag);
+    });
+  };
+  const splitLetters = el => {
+    if (el._letters) return el._letters;
+    const out = [];
+    walkText(el, word => { const w = document.createElement("span"); w.className = "nw";
+      [...word].forEach(ch => { const c = document.createElement("span"); c.className = "lt"; c.textContent = ch; w.appendChild(c); out.push(c); }); return w; });
+    return (el._letters = out);
+  };
+  const splitLines = el => {
+    if (el._lines) return el._lines;
+    const lns = [...el.querySelectorAll(":scope > .ln")];
+    if (lns.length) return (el._lines = lns.map(l => [l]));
+    const words = [];
+    walkText(el, word => { const w = document.createElement("span"); w.className = "wd"; w.textContent = word; words.push(w); return w; });
+    const groups = []; let top = null;
+    words.forEach(w => { if (top === null || Math.abs(w.offsetTop - top) > 4) { groups.push([]); top = w.offsetTop; } groups[groups.length - 1].push(w); });
+    return (el._lines = groups);
+  };
+  // light scribble under a title: two loose paper-white strokes that draw with the letters, then erase
+  const scribble = (el, ls) => {
+    if (getComputedStyle(el).position === "static") el.style.position = "relative";
+    const last = ls[ls.length - 1], x0 = ls[0].offsetLeft, x1 = last.offsetLeft + last.offsetWidth, w = x1 - x0;
+    const y = ls[0].offsetTop + ls[0].offsetHeight * 0.98, sw = Math.max(1.4, parseFloat(getComputedStyle(el).fontSize) * 0.028);
+    const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "scribble"); el.appendChild(svg);
+    const mk = d => { const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); p.setAttribute("stroke-width", sw); svg.appendChild(p); return p; };
+    const a = mk(`M${x0 + w * 0.08} ${y} C ${x0 + w * 0.35} ${y - sw}, ${x0 + w * 0.7} ${y + sw * 0.6}, ${x1 + w * 0.02} ${y - sw * 0.4}`);
+    const b = mk(`M${x0 + w * 0.15} ${y + sw * 3.2} C ${x0 + w * 0.4} ${y + sw * 2}, ${x0 + w * 0.62} ${y + sw * 4}, ${x0 + w * 0.86} ${y + sw * 2.6}`);
+    const La = a.getTotalLength(), Lb = b.getTotalLength();
+    return (p, k, steps) => {
+      const da = clamp(k / steps), db = clamp((k - steps * 0.5) / (steps * 0.6)), er = clamp((k - steps - 4) / 5);
+      [[a, La, da], [b, Lb, db]].forEach(([q, L, d]) => { q.style.strokeDasharray = `${L} ${L}`; q.style.strokeDashoffset = er > 0 ? -L * er : L * (1 - d); q.style.opacity = p > 0 && p < 1 ? 1 : 0; });
+    };
+  };
   K.markSVG = markSVG;
   K.litwin = (on = 1) => `<span class="litwin" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i class="${i === on ? "on" : ""}"></i>`).join("")}</span>`;
 
@@ -281,6 +360,10 @@
         if (e.isIntersecting && !e.target.dataset.played) { e.target.dataset.played = 1; K.play(e.target.dataset.scene); }
       }), { threshold: 0.35 });
       document.querySelectorAll("[data-scene]").forEach(el => io.observe(el));
+      const playText = el => { const fn = K.fx[el.dataset.anim](el, { scribble: "scribble" in el.dataset, per: +el.dataset.per || 1 }); K.timeline().add(K.F(+el.dataset.delay || 0), K.F(fn.frames), fn, "lin").play(); };
+      K.text = playText;
+      const tio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !e.target.dataset.played) { e.target.dataset.played = 1; playText(e.target); } }), { threshold: 0.5 });
+      document.querySelectorAll("[data-anim]").forEach(el => tio.observe(el));
     });
     document.querySelectorAll("[data-replay]").forEach(b => b.addEventListener("click", () => K.play(b.dataset.replay)));
 

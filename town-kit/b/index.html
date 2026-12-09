@@ -43,8 +43,8 @@
   <header class="top">
     <nav class="optnav"><a href="../">All options</a><a href="../a/">A · Ink &amp; Paper</a><a href="../b/" aria-current="page">B · Brownstone ornament</a><a href="../c/">C · Objects at work</a></nav>
     <div class="label">Savvy · Rebrand 2027 · Dummy UX · Town Kit v0.2</div>
-    <h1 class="display">Option B <span class="italic">Brownstone ornament</span></h1>
-    <p>Built from the New York ornament references in “New Direction &amp; New Concepts”: stone plaques with brass rivets, arched windows with keystones, wrought-iron connectors with finials, a brass buzzer panel. The UI is part of the building.</p>
+    <h1 class="display" data-anim="letters" data-scribble>Option B <span class="italic">Brownstone ornament</span></h1>
+    <p data-anim="lines" data-delay="18">Built from the New York ornament references in “New Direction &amp; New Concepts”: stone plaques with brass rivets, arched windows with keystones, wrought-iron connectors with finials, a brass buzzer panel. The UI is part of the building.</p>
   </header>
 
   <nav class="bar">
@@ -65,7 +65,7 @@
         <div class="stage grain" id="s1">
           <div class="ornband" id="band1" style="left:0;top:0;width:960px;background-image:url(../assets/obj/band-cornice.webp)"></div>
           <svg class="wires" viewBox="0 0 960 540"></svg>
-          <div class="plaque prompt" id="p1" style="left:40px;top:62px;width:440px;height:54px"><span data-litwin="1"></span><span>Tell me when any account’s cash goes above <span id="amt1">$50,000</span>.</span></div>
+          <div class="plaque prompt" id="p1" style="left:40px;top:62px;width:440px;height:54px"><span data-litwin="1"></span><span id="b1t">Tell me when any account’s cash goes above <span id="amt1">$50,000</span>.</span></div>
           <div class="step" id="st1" style="left:40px;top:460px;width:620px;height:46px"></div>
           <div class="step" id="st2" style="left:240px;top:400px;width:420px;height:46px"></div>
           <div class="step" id="st3" style="left:440px;top:340px;width:220px;height:46px"></div>
@@ -208,6 +208,7 @@
     tl.add(t, F(4), fx.rise($('#band1'), 0));
     ['#st1', '#st2', '#st3'].forEach((s, i) => tl.add(t + F(i * 2), F(3), settle($(s))));
     tl.add(t += F(6), F(4), settle($('#p1')));
+    const lt = fx.letters($('#b1t'), { per: 3 }); tl.add(t + F(3), F(lt.frames), lt, 'lin');
     tl.add(t, F(4), settle($('#fan1'))); tl.add(t, F(4), settle($('#door1')));
     t += F(6);
     [['#n1', 0], ['#n2', 1], ['#n3', 2]].forEach(([n, i]) => { tl.add(t, F(6), fx.draw(w[i]), 'inOut'); tl.add(t + F(5), F(4), settle($(n))); t += F(9); });

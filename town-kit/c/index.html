@@ -38,8 +38,8 @@
   <header class="top">
     <nav class="optnav"><a href="../">All options</a><a href="../a/">A · Ink &amp; Paper</a><a href="../b/">B · Brownstone ornament</a><a href="../c/" aria-current="page">C · Objects at work</a></nav>
     <div class="label">Savvy · Rebrand 2027 · Dummy UX · Town Kit v0.2</div>
-    <h1 class="display">Option C <span class="italic">Objects at work</span></h1>
-    <p>The illustrations aren’t decoration here; they do the work. The typewriter types the request, the box opens and hands over the sources, a folder produces the application, the desk lamp lights the one card that needs you, and the gilt frame and curtain present the result.</p>
+    <h1 class="display" data-anim="letters" data-scribble>Option C <span class="italic">Objects at work</span></h1>
+    <p data-anim="lines" data-delay="18">The illustrations aren’t decoration here; they do the work. The typewriter types the request, the box opens and hands over the sources, a folder produces the application, the desk lamp lights the one card that needs you, and the gilt frame and curtain present the result.</p>
   </header>
 
   <nav class="bar">
@@ -207,9 +207,9 @@
   const dash = path => { path.style.strokeDasharray = '6 7'; return path; };
   // a dashed path can't use the dash trick to draw, so it reveals with a mask-like clip instead
   const drawDashed = (path, pencil) => { const L = path.getTotalLength(), m = path.getAttribute('marker-end');
-    return p => { path.style.opacity = p > 0 ? 1 : 0; const n = Math.max(0, Math.round(L * p)); path.style.strokeDasharray = n >= L ? '6 7' : `${dashTo(n)} ${L}`; p >= 1 ? path.setAttribute('marker-end', m) : path.removeAttribute('marker-end');
+    return p => { path.style.opacity = p > 0 ? 1 : 0; const n = Math.max(0, Math.round(L * p)); path.style.strokeDasharray = p >= 1 ? '6 7' : `${dashTo(n)} ${L}`; p >= 1 ? path.setAttribute('marker-end', m) : path.removeAttribute('marker-end');
       if (pencil) { const pt = path.getPointAtLength(Math.min(L, n)); pencil.style.opacity = p > 0 && p < 1 ? 1 : 0; tf(pencil, `translate(${pt.x}px, ${pt.y - pencil.offsetHeight}px)`); } }; };
-  const dashTo = n => { const a = []; let s = 0; while (s + 13 <= n) { a.push(6, 7); s += 13; } a.push(Math.min(6, n - s), 0); return a.join(' '); };
+  const dashTo = n => { const a = []; let s = 0; while (s + 13 <= n) { a.push(6, 7); s += 13; } a.push(Math.max(0, Math.min(6, n - s))); return a.join(' '); };
 
   /* ---------- C1 ---------- */
   K.scene('c1', () => {

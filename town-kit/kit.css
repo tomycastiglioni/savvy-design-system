@@ -141,3 +141,9 @@ section.block > h2 { font-size: 40px; margin: 6px 0 10px; font-weight: 400; lett
 .tile .label { color: var(--ink-2); }
 .demo { position: relative; height: 150px; background: var(--paper); overflow: hidden; border-radius: 2px; }
 @media (max-width: 900px) { .g2, .g3, .g4, .scene__notes { grid-template-columns: 1fr; } }
+
+/* text animation (Mac 01 / Mac 02) */
+[data-anim] { visibility: hidden; }
+.nw { white-space: nowrap; } .lt { position: relative; }
+svg.scribble { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+svg.scribble path { fill: none; stroke: #FFFDF8; stroke-linecap: round; filter: url(#pencil); }
