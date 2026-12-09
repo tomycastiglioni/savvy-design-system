@@ -34,7 +34,10 @@
   .src3 .body3 { max-height: 0; overflow: hidden; }
   .src3 .src .muted { font-size: 10.5px; white-space: nowrap; }
   .src3 .src [data-mark] { margin-left: 6px; }
-  .src3.done { cursor: default; } .src3.done:hover { opacity: 1 !important; z-index: 4; } .src3.done:hover .body3 { max-height: 260px !important; }
+  .src3.done { cursor: default; transition: box-shadow .35s ease; } .src3.done:hover { opacity: 1 !important; z-index: 4; }
+  .src3.done .body3 { transition: max-height .5s cubic-bezier(.33, 0, .2, 1); }
+  .src3.done:hover .body3 { max-height: var(--bh, 260px) !important; transition-duration: .6s; }
+  .src3.done .body3 > * { transition: opacity .3s ease; opacity: 0; } .src3.done:hover .body3 > * { opacity: 1; transition: opacity .4s ease .12s; }
   .stage .card div { text-wrap: pretty; }
   .peek { z-index: 0; } .peek img { height: 110px; display: block; filter: url(#boil); }
   .peek i { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--ink); }
@@ -409,6 +412,7 @@
     const st = $('#s3'), svg = K.wires(st), tl = K.timeline();
     const cards = $$('.src3', st), rows = $$('#rows3 .rowtab'), agent = $('#agent3'), peek = $('#peek3');
     const bodyH = cards.map(c => $('.body3', c).scrollHeight);
+    cards.forEach((c, i) => c.style.setProperty('--bh', `${bodyH[i]}px`));
     const open = (c, i) => p => { $('.body3', c).style.maxHeight = `${bodyH[i] * p}px`; };
     const setOn = (c, r) => p => { c.style.opacity = p > 0 && p < 1 ? 1 : 0.55; };
     let t = 0;

@@ -25,13 +25,10 @@
   .note .bd { margin-top: 8px; font-size: 15px; line-height: 1.35; }
   .note--kraft { background: #EEDFBF; } .note--sage { background: #E9EDDC; } .note--gold { background: #F7EDCC; }
   .stage > .note { position: absolute; }
-  /* C4: stage curtains hung inside the picture frame */
-  .drape4 { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0, rgba(255,255,255,.14), transparent 55%), repeating-linear-gradient(90deg, #7E2A1F 0 6px, #A23A2A 6px 15px, #8E3123 15px 20px, #B4483A 20px 27px); filter: url(#boil3); box-shadow: inset -6px 0 10px -6px rgba(0,0,0,.4); }
-  .drape4--r { box-shadow: inset 6px 0 10px -6px rgba(0,0,0,.4); }
-  .tie4 { position: absolute; width: 16px; height: 9px; margin: -4px 0 0 -8px; border-radius: 50%; background: linear-gradient(#E2C27A, #A97D22); box-shadow: 0 0 0 1px rgba(28,27,24,.5); opacity: 0; z-index: 2; }
-  .valance4 { position: absolute; left: 0; right: 0; top: 0; height: 17px; z-index: 3; background: repeating-radial-gradient(circle at 50% 0, transparent 0, transparent 0) , #8E3123;
-    -webkit-mask: radial-gradient(circle at 50% 100%, transparent 6px, #000 6.5px) 0 0 / 18px 17px repeat-x; mask: radial-gradient(circle at 50% 100%, transparent 6px, #000 6.5px) 0 0 / 18px 17px repeat-x; box-shadow: inset 0 -3px 0 #C4952F; filter: url(#boil3); }
-  .valance4::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: #C4952F; opacity: .9; }
+  /* C4: painted stage curtains hung inside the picture frame (Higgsfield frames) */
+  .dr4 { position: absolute; top: 0; left: -2px; height: 100%; width: 50%; filter: url(#boil3); }
+  .dr4--r { left: auto; right: -2px; transform: scaleX(-1); }
+  .val4 { position: absolute; left: -3%; width: 106%; top: -24px; z-index: 3; filter: url(#boil3); }
   .cloth { position: absolute; z-index: 6; border-radius: 6px 6px 40px 40px / 6px 6px 18px 18px; transform-origin: 50% 0;
     background: radial-gradient(ellipse at 50% 0, rgba(255,255,255,.12), transparent 60%), repeating-linear-gradient(90deg, #8E2F22 0 14px, #A23A2A 14px 30px, #943224 30px 40px, #B04532 40px 52px);
     box-shadow: inset 0 -14px 20px -10px rgba(0,0,0,.35), 3px 5px 0 rgba(28,27,24,.15); filter: url(#boil3); }
@@ -160,7 +157,7 @@
       <div class="stage-wrap" data-scene="c4">
         <div class="stage grain" id="s4">
           <svg class="wires" viewBox="0 0 960 540"></svg>
-          <div id="inner4" style="left:333px;top:155px;width:294px;height:202px;background:var(--paper-0);padding:24px 34px 0;z-index:1">
+          <div id="inner4" style="left:333px;top:155px;width:294px;height:202px;background:var(--paper-0);padding:38px 48px 0;z-index:1">
             <div class="label">This week · Hale household</div>
             <div style="font-size:18px;margin:1px 0 0">142 tasks filed</div>
             <div class="rows4" style="font-size:13px">
@@ -172,14 +169,13 @@
           </div>
           <img class="illus boil3" id="frame4" src="../assets/obj/frame-gilt.webp" alt="" style="left:290px;top:115px;width:380px;z-index:2">
           <div id="curt4" style="left:333px;top:155px;width:294px;height:202px;z-index:1;overflow:hidden">
-            <div class="drape4" id="dl4"></div><div class="drape4 drape4--r" id="dr4"></div>
-            <i class="tie4" id="tl4"></i><i class="tie4" id="tr4"></i>
-            <div class="valance4"></div>
+            <img class="dr4" id="dl4" src="../assets/seq/curtain0.webp" alt=""><img class="dr4 dr4--r" id="dr4" src="../assets/seq/curtain0.webp" alt="">
+            <img class="val4" src="../assets/obj/valance.webp" alt="">
           </div>
         </div>
       </div>
       <div class="scene__notes">
-        <div><b>Curtain up</b>Theater drapes hang inside the frame under a scalloped valance. They part in six held positions and are tied back at the sides with gold cords.</div>
+        <div><b>Curtain up</b>Theater drapes hang inside the frame under a scalloped valance. Four painted frames per drape: they tremble, part in held positions and end tied back with gold tassels.</div>
         <div><b>Gilt frame</b>Centered, alone on the stage: the result is the thing worth looking at.</div>
         <div><b>Counts</b>Numbers tick up only after the reveal.</div>
       </div>
@@ -206,7 +202,7 @@
       <tr><td>Card rises from folder</td><td>6</td><td>Hidden behind the front flap until it clears.</td></tr>
       <tr><td>Paper feeds</td><td>2 per line</td><td>The sheet steps up one line height per typed line.</td></tr>
       <tr><td>Light</td><td>3</td><td>The card under the lamp warms in three steps.</td></tr>
-      <tr><td>Curtain</td><td>2 + 7</td><td>A tremor, then the drapes part in six held positions and tie back.</td></tr>
+      <tr><td>Curtain</td><td>2 + 7</td><td>A tremor, then the drapes part in six held positions over four painted frames and tie back.</td></tr>
     </table>
   </section>
 </div>
@@ -337,23 +333,21 @@
   });
 
   /* ---------- C4 ---------- */
-  // curtains: each drape's inner edge goes from straight down the middle to gathered at a tie-back, in stepped frames
-  const YS = [0, .14, .3, .44, .5, .56, .7, .86, 1], OPEN = [.15, .11, .075, .05, .04, .05, .07, .095, .12];
-  const drape = (el, k, right) => { const pts = YS.map((y, i) => { const x = 0.5 + (OPEN[i] - 0.5) * k; return `${((right ? 1 - x : x) * 100).toFixed(1)}% ${(y * 100).toFixed(1)}%`; });
-    el.style.clipPath = right ? `polygon(100% 0%, ${pts.join(', ')}, 100% 100%)` : `polygon(0% 0%, ${pts.join(', ')}, 0% 100%)`; };
+  // curtains: four painted frames per drape (closed, pulling, gathered, tied back); the drape also bunches toward its side
+  const CF = [0, 1, 2, 3].map(i => `../assets/seq/curtain${i}.webp`); CF.forEach(src => { new Image().src = src; });
+  const CST = [[0, .53], [0, .515], [1, .46], [1, .38], [2, .3], [2, .23], [3, .17]];
   K.scene('c4', () => {
-    const st = $('#s4'); K.wires(st); const tl = K.timeline(), cnts = $$('#s4 .cnt'), dl = $('#dl4'), dr = $('#dr4'), ties = [$('#tl4'), $('#tr4')];
-    const W = 294, H = 202; ties[0].style.left = `${W * .045}px`; ties[1].style.left = `${W * (1 - .045)}px`; ties.forEach(x => x.style.top = `${H * .5}px`);
+    const st = $('#s4'); K.wires(st); const tl = K.timeline(), cnts = $$('#s4 .cnt'), dl = $('#dl4'), dr = $('#dr4');
+    const setC = ([i, w]) => [dl, dr].forEach(el => { if (el.dataset.f != i) { el.src = CF[i]; el.dataset.f = i; } el.style.width = `${w * 100}%`; });
     let t = 0;
-    tl.add(0, F(1), p => { if (p <= 0) { drape(dl, 0, false); drape(dr, 0, true); ties.forEach(x => x.style.opacity = 0); cnts.forEach(c => c.textContent = '0'); } });
+    tl.add(0, F(1), p => { if (p <= 0) { setC(CST[0]); cnts.forEach(c => c.textContent = '0'); } });
     tl.add(t, F(4), fx.rise($('#frame4'))); tl.add(t, F(4), p => { $('#curt4').style.opacity = p; });
     t += F(10);
-    // a small tremor, then the curtains draw apart in six held positions and are tied back
-    tl.add(t, F(2), p => { const k = [0, .04][Math.min(1, Math.floor(p * 2))]; drape(dl, k, false); drape(dr, k, true); });
-    tl.add(t += F(4), F(7), p => { if (p <= 0) return; const k = step(p, 6); drape(dl, k, false); drape(dr, k, true); });
-    tl.add(t += F(7), F(1), p => ties.forEach(x => x.style.opacity = p >= 1 ? 1 : 0));
-    K.txt(tl, t - F(4), $('#inner4'));
-    t += F(4);
+    // a small tremor, then the drapes are drawn apart in held positions and end tied back
+    tl.add(t, F(2), p => setC(CST[p > 0 && p < 1 ? 1 : 0]));
+    tl.add(t += F(4), F(9), p => { if (p > 0) setC(CST[1 + Math.min(5, Math.floor(p * 6))]); });
+    K.txt(tl, t + F(5), $('#inner4'));
+    t += F(11);
     cnts.forEach((c, i) => { tl.add(t, F(8), fx.count(c, +c.dataset.n)); t += F(3); });
     return tl;
   });
