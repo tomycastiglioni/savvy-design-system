@@ -43,8 +43,8 @@
   <header class="top">
     <nav class="optnav"><a href="../">All options</a><a href="../a/">A · Ink &amp; Paper</a><a href="../b/" aria-current="page">B · Brownstone ornament</a><a href="../c/">C · Objects at work</a></nav>
     <div class="label">Savvy · Rebrand 2027 · Dummy UX · Town Kit v0.2</div>
-    <h1 class="display" data-anim="letters" data-scribble>Option B <span class="italic">Brownstone ornament</span></h1>
-    <p data-anim="lines" data-delay="18">Built from the New York ornament references in “New Direction &amp; New Concepts”: stone plaques with brass rivets, arched windows with keystones, wrought-iron connectors with finials, a brass buzzer panel. The UI is part of the building.</p>
+    <h1 class="display">Option B <span class="italic">Brownstone ornament</span></h1>
+    <p>Built from the New York ornament references in “New Direction &amp; New Concepts”: stone plaques with brass rivets, arched windows with keystones, wrought-iron connectors with finials, a brass buzzer panel. The UI is part of the building.</p>
   </header>
 
   <nav class="bar">
@@ -209,9 +209,9 @@
     ['#st1', '#st2', '#st3'].forEach((s, i) => tl.add(t + F(i * 2), F(3), settle($(s))));
     tl.add(t += F(6), F(4), settle($('#p1')));
     const lt = fx.letters($('#b1t'), { per: 3 }); tl.add(t + F(3), F(lt.frames), lt, 'lin');
-    tl.add(t, F(4), settle($('#fan1'))); tl.add(t, F(4), settle($('#door1')));
+    tl.add(t, F(4), settle($('#fan1'))); tl.add(t, F(4), settle($('#door1'))); K.txt(tl, t + F(2), $('#door1'));
     t += F(6);
-    [['#n1', 0], ['#n2', 1], ['#n3', 2]].forEach(([n, i]) => { tl.add(t, F(6), fx.draw(w[i]), 'inOut'); tl.add(t + F(5), F(4), settle($(n))); t += F(9); });
+    [['#n1', 0], ['#n2', 1], ['#n3', 2]].forEach(([n, i]) => { tl.add(t, F(6), fx.draw(w[i]), 'inOut'); tl.add(t + F(5), F(4), settle($(n))); K.txt(tl, t + F(7), $(n)); t += F(9); });
     tl.add(t, F(6), fx.draw(w[3]), 'inOut');
     tl.add(t += F(6), F(3), light($('#dl1')));
     tl.add(t + F(1), F(4), settle($('#fin1')));
@@ -227,11 +227,11 @@
     const wires = wins.map((c, i) => { const b = K.box(c), ry = Math.round(K.box(rows[i]).cy);
       return i < 3 ? iron(svg, `M${b.r + 4} ${b.cy} H${XL[i]} V${ry} H${db.x - 10}`) : iron(svg, `M${b.x - 4} ${b.cy} H${XR[i - 3]} V${ry} H${db.r + 10}`); });
     let t = 0;
-    tl.add(t, F(4), settle($('#fan2'))); tl.add(t, F(4), settle(door));
+    tl.add(t, F(4), settle($('#fan2'))); tl.add(t, F(4), settle(door)); K.txt(tl, t + F(2), door);
     t += F(7);
     const order = [0, 3, 1, 4, 2, 5];
     order.forEach((i, k) => {
-      tl.add(t, F(6), swing(wins[i]));
+      tl.add(t, F(6), swing(wins[i])); K.txt(tl, t + F(2), wins[i]);
       tl.add(t + F(5), F(6), fx.draw(wires[i]), 'inOut');
       tl.add(t + F(11), F(1), fx.mark($('[data-mark]', rows[i]), 'done'));
       tl.add(t + F(11), F(1), p => $('#dl2').style.opacity = p >= 1 ? (k + 1) / 6 : k / 6);
@@ -267,7 +267,7 @@
     plates.forEach((c, i) => {
       tl.add(t, F(3), light(glows[i]));
       tl.add(t + F(2), F(6), fx.draw(rails[i]), 'inOut');
-      tl.add(t + F(7), F(4), settle(c));
+      tl.add(t + F(7), F(4), settle(c)); K.txt(tl, t + F(9), c);
       tl.add(t + F(9), F(8), fx.count($('.cnt', c), AG[i][1]));
       tl.add(t + F(17), F(1), p => { const m = c.lastElementChild; if (p >= 1 && m.classList.contains('mark--pending')) m.outerHTML = K.markSVG('done'); else if (p < 1 && !m.classList.contains('mark--pending')) m.outerHTML = K.markSVG('pending'); });
       tl.add(t + F(12), F(3), p => glows[i].style.opacity = 1 - p * 0.6);

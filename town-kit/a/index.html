@@ -35,8 +35,8 @@
   <header class="top">
     <nav class="optnav"><a href="../">All options</a><a href="../a/" aria-current="page">A · Ink &amp; Paper</a><a href="../b/">B · Brownstone ornament</a><a href="../c/">C · Objects at work</a></nav>
     <div class="label">Savvy · Rebrand 2027 · Dummy UX · Town Kit v0.2</div>
-    <h1 class="display" data-anim="letters" data-scribble>Option A <span class="italic">Ink &amp; Paper</span></h1>
-    <p data-anim="lines" data-delay="18">The v0.1 kit revised with your notes: logos, icons and small graphics are back (in the Town style), colour comes from tinted paper, everything boils a little, arrows share one length, the robot actually takes the job and walks off, and a pencil marks what matters.</p>
+    <h1 class="display">Option A <span class="italic">Ink &amp; Paper</span></h1>
+    <p>The v0.1 kit revised with your notes: logos, icons and small graphics are back (in the Town style), colour comes from tinted paper, everything boils a little, arrows share one length, the robot actually takes the job and walks off, and a pencil marks what matters.</p>
   </header>
 
   <nav class="bar">
@@ -297,11 +297,11 @@
     const lt1 = fx.letters($('#p1t'), { per: 3 }); tl.add(t + F(3), F(lt1.frames), lt1, 'lin'); t += F(lt1.frames - 3);
     tl.add(t += F(6), F(7), fx.pencilDraw(ul, $('#pen1')), 'lin');
     tl.add(t += F(9), F(5), fx.draw(w1), 'inOut');
-    tl.add(t += F(5), F(4), fx.rise($('#n1')));
+    tl.add(t += F(5), F(4), fx.rise($('#n1'))); K.txt(tl, t + F(2), $('#n1'));
     tl.add(t += F(6), F(5), fx.draw(w2), 'inOut');
-    tl.add(t += F(5), F(4), fx.rise($('#n2')));
+    tl.add(t += F(5), F(4), fx.rise($('#n2'))); K.txt(tl, t + F(2), $('#n2'));
     tl.add(t += F(6), F(5), fx.draw(w3), 'inOut');
-    tl.add(t += F(5), F(4), fx.rise($('#n3')));
+    tl.add(t += F(5), F(4), fx.rise($('#n3'))); K.txt(tl, t + F(2), $('#n3'));
     // robot walks in from the left and stops beside the action card
     t += F(8);
     tl.each(t, F(14), fx.walk(bot, img, ROBOT, -120, 236, 0));
@@ -329,8 +329,8 @@
     let t = 0;
     tl.add(t, F(4), fx.rise($('#p2')));
     const lt2 = fx.letters($('#p2t'), { per: 3 }); tl.add(t + F(3), F(lt2.frames), lt2, 'lin'); t += F(lt2.frames - 3);
-    tl.add(t += F(5), F(4), fx.rise(list));
-    tl.add(t += F(5), F(4), fx.rise(doc));
+    tl.add(t += F(5), F(4), fx.rise(list)); K.txt(tl, t + F(2), list);
+    tl.add(t += F(5), F(4), fx.rise(doc)); K.txt(tl, t + F(2), doc);
     tl.add(t, F(5), fx.draw(wIn), 'inOut');
     t += F(6);
     lrows.forEach((r, i) => {
@@ -345,7 +345,7 @@
     tl.add(t += F(8), F(4), p => { list.style.opacity = 1 - p; wIn.style.opacity = 1 - p; });
     tl.add(t + F(3), F(6), p => { doc.style.transform = `translateX(${SHIFT * p}px)`; }, 'inOut');
     t += F(10);
-    outs.forEach((o, i) => { tl.add(t, F(5), fx.draw(outW[i]), 'inOut'); tl.add(t + F(4), F(4), fx.rise(o)); t += F(6); });
+    outs.forEach((o, i) => { tl.add(t, F(5), fx.draw(outW[i]), 'inOut'); tl.add(t + F(4), F(4), fx.rise(o)); K.txt(tl, t + F(6), o); t += F(6); });
     tl.add(t += F(6), F(8), fx.pencilDraw(circ, $('#pen2')), 'lin');
     return tl;
   });
@@ -362,10 +362,10 @@
     });
     const ul = K.pencilMark(svg, $('#hl3'), 'underline', 2);
     let t = 0;
-    tl.add(t, F(4), fx.rise(agent)); tl.add(t, F(4), fx.rise($('#bot3')));
+    tl.add(t, F(4), fx.rise(agent)); K.txt(tl, t + F(2), agent); tl.add(t, F(4), fx.rise($('#bot3')));
     t += F(8);
     cards.forEach((c, i) => {
-      tl.add(t, F(4), fx.rise(c));
+      tl.add(t, F(4), fx.rise(c)); K.txt(tl, t + F(2), c);
       if (i === 0) { tl.add(t + F(4), F(6), fx.pencilDraw(ul, $('#pen3')), 'lin'); t += F(6); }
       if (i === 1) tl.add(t + F(3), F(6), fx.draw($('#spark')), 'lin');
       if (i === 4) tl.add(t + F(3), F(6), p => $('#hatch').style.width = `${72 * p}%`, 'out');
@@ -404,7 +404,7 @@
     cards.forEach((c, i) => {
       tl.add(t, F(2), p => glows[i].style.opacity = p * 0.85, 'lin');
       tl.add(t + F(2), F(6), fx.draw(lines[i]), 'inOut');
-      tl.add(t + F(6), F(4), fx.rise(c));
+      tl.add(t + F(6), F(4), fx.rise(c)); K.txt(tl, t + F(8), c);
       tl.add(t + F(8), F(8), fx.count($('.cnt', c), AG[i][1]));
       tl.add(t + F(16), F(1), p => { if (p >= 1) c.lastElementChild.outerHTML = K.markSVG('done'); else if (!c.querySelector('.mark--pending')) c.lastElementChild.outerHTML = K.markSVG('pending'); });
       t += F(12);

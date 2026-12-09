@@ -38,8 +38,8 @@
   <header class="top">
     <nav class="optnav"><a href="../">All options</a><a href="../a/">A · Ink &amp; Paper</a><a href="../b/">B · Brownstone ornament</a><a href="../c/" aria-current="page">C · Objects at work</a></nav>
     <div class="label">Savvy · Rebrand 2027 · Dummy UX · Town Kit v0.2</div>
-    <h1 class="display" data-anim="letters" data-scribble>Option C <span class="italic">Objects at work</span></h1>
-    <p data-anim="lines" data-delay="18">The illustrations aren’t decoration here; they do the work. The typewriter types the request, the box opens and hands over the sources, a folder produces the application, the desk lamp lights the one card that needs you, and the gilt frame and curtain present the result.</p>
+    <h1 class="display">Option C <span class="italic">Objects at work</span></h1>
+    <p>The illustrations aren’t decoration here; they do the work. The typewriter types the request, the box opens and hands over the sources, a folder produces the application, the desk lamp lights the one card that needs you, and the gilt frame and curtain present the result.</p>
   </header>
 
   <nav class="bar">
@@ -229,7 +229,7 @@
       t += F(6);
     });
     t += F(4);
-    cards.forEach((c, i) => { tl.add(t, F(6), drawDashed(arrows[i], $('#pen1')), 'lin'); tl.add(t + F(5), F(4), fx.rise(c, 10)); t += F(9); });
+    cards.forEach((c, i) => { tl.add(t, F(6), drawDashed(arrows[i], $('#pen1')), 'lin'); tl.add(t + F(5), F(4), fx.rise(c, 10)); K.txt(tl, t + F(7), c); t += F(9); });
     tl.add(t, F(3), fx.stamp($('#clip1'), 8));
     tl.add(t += F(4), F(5), p => { $('#man1').style.opacity = p > 0 ? 1 : 0; tf($('#man1'), `translateX(${-60 * (1 - step(p, 5))}px)`); });
     return tl;
@@ -246,11 +246,11 @@
     t += F(6);
     tl.add(t, F(4), fx.seq($('#box2'), BOX));
     t += F(5);
-    srcs.forEach((s, i) => { const b = K.box(s); tl.add(t, F(5), fly(s, mouth.x - b.cx, mouth.y - b.cy, 70 + i * 10), 'out'); t += F(3); });
+    srcs.forEach((s, i) => { const b = K.box(s); tl.add(t, F(5), fly(s, mouth.x - b.cx, mouth.y - b.cy, 70 + i * 10), 'out'); K.txt(tl, t + F(4), s); t += F(3); });
     t += F(5);
     tl.add(t, F(6), drawDashed(arrow), 'lin');
     tl.add(t += F(6), F(4), fx.seq($('#fold2'), FOLD));
-    tl.add(t += F(4), F(6), p => { app.style.opacity = 1; tf(app, `translateY(${-226 * step(p, 6)}px)`); });
+    K.txt(tl, t + F(6), app); tl.add(t += F(4), F(6), p => { app.style.opacity = 1; tf(app, `translateY(${-226 * step(p, 6)}px)`); });
     tl.add(t += F(7), F(3), fx.stamp($('#seal2'), -10));
     // the read sources fall back into the box
     t += F(6);
@@ -264,8 +264,8 @@
     const st = $('#s3'); K.wires(st); const tl = K.timeline(), ask = $('#ask3'), dims = $$('.dim3', st);
     let t = 0;
     tl.add(t, F(1), p => { $('#lamp3').src = LAMP[0]; $('#ok3').classList.remove('pressed'); ask.style.background = ''; });
-    tl.add(t, F(4), fx.rise($('#lamp3'))); dims.forEach((d, i) => tl.add(t + F(2 + i), F(4), fx.rise(d)));
-    tl.add(t + F(4), F(4), fx.rise(ask));
+    tl.add(t, F(4), fx.rise($('#lamp3'))); dims.forEach((d, i) => { tl.add(t + F(2 + i), F(4), fx.rise(d)); K.txt(tl, t + F(4 + i), d); });
+    tl.add(t + F(4), F(4), fx.rise(ask)); K.txt(tl, t + F(6), ask);
     t += F(12);
     tl.add(t, F(1), fx.seq($('#lamp3'), LAMP));
     tl.add(t + F(1), F(3), p => { const q = step(p, 3); $('#cone3').style.opacity = q; ask.style.background = `color-mix(in srgb, #FFE7A8 ${q * 70}%, var(--paper-0))`; dims.forEach(d => d.style.opacity = 1 - 0.55 * q); });
@@ -285,6 +285,7 @@
     t += F(6);
     tl.add(t, F(5), p => { const q = step(p, 5); $('#dL').style.opacity = $('#dR').style.opacity = q >= 1 ? 0 : 1; tf($('#dL'), `translateX(${-330 * q}px) scaleX(${1 - 0.55 * q})`); $('#dL').style.transformOrigin = '0 0'; tf($('#dR'), `translateX(${330 * q}px) scaleX(${1 - 0.55 * q})`); $('#dR').style.transformOrigin = '100% 0'; });
     t += F(8);
+    t += K.txt(tl, t - F(3), $('#inner4')) > 0 ? 0 : 0;
     cnts.forEach((c, i) => { tl.add(t, F(8), fx.count(c, +c.dataset.n)); t += F(3); });
     return tl;
   });

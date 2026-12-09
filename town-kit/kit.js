@@ -52,7 +52,7 @@
     at(t, fn) { return this.add(t, 0.0001, p => { if (p >= 1) fn(); }, "lin"); }
     /* run fn on every frame for a span (sprites, idle loops) */
     each(at, dur, fn) { this.add(at, dur, fn, "lin"); this.items[this.items.length - 1].every = true; return this; }
-    reset() { for (let i = this.items.length - 1; i >= 0; i--) { const it = this.items[i]; it.last = -1; it.fn(0, 0); } }
+    reset() { for (let i = this.items.length - 1; i >= 0; i--) { const it = this.items[i]; it.fn(0, 0); it.last = 0; } }  // earliest item sets the start state; frames never re-apply p = 0
     play() {
       this.reset(); this.frame = -1; this.start = performance.now();
       running.add(this);
@@ -151,7 +151,7 @@
     /* Mac 02 · lines push up: each line appears whole, `gap` frames apart; the block re-centres and drifts up
        in stepped ease-out until it settles. Lines are .ln children, or measured from the wrapped text. */
     lines(el, o = {}) {
-      const gs = splitLines(el), n = gs.length, gap = o.gap || 1;
+      const gs = splitLines(el), n = gs.length, gap = o.gap || 4;
       const lh = n > 1 ? gs[1][0].offsetTop - gs[0][0].offsetTop : el.offsetHeight;
       const frames = (n - 1) * gap + (o.settle ?? 8), off = []; let cur = null;
       for (let k = 0; k <= frames; k++) { const vis = Math.min(n, Math.floor(k / gap) + 1), target = (n - vis) * lh / 2; cur = cur === null ? target : target + (cur - target) * 0.48; off.push(cur); }
@@ -161,6 +161,27 @@
         gs.forEach((g, i) => g.forEach(w => (w.style.visibility = i < vis ? "visible" : "hidden")));
         tf(el, p > 0 && p < 1 ? `translateY(${off[k].toFixed(1)}px)` : "");
       };
+      fn.frames = frames; return fn;
+    },
+    /* card text: every text block in a card comes in with Mac 01 (single line) or Mac 02 (wrapped, one line at a
+       time), staggered top to bottom. Skips logos, marks, counters and values another tween writes. */
+    textIn(card, o = {}) {
+      if (!card._leaves) {
+        const skip = ".logo,.stamp,.avatar,.cnt,.val,[data-v],[data-noanim],svg,.caret,.litwin";
+        const all = [...card.querySelectorAll("*")].filter(e => !e.closest(skip) && [...e.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim()));
+        card._leaves = all.filter(e => !all.some(a => a !== e && a.contains(e))).map(e => {
+          const r = document.createRange(); r.selectNodeContents(e);
+          const tops = new Set([...r.getClientRects()].filter(x => x.width > 1).map(x => Math.round(x.top / 4)));
+          return { el: e, multi: tops.size > 1 && getComputedStyle(e).display !== "inline" };
+        });
+      }
+      const stag = o.stagger ?? 2, subs = card._leaves.map(({ el, multi }, i) => {
+        const len = el.textContent.trim().length;
+        const fn = multi ? H.lines(el, { gap: 4, settle: 6 }) : H.letters(el, { per: Math.max(1, Math.ceil(len / 7)), settle: 4 });
+        return { fn, at: i * stag };
+      });
+      const frames = subs.reduce((m, s) => Math.max(m, s.at + s.fn.frames), 1);
+      const fn = p => { const k = p * frames; subs.forEach(s => s.fn(p >= 1 ? 1 : clamp((k - s.at) / s.fn.frames))); };
       fn.frames = frames; return fn;
     },
     type(el, text) {
@@ -262,6 +283,7 @@
       [[a, La, da], [b, Lb, db]].forEach(([q, L, d]) => { q.style.strokeDasharray = `${L} ${L}`; q.style.strokeDashoffset = er > 0 ? -L * er : L * (1 - d); q.style.opacity = p > 0 && p < 1 ? 1 : 0; });
     };
   };
+  K.txt = (tl, at, el, o) => { const fn = H.textIn(el, o); tl.add(at, K.F(fn.frames), fn, "lin"); return fn.frames; };
   K.markSVG = markSVG;
   K.litwin = (on = 1) => `<span class="litwin" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i class="${i === on ? "on" : ""}"></i>`).join("")}</span>`;
 
