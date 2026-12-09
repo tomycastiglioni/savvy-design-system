@@ -157,26 +157,60 @@ svg.scribble path { fill: none; stroke: #FFFDF8; stroke-linecap: round; filter: 
 
 /* typewriter carriage caret */
 .tw-caret { display: inline-block; width: 0; height: 1em; position: relative; vertical-align: baseline; }
-.tw-caret::after { content: ""; position: absolute; left: 1px; bottom: -.16em; width: .5em; height: 2px; background: var(--ink); }
+.tw-caret::after { content: ""; position: absolute; left: .14em; bottom: -.2em; width: 1.4px; height: 1.12em; background: var(--ink); }
+.tw-caret.blink::after { animation: tw-blink 1.06s steps(1) infinite; }
+@keyframes tw-blink { 50% { opacity: 0; } }
 
-/* ---------- motion styles (bar: Motion) ----------
-   boil = default. The others swap the moving displacement for a still one and move elements another way. */
-.m-jitter .card::after, .m-redraw .card::after, .m-misreg .card::after, .m-still .card::after,
-.m-jitter :is(.icon, .mark, .boil, .boil2, .boil3, .seal-img, .stamp, .holdtag, .wire, .avatar),
-.m-redraw :is(.icon, .mark, .boil, .boil2, .boil3, .seal-img, .stamp, .holdtag, .wire, .avatar),
-.m-misreg :is(.icon, .mark, .boil, .boil2, .boil3, .seal-img, .stamp, .holdtag, .wire, .avatar),
-.m-still :is(.icon, .mark, .boil, .boil2, .boil3, .seal-img, .stamp, .holdtag, .wire, .avatar) { filter: url(#still); }
-/* jitter: whole objects shuffle a fraction of a pixel on twos */
-.m-jitter :is(.card, .illus, .icon, .seal-img, .plaque) { translate: var(--j1x) var(--j1y); rotate: var(--j1r); }
-.m-jitter :is(.card, .illus, .icon, .seal-img, .plaque):nth-child(3n+2) { translate: var(--j2x) var(--j2y); rotate: var(--j2r); }
-.m-jitter :is(.card, .illus, .icon, .seal-img, .plaque):nth-child(3n) { translate: var(--j3x) var(--j3y); rotate: var(--j3r); }
-/* redraw: the ink line is re-drawn on twos: corners and edges land slightly differently, objects stay put */
+/* ---------- motion styles (side menu: Motion) ----------
+   boil = default. The other styles keep every line clean and still, and move whole objects another way. */
+/* (the engine sets every boil displacement to 0 outside boil, so lines and arrows are crisp and still) */
+.mdemo.m-boil .card::after, .mdemo.m-boil :is(.icon, .illus, .seal-img) { filter: url(#boilx) !important; }
+/* jitter: whole objects shuffle a fraction of a pixel, slowly */
+.m-jitter :is(.card, .illus, .icon, .seal-img, .plaque, .note) { translate: var(--j1x) var(--j1y); rotate: var(--j1r); }
+.m-jitter :is(.card, .illus, .icon, .seal-img, .plaque, .note):nth-child(3n+2) { translate: var(--j2x) var(--j2y); rotate: var(--j2r); }
+.m-jitter :is(.card, .illus, .icon, .seal-img, .plaque, .note):nth-child(3n) { translate: var(--j3x) var(--j3y); rotate: var(--j3r); }
+/* redraw: the ink line is re-drawn: corners and edges land slightly differently, objects stay put */
 .m-redraw .card::after { inset: var(--i1); border-radius: var(--r1); }
 .m-redraw .card:nth-child(3n+2)::after { inset: var(--i2); border-radius: var(--r2); }
 .m-redraw .card:nth-child(3n)::after { inset: var(--i3); border-radius: var(--r3); }
 .m-redraw :is(.icon, .illus, .seal-img) { rotate: var(--j1r); }
-/* misregister: the ink layer prints a little off the paper layer, and the offset shifts on twos */
+/* misregister: the ink layer prints a little off the paper layer, and the offset shifts */
 .m-misreg .card::after { translate: var(--m1x) var(--m1y); }
 .m-misreg .card:nth-child(3n+2)::after { translate: calc(var(--m2x) * -1) var(--m2y); }
 .m-misreg .card:nth-child(3n)::after { translate: var(--m3x) calc(var(--m3y) * -1); }
 .m-misreg :is(.icon, .illus) { filter: drop-shadow(var(--m1x) var(--m1y) 0 rgba(212, 80, 44, .28)); }
+
+/* ---------- live parameters (side menu) ---------- */
+/* card border */
+.p-line-light :is(.card, .plaque, .note, .index, .sheet, .arch)::after { border-color: rgba(28, 27, 24, .28) !important; }
+.p-line-none :is(.card, .plaque, .note, .index, .sheet, .arch)::after { border-color: transparent !important; }
+.p-line-none :is(.ui, .ill, .dprompt) { box-shadow: 0 10px 24px -16px rgba(28,27,24,.25) !important; }
+.p-line-light :is(.ui, .ill, .dprompt) { box-shadow: inset 0 0 0 1px #EAE3D5, 0 10px 24px -16px rgba(28,27,24,.25) !important; }
+/* card shadow */
+.p-shadow-soft :is(.card, .note, .index, .arch) { box-shadow: 0 10px 22px -12px rgba(28, 27, 24, .32); }
+.p-shadow-soft .plaque { box-shadow: inset 0 0 0 5px var(--stone), inset 0 0 0 6px var(--stone-3), 0 10px 22px -12px rgba(28, 27, 24, .32); }
+.p-shadow-none :is(.card, .note, .index, .arch) { box-shadow: none; }
+.p-shadow-none .plaque { box-shadow: inset 0 0 0 5px var(--stone), inset 0 0 0 6px var(--stone-3); }
+/* grain size */
+.p-grain-fine .grain::after { background-size: 120px 120px; }
+.p-grain-coarse .grain::after { background-size: 300px 300px; opacity: .4; }
+
+/* ---------- side menu ---------- */
+.side { position: fixed; left: 0; top: 0; bottom: 0; width: 272px; overflow-y: auto; z-index: 300; background: var(--paper); border-right: var(--stroke) solid var(--ink); padding: 22px 20px 28px; }
+.side header.top { padding: 0 0 18px; border-bottom: 1px solid var(--paper-3); }
+.side header.top h1 { font-size: 30px; margin: 8px 0 10px; line-height: 1.05; }
+.side header.top p { font-size: 12.5px; line-height: 1.5; }
+.side .optnav { flex-direction: column; gap: 4px; margin-bottom: 16px; }
+.side .optnav a { font-size: 12.5px; padding: 5px 9px; }
+.side .bar { position: static; display: flex; flex-direction: column; align-items: stretch; gap: 14px; padding: 18px 0 0; border: none; background: none; }
+.side .bar .group { flex-direction: column; align-items: stretch; gap: 6px; }
+.side .bar .opts { display: flex; flex-wrap: wrap; gap: 5px; }
+.side .btn { font-size: 12px; padding: 4px 8px; }
+.side .btn--wide { width: 100%; padding: 7px 10px; }
+.side .btn--ghost { box-shadow: none; border-color: var(--paper-3); color: var(--ink-2); }
+.has-side .page { margin: 0 auto 0 272px; max-width: 1240px; padding: 0 44px 120px; }
+.has-side .page > section.block:first-of-type { padding-top: 36px; }
+@media (max-width: 900px) {
+  .side { position: static; width: auto; border-right: none; border-bottom: var(--stroke) solid var(--ink); }
+  .has-side .page { margin: 0; padding: 0 20px 80px; }
+}

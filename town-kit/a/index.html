@@ -34,9 +34,8 @@
   .src3 .body3 { max-height: 0; overflow: hidden; }
   .src3 .src .muted { font-size: 10.5px; white-space: nowrap; }
   .src3 .src [data-mark] { margin-left: 6px; }
-  .src3.on { box-shadow: 0 0 0 4px var(--gold-soft), 0 0 22px 6px rgba(234, 215, 164, .75), var(--print); }
+  .src3.done { cursor: default; } .src3.done:hover { opacity: 1 !important; z-index: 4; } .src3.done:hover .body3 { max-height: 260px !important; }
   .stage .card div { text-wrap: pretty; }
-  .rowtab.on { background: linear-gradient(90deg, var(--gold-soft), transparent); }
   .peek { z-index: 0; } .peek img { height: 110px; display: block; filter: url(#boil); }
   .peek i { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--ink); }
   /* motion styles exploration */
@@ -51,7 +50,7 @@
 <div class="page">
   <header class="top">
     <nav class="optnav"><a href="../">All options</a><a href="../a/" aria-current="page">A · Ink &amp; Paper</a><a href="../b/">B · Brownstone ornament</a><a href="../c/">C · Objects at work</a><a href="../d/">D · Side by side</a></nav>
-    <div class="label">Savvy · Rebrand 2027 · Dummy UX · Town Kit v0.3</div>
+    <div class="label">Savvy · Rebrand 2027 · Dummy UX · Town Kit v0.4</div>
     <h1 class="display">Option A <span class="italic">Ink &amp; Paper</span></h1>
     <p>Ink cards on tinted paper, with logos, icons and small graphics in the Town style. Typed prompts use the typewriter and start centered; layouts re-center as cards come and go; sources light up one at a time; status is green for done and yellow for waiting.</p>
   </header>
@@ -198,8 +197,8 @@
       </div>
       <div class="scene__notes">
         <div><b>Back from the original</b>Waveform, sparkline, statement, avatars, deadline bar, account chips: same content, redrawn in ink, pencil and tinted paper.</div>
-        <div><b>One at a time</b>Sources wait folded to a single line. On its turn a card lights up and opens; once read it folds back with a check. No wires.</div>
-        <div><b>Robot</b>Peeks over the agent card while it works, and its eyes follow your cursor.</div>
+        <div><b>One at a time</b>Sources wait folded and dimmed. On its turn a card comes to full opacity and opens; once read it folds back with a check. No wires.</div>
+        <div><b>Robot · hover</b>Rises from behind the agent card once it is in; its eyes follow your cursor. When the run ends, hover any source to open it again.</div>
       </div>
     </article>
 
@@ -370,8 +369,8 @@
     tl.add(t, F(4), p => { p2.style.opacity = p; p2.style.transform = `translateY(${DY + 6 * (1 - p)}px)`; });
     t += F(3) + F(K.tw(tl, t + F(3), $('#p2t')));
     tl.add(t += F(4), F(6), p => { if (p > 0) p2.style.transform = `translateY(${DY * (1 - p)}px)`; }, 'inOut');
-    tl.add(t += F(7), F(4), fx.rise(list)); K.txt(tl, t + F(2), list);
-    tl.add(t += F(3), F(4), fx.rise(doc)); K.txt(tl, t + F(2), doc);
+    tl.add(t += F(7), F(1), fx.show(list)); [$('.label', list), ...lrows].forEach((r, i) => tl.add(t + F(i * 2), F(4), fx.rise(r)));
+    tl.add(t += F(12), F(4), fx.rise(doc)); K.txt(tl, t + F(2), doc);
     tl.add(0, F(1), p => { if (p <= 0) { doc.style.transform = ''; list.style.opacity = 0; } });
     t += F(8);
     lrows.forEach((r, i) => {
@@ -411,11 +410,11 @@
     const cards = $$('.src3', st), rows = $$('#rows3 .rowtab'), agent = $('#agent3'), peek = $('#peek3');
     const bodyH = cards.map(c => $('.body3', c).scrollHeight);
     const open = (c, i) => p => { $('.body3', c).style.maxHeight = `${bodyH[i] * p}px`; };
-    const setOn = (c, r) => p => { c.classList.toggle('on', p > 0 && p < 1); r.classList.toggle('on', p > 0 && p < 1); c.style.opacity = p > 0 && p < 1 ? 1 : 0.55; };
+    const setOn = (c, r) => p => { c.style.opacity = p > 0 && p < 1 ? 1 : 0.55; };
     let t = 0;
     tl.add(t, F(4), fx.rise(agent)); K.txt(tl, t + F(2), agent);
-    tl.add(t + F(4), F(5), p => { peek.style.transform = `translateY(${(1 - p) * 96}px)`; }, 'out');
-    tl.add(0, F(1), p => { if (p <= 0) { cards.forEach((c, i) => { $('.body3', c).style.maxHeight = '0px'; c.classList.remove('on'); }); rows.forEach(r => r.classList.remove('on')); $('#sparkA').style.opacity = 0; $('#sparkD').style.opacity = 0; waveAt(0); } });
+    tl.add(t + F(6), F(6), p => { peek.style.opacity = p > 0 ? 1 : 0; peek.style.transform = `translateY(${(1 - p) * 96}px)`; }, 'out');
+    tl.add(0, F(1), p => { if (p <= 0) { cards.forEach((c, i) => { $('.body3', c).style.maxHeight = '0px'; c.classList.remove('done'); }); $('#sparkA').style.opacity = 0; $('#sparkD').style.opacity = 0; waveAt(0); } });
     t += F(6);
     cards.forEach((c, i) => tl.add(t + F(i), F(3), p => { c.style.opacity = 0.55 * p; c.style.transform = `translateY(${4 * (1 - p)}px)`; }));
     t += F(10);
@@ -433,7 +432,7 @@
       tl.add(t + F(span - 3), F(4), p => { if (p > 0) $('.body3', c).style.maxHeight = `${bodyH[i] * (1 - p)}px`; }, 'inOut');
       t += F(span + 1);
     });
-    tl.add(t, F(3), p => { if (p > 0) cards.forEach(c => c.style.opacity = 0.55 + 0.45 * p); });
+    tl.add(t, F(3), p => { if (p > 0) cards.forEach(c => { c.style.opacity = 0.55 + 0.45 * p; c.classList.toggle('done', p >= 1); }); });
     return tl;
   });
 
@@ -442,19 +441,20 @@
   const AG = [['Account opening', 38, 'key'], ['Money movement', 61, 'coins'], ['Bank links', 24, 'bank'], ['Beneficiary updates', 19, 'people']];
   K.scene('a4', () => {
     const st = $('#s4'), svg = K.wires(st), tl = K.timeline(), img = $('#house4');
-    const ih = 440, iw = img.naturalWidth * ih / img.naturalHeight, ix = 110, iy = 50;
-    const glows = [], cards = [], lines = [];
+    const ih = 440, iw = img.naturalWidth * ih / img.naturalHeight, ix = Math.round((960 - (iw + 64 + 290)) / 2), iy = 50;
+    img.style.left = `${ix}px`; $('#pigeon4').style.left = `${ix + iw + 18}px`;
+    const glows = [], cards = [], lines = [], CX = Math.round(ix + iw + 64);
     $('#wins4').innerHTML = ''; $('#agents4').innerHTML = '';
     WINS.forEach(([fx_, fy, fw, fh], i) => {
       const g = document.createElement('div');
       Object.assign(g.style, { position: 'absolute', left: `${ix + iw * fx_}px`, top: `${iy + ih * fy}px`, width: `${iw * fw}px`, height: `${ih * fh}px`, background: 'var(--gold)', opacity: 0, mixBlendMode: 'multiply', zIndex: 2 });
       $('#wins4').appendChild(g); glows.push(g);
-      const cy = Math.round(iy + ih * (fy + fh / 2)), h = 62;
+      const cy = Math.round(iy + ih * (fy + fh / 2)), h = 58;
       const c = document.createElement('div'); c.className = 'card';
-      Object.assign(c.style, { position: 'absolute', left: '470px', top: `${cy - h / 2}px`, width: '420px', height: `${h}px`, display: 'flex', alignItems: 'center', gap: '14px', padding: '0 16px', opacity: 0 });
-      c.innerHTML = `<img class="icon" src="../assets/icons/${AG[i][2]}.webp" alt=""><div style="flex:1"><div style="font-size:19px">${AG[i][0]}</div><div class="label"><span class="cnt">0</span> filed this week</div></div>${K.markSVG('pending')}`;
+      Object.assign(c.style, { position: 'absolute', left: `${CX}px`, top: `${cy - h / 2}px`, width: '290px', height: `${h}px`, display: 'flex', alignItems: 'center', gap: '12px', padding: '0 14px', opacity: 0 });
+      c.innerHTML = `<img class="icon" src="../assets/icons/${AG[i][2]}.webp" alt=""><div style="flex:1"><div style="font-size:17px;white-space:nowrap">${AG[i][0]}</div><div class="label"><span class="cnt">0</span> filed this week</div></div>${K.markSVG('pending')}`;
       $('#agents4').appendChild(c); cards.push(c);
-      lines.push(K.svgPath(svg, `M${Math.round(ix + iw + 8)} ${cy} H${470 - 8}`, 'wire wire--gold', null));
+      lines.push(K.svgPath(svg, `M${Math.round(ix + iw + 6)} ${cy} H${CX - 8}`, 'wire wire--gold', 'arrow-gold'));
     });
     let t = 0;
     tl.add(t, F(4), fx.rise(img)); tl.add(t, F(1), fx.show($('#pigeon4')));

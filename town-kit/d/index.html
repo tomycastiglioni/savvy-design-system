@@ -31,7 +31,8 @@
   .mini { padding: 14px 16px; }
   .mini .t { font-size: 16px; margin: 6px 0 8px; }
   .stage .ui div, .stage .ill div { text-wrap: pretty; }
-  .glow4 { position: absolute; background: var(--gold); opacity: 0; mix-blend-mode: multiply; z-index: 2; }
+  .glow4 { position: absolute; opacity: 0; mix-blend-mode: multiply; z-index: 2; }
+  #wf1 .ui-row { border-top: none; }
   .stage > .ui, .stage > .ill, .stage > .dprompt { position: absolute; }
   /* the UI side stays crisp: no boil on its lines */
   .ui .icon, .ui .mark, .ui .logo { filter: none; }
@@ -41,7 +42,7 @@
 <div class="page">
   <header class="top">
     <nav class="optnav"><a href="../">All options</a><a href="../a/">A · Ink &amp; Paper</a><a href="../b/">B · Brownstone ornament</a><a href="../c/">C · Objects at work</a><a href="../d/" aria-current="page">D · Side by side</a></nav>
-    <div class="label">Savvy · Rebrand 2027 · Dummy UX · Town Kit v0.3</div>
+    <div class="label">Savvy · Rebrand 2027 · Dummy UX · Town Kit v0.4</div>
     <h1 class="display">Option D <span class="italic">Side by side</span></h1>
     <p>The most conventional of the four. Every scene is two panels: on the left, one illustration in its own card, boiling quietly and reacting to what happens; on the right, a clean product UI with hairline cards, status pills and plain motion. The stop-motion lives in the picture, the interface stays calm.</p>
   </header>
@@ -75,8 +76,8 @@
       </div>
       <div class="scene__notes">
         <div><b>Two panels</b>The illustration sits in its own card with a caption. The UI keeps to hairlines, rounded corners and one green.</div>
-        <div><b>Picture reacts</b>The typewriter shakes on the frames a key strikes, then rests. That is the only stop-motion on the right-hand story.</div>
-        <div><b>UI motion</b>Typewriter text in the prompt, steps join one at a time along a thin rail, a green pill turns it on.</div>
+        <div><b>Picture reacts</b>Stop motion in the picture: a different key goes down on each strike while the request types.</div>
+        <div><b>UI motion</b>Typewriter text in the prompt, steps join one at a time along a thin rail with no dividers, a green pill turns it on.</div>
       </div>
     </article>
 
@@ -85,7 +86,7 @@
       <div class="scene__cap"><div><span class="label">Medium · 5 fields → 3 outcomes</span><h3>It builds and files the paperwork</h3></div><button class="btn" data-replay="d2">Replay</button></div>
       <div class="stage-wrap" data-scene="d2">
         <div class="stage grain" id="s2">
-          <div class="ill" id="ill2" style="left:40px;top:40px;width:360px;height:460px"><div class="pic"><img id="fold2" src="../assets/seq/folder0.webp" alt=""></div><div class="cap"><div class="label">Filing</div><div class="t">The form rises out of the folder</div></div></div>
+          <div class="ill" id="ill2" style="left:40px;top:40px;width:360px;height:460px"><div class="pic"><img id="fold2" src="../assets/seq/folder0.webp" alt=""></div><div class="cap"><div class="label">Filing</div><div class="t">Sheets go in and out as it files</div></div></div>
           <div class="ui" id="doc2" style="left:440px;top:40px;width:480px">
             <div class="ui-head"><img class="icon" src="../assets/icons/document.webp" style="width:24px;height:24px" alt=""><span class="ttl">Roth IRA application</span><span class="meta"><span data-logo="fidelity"></span></span></div>
             <div class="ui-row"><span>Client</span><span class="end"><span class="val" data-v="Dana Hale"></span><span data-mark="pending"></span></span></div>
@@ -100,7 +101,7 @@
         </div>
       </div>
       <div class="scene__notes">
-        <div><b>Picture reacts</b>The folder opens in four drawings as the form fills: one drawing for every second field.</div>
+        <div><b>Picture reacts</b>A sheet rises out of the folder and sinks back on a loop: four drawings played forward and back.</div>
         <div><b>Status color</b>Green pills for done, yellow for the item waiting on a person. Nothing else carries color.</div>
         <div><b>Calm</b>Values type in, checks land, outcome cards rise 6px. No connectors needed.</div>
       </div>
@@ -126,7 +127,7 @@
         </div>
       </div>
       <div class="scene__notes">
-        <div><b>Picture reacts</b>The robot works at its desk while sources are read, and the card gets a green wax seal when the file is done.</div>
+        <div><b>Picture reacts</b>The robot writes and moves its head (four drawings) while sources are read; a green wax seal when the file is done.</div>
         <div><b>One list</b>All six sources live in one list. The row being read is tinted, then checks; a thin bar tracks progress.</div>
         <div><b>Caption</b>The caption under the picture says what the agent is doing right now.</div>
       </div>
@@ -144,7 +145,7 @@
         </div>
       </div>
       <div class="scene__notes">
-        <div><b>Picture reacts</b>A window lights in the house each time an agent's row comes in.</div>
+        <div><b>Picture reacts</b>A window lights in its own color each time an agent's row comes in.</div>
         <div><b>Plain rows</b>Icon, name, count, check. Counts tick up; the total in the header follows.</div>
         <div><b>No leaders</b>Picture and list are linked by timing, not lines.</div>
       </div>
@@ -170,21 +171,26 @@
   const K = TownKit, fx = K.fx, F = K.F, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const tf = (el, v) => el.style.transform = v;
   $$('svg[data-p]').forEach(s => s.innerHTML = `<path d="${TownLogos[s.dataset.p]}"/>`);
-  const FOLD = [0, 1, 2, 3].map(i => `../assets/seq/folder${i}.webp`); K.preload(FOLD);
+  const FOLD = [0, 1, 2, 3].map(i => `../assets/seq/folder${i}.webp`), TW = [0, 1, 2, 3, 4, 5].map(i => `../assets/seq/tw${i}.webp`), BOT = [0, 1, 2, 3].map(i => `../assets/seq/botd${i}.webp`);
+  K.preload([...FOLD, ...TW, ...BOT]);
+  // the UI column sits centered on the illustration card (top 40, height 460, so center 270)
+  const center = (els, gap) => { const H = els.reduce((h, e) => h + e.offsetHeight, 0) + gap * (els.length - 1); let y = Math.round(270 - H / 2); els.forEach(e => { e.style.top = `${y}px`; y += e.offsetHeight + gap; }); };
   const rise = el => fx.rise(el, 6);
 
   /* ---------- D1 ---------- */
   K.scene('d1', () => {
     const tl = K.timeline(), p1 = $('#p1'), wf = $('#wf1'), steps = $$('.step1', wf), tw = $('#tw1'), rail = $('#rail1');
-    const DY = 200;
+    center([p1, wf], 28);
+    const DY = 270 - p1.offsetHeight / 2 - p1.offsetTop;   // types in the middle of the frame, then moves up
     let t = 0;
-    tl.add(0, F(1), p => { if (p <= 0) { tf(tw, ''); rail.style.height = '0px'; } });
+    tl.add(0, F(1), p => { if (p <= 0) { tw.src = TW[0]; rail.style.height = '0px'; } });
     tl.add(t, F(4), rise($('#ill1')));
     tl.add(t + F(2), F(4), p => { p1.style.opacity = p; tf(p1, `translateY(${DY + 6 * (1 - p)}px)`); });
     t += F(5);
     const n = K.tw(tl, t, $('#p1t'));
-    // the machine shakes a little on the frames a key strikes
-    tl.each(t, F(n), (p, f) => tf(tw, p > 0 && p < 1 && f % 2 ? `translate(${f % 4 ? 1 : -1}px, 1px)` : ''));
+    // stop motion: a different key goes down on each strike
+    const KEYS = [1, 0, 3, 5, 0, 2, 4, 0, 1, 5, 3, 0, 2, 4];
+    tl.each(t, F(n), (p, f) => { tw.src = TW[p > 0 && p < 1 ? KEYS[f % KEYS.length] : 0]; });
     t += F(n + 3);
     tl.add(t, F(6), p => { if (p > 0) tf(p1, `translateY(${DY * (1 - p)}px)`); }, 'inOut');
     t += F(7);
@@ -205,6 +211,7 @@
   /* ---------- D2 ---------- */
   K.scene('d2', () => {
     const tl = K.timeline(), doc = $('#doc2'), rows = $$('.ui-row', doc), outs = $$('.out2'), fold = $('#fold2');
+    center([doc, outs[0]], 24); outs.forEach(o => o.style.top = outs[0].style.top);
     let t = 0;
     tl.add(0, F(1), p => { if (p <= 0) fold.src = FOLD[0]; });
     tl.add(t, F(4), rise($('#ill2')));
@@ -214,24 +221,28 @@
       const v = $('.val', r);
       tl.add(t, F(5), fx.type(v, v.dataset.v), 'lin');
       tl.add(t + F(5), F(1), fx.mark($('[data-mark]', r), 'done'));
-      if (i % 2 === 1 || i === rows.length - 1) tl.add(t + F(5), F(1), p => { if (p >= 1) fold.src = FOLD[Math.min(3, Math.ceil((i + 1) / 2) + (i === rows.length - 1 ? 1 : 0))]; });
       t += F(7);
     });
     t += F(4);
     outs.forEach(o => { tl.add(t, F(4), rise(o)); K.txt(tl, t + F(2), o); t += F(5); });
+    // a sheet rises out of the folder and sinks back, over and over
+    const LOOP = [0, 0, 1, 2, 3, 3, 3, 2, 1, 0, 0, 0];
+    tl.each(F(4), F(1200), (p, f) => { fold.src = FOLD[LOOP[Math.floor(f / 2) % LOOP.length]]; });
     return tl;
   });
 
   /* ---------- D3 ---------- */
   K.scene('d3', () => {
     const tl = K.timeline(), ag = $('#agent3'), rows = $$('.r3', ag), bot = $('#bot3'), cap = $('#cap3');
+    center([ag], 0);
     const CAP = ['Listening to the client call', 'Checking the balance', 'Reading the statement', 'Reading Dana’s email', 'Noting the deadline', 'Matching the household'];
     let t = 0;
-    tl.add(0, F(1), p => { if (p <= 0) { $('#prog3').style.width = '0%'; rows.forEach(r => r.classList.remove('on')); cap.textContent = 'Reading the Hale file'; tf(bot, ''); } });
+    tl.add(0, F(1), p => { if (p <= 0) { $('#prog3').style.width = '0%'; rows.forEach(r => r.classList.remove('on')); cap.textContent = 'Reading the Hale file'; bot.src = BOT[0]; } });
     tl.add(t, F(4), rise($('#ill3')));
     tl.add(t + F(3), F(4), rise(ag)); K.txt(tl, t + F(5), ag);
     t += F(16);
-    tl.each(t, F(rows.length * 9), (p, f) => tf(bot, p > 0 && p < 1 && f % 3 === 0 ? 'translateY(-1.5px) rotate(-.4deg)' : ''));
+    const WRITE = [0, 1, 2, 1, 2, 1, 0, 3, 3, 0, 1, 2, 1, 2, 0, 0];
+    tl.each(0, F(1200), (p, f) => { bot.src = BOT[WRITE[Math.floor(f / 2) % WRITE.length]]; });
     rows.forEach((r, i) => {
       tl.add(t, F(9), p => r.classList.toggle('on', p > 0 && p < 1), 'lin');
       tl.add(t, F(1), p => { if (p >= 1) cap.textContent = CAP[i]; });
@@ -254,7 +265,9 @@
     const rows = AG.map(([n, c, ic]) => { const r = document.createElement('div'); r.className = 'ui-row'; r.style.opacity = 0;
       r.innerHTML = `<img class="icon" src="../assets/icons/${ic}.webp" style="width:28px;height:28px" alt=""><div><div>${n}</div><div class="sub"><span class="cnt">0</span> filed this week</div></div><span class="end">${K.markSVG('pending')}</span>`; team.appendChild(r); return r; });
     const ib = { x: img.offsetLeft, y: img.offsetTop, w: img.offsetWidth, h: img.offsetHeight };
-    const glows = WINS.map(([fx_, fy, fw, fh]) => { const g = document.createElement('div'); g.className = 'glow4'; Object.assign(g.style, { left: `${ib.x + ib.w * fx_}px`, top: `${ib.y + ib.h * fy}px`, width: `${ib.w * fw}px`, height: `${ib.h * fh}px` }); pic.appendChild(g); return g; });
+    center([team], 0);
+    const COL = ['#E9B949', '#A9C18B', '#E8A48C', '#F0D27A'];
+    const glows = WINS.map(([fx_, fy, fw, fh], i) => { const g = document.createElement('div'); g.className = 'glow4'; g.style.background = COL[i]; Object.assign(g.style, { left: `${ib.x + ib.w * fx_}px`, top: `${ib.y + ib.h * fy}px`, width: `${ib.w * fw}px`, height: `${ib.h * fh}px` }); pic.appendChild(g); return g; });
     let t = 0, tot = 0;
     tl.add(t, F(4), rise($('#ill4')));
     tl.add(t + F(3), F(4), rise(team)); K.txt(tl, t + F(5), $('.ui-head', team));

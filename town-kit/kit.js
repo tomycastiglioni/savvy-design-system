@@ -21,12 +21,12 @@
   /* ---------- filters injected once ---------- */
   const FILTERS = `
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter>
-    <filter id="boilw" filterUnits="userSpaceOnUse" x="-100" y="-100" width="1200" height="800"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter>
-    <filter id="boil2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter>
-    <filter id="boil3" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>
-    <filter id="still" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter>
-    <filter id="pencil" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feComposite in="d" in2="n" operator="arithmetic" k1="0" k2="1" k3="-.35" k4="0"/></filter>
+    <filter id="boil" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="1" seed="1"/><feDisplacementMap in="SourceGraphic" scale="1.8" data-s="1.8" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="boilw" filterUnits="userSpaceOnUse" x="-100" y="-100" width="1200" height="800" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="1" seed="1"/><feDisplacementMap in="SourceGraphic" scale="1.8" data-s="1.8" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="boil2" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.026" numOctaves="1" seed="2"/><feDisplacementMap in="SourceGraphic" scale="1.8" data-s="1.8" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="boil3" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="1" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4" data-s="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="boilx" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.024" numOctaves="1" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="pencil" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1400" height="1000"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feComposite in="d" in2="n" operator="arithmetic" k1="0" k2="1" k3="-.35" k4="0"/></filter>
     <filter id="tex" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="5" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.25" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="t"/><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1"/><feDisplacementMap in="t" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter>
   </svg>`;
 
@@ -78,13 +78,15 @@
     const frame = Math.floor(now / (1000 / K.fps));
     if (frame !== lastFrame) {
       lastFrame = frame;
-      if (frame % 2 === 0) motionVars(frame);   // cheap; demos of every style run side by side
-      if (K.boil && K.mode === "boil" && frame % 2 === 0) {
+      const hold = K.amp === "subtle" ? 3 : 2;
+      if (frame % (K.amp === "subtle" ? 4 : 2) === 0) motionVars(frame);   // cheap; demos of every style run side by side
+      if (K.boil && K.mode === "boil" && frame % hold === 0) {
         ["boil", "boil2", "boil3", "boilw"].forEach((id, i) => {
           const t = document.querySelector(`#${id} feTurbulence`); if (!t) return;
           seeds[i] = ((seeds[i] + i + 1) % 7) + 1; t.setAttribute("seed", seeds[i]);
         });
       }
+      if (frame % 3 === 0) { const t = document.querySelector("#boilx feTurbulence"); if (t) t.setAttribute("seed", (frame / 3) % 7 + 1); }
       if (K.grain) {
         document.documentElement.style.setProperty("--gx", `${(frame * 37) % 160}px`);
         document.documentElement.style.setProperty("--gy", `${(frame * 71) % 160}px`);
@@ -104,13 +106,14 @@
 
   /* ---------- motion styles: boil | jitter | redraw | misregister | still ----------
      Global CSS vars, three independent sets so neighbors never move together. */
-  K.mode = "boil";
+  K.mode = "boil"; K.amp = "subtle";
+  const AMP = { subtle: 0.4, medium: 0.75, strong: 1.25 };
   function rnd(f, i) { const x = Math.sin(f * 12.9898 + i * 78.233) * 43758.5453; return x - Math.floor(x); }
   const sv = (k, v) => document.documentElement.style.setProperty(k, v);
   function motionVars(frame) {
-    const f = Math.floor(frame / 2);
+    const f = Math.floor(frame / 2), A = AMP[K.amp] || 1;
     for (let i = 1; i <= 3; i++) {
-      const r = j => rnd(f, i * 10 + j) * 2 - 1;
+      const r = j => (rnd(f, i * 10 + j) * 2 - 1) * A;
       sv(`--j${i}x`, `${(r(1) * 0.9).toFixed(2)}px`); sv(`--j${i}y`, `${(r(2) * 0.9).toFixed(2)}px`); sv(`--j${i}r`, `${(r(3) * 0.35).toFixed(2)}deg`);
       const a = j => `${(3 + r(20 + j) * 2.5).toFixed(1)}px`;
       sv(`--r${i}`, `${a(1)} ${a(2)} ${a(3)} ${a(4)} / ${a(5)} ${a(6)} ${a(7)} ${a(8)}`);
@@ -120,7 +123,21 @@
   }
   K.setMode = m => {
     document.body.classList.remove("m-" + K.mode); K.mode = m; document.body.classList.add("m-" + m);
-    document.querySelectorAll("[data-motion]").forEach(b => b.setAttribute("aria-pressed", b.dataset.motion === m));
+    K.setAmp && K.setAmp(K.amp);
+  };
+  /* intensity: how far boil displaces and jitter shuffles */
+  K.setAmp = a => {
+    K.amp = a; const A = K.mode === "boil" ? AMP[a] || 1 : 0;
+    document.querySelectorAll("feDisplacementMap[data-s]").forEach(d => d.setAttribute("scale", (+d.dataset.s * A).toFixed(2)));
+  };
+  /* icon style: illustrated (webp) | minimal | filled (code-drawn svg) */
+  K.icons = "illus";
+  K.applyIcons = () => {
+    document.querySelectorAll('img[src*="/icons"]').forEach(img => {
+      const src = img.getAttribute("src"), m = src.match(/^(.*\/)icons(?:-[a-z]+)?\/([a-z]+)\.(webp|svg)$/); if (!m) return;
+      const want = K.icons === "illus" ? `${m[1]}icons/${m[2]}.webp` : `${m[1]}icons-${K.icons}/${m[2]}.svg`;
+      if (src !== want) img.setAttribute("src", want);
+    });
   };
 
   /* ---------- tween helpers: return fn(p, frame) ---------- */
@@ -203,28 +220,32 @@
         const fn = multi ? H.lines(el, { gap: 4, settle: 6 }) : H.letters(el, { per: Math.max(1, Math.ceil(len / 7)), settle: 4 });
         return { fn, at: i * stag };
       });
+      // logos ride with the line they sit on: they appear when that line starts, not before
+      const logos = [...card.querySelectorAll(".logo")].map(lg => {
+        const i = card._leaves.findIndex(({ el }) => lg.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
+        return { lg, at: i < 0 ? 0 : i * stag };
+      });
       const frames = subs.reduce((m, s) => Math.max(m, s.at + s.fn.frames), 1);
-      const fn = p => { const k = p * frames; subs.forEach(s => s.fn(p >= 1 ? 1 : clamp((k - s.at) / s.fn.frames))); };
+      const fn = p => { const k = p * frames; subs.forEach(s => s.fn(p >= 1 ? 1 : clamp((k - s.at) / s.fn.frames))); logos.forEach(o => (o.lg.style.visibility = p >= 1 || (p > 0 && k >= o.at) ? "" : "hidden")); };
       fn.frames = frames; return fn;
     },
-    /* typewriter (typed prompts only): characters strike one after another at ~2 per frame, each landing a hair
-       off the baseline with its own ink weight; a pause after punctuation; a carriage caret rides the last letter. */
+    /* typewriter (typed prompts only): characters strike one after another at ~2 per frame, a pause after each word
+       and longer after punctuation. A text caret rides the last letter and keeps blinking there once typing ends. */
     typewrite(el, o = {}) {
       const ls = splitLetters(el), per = o.per || 2, at = []; let acc = 0;
       ls.forEach((sp, j) => {
         at.push(Math.floor(acc)); acc += 1 / per;
         const ch = sp.textContent, endWord = !sp.nextElementSibling;
         if (endWord) acc += 0.35; if (endWord && /[.,!?;:]/.test(ch)) acc += 2;
-        if (!sp.dataset.tw) { sp.dataset.tw = 1; sp.style.top = `${((rnd(j, 3) * 2 - 1) * 0.6).toFixed(2)}px`; sp.style.opacity = (0.8 + rnd(j, 5) * 0.2).toFixed(2); }
       });
       const caret = el._caret || (el._caret = Object.assign(document.createElement("span"), { className: "tw-caret" }));
       const steps = Math.ceil(acc), frames = steps + (o.settle ?? 4);
       const fn = p => {
         el.style.visibility = "visible";
         const k = Math.round(p * frames); let last = null;
-        ls.forEach((sp, j) => { const on = p > 0 && k >= at[j]; sp.style.visibility = on ? "visible" : "hidden"; sp.style.left = on && k === at[j] && p < 1 ? "0.6px" : "0px"; if (on) last = sp; });
-        const sc = el.parentElement && el.parentElement.querySelector(":scope > .caret"); if (sc) sc.style.visibility = p > 0 && p < 1 ? "hidden" : "";
-        if (p > 0 && p < 1 && k <= steps + 2) { (last || ls[0]).after(caret); caret.style.visibility = last ? "visible" : "hidden"; } else caret.remove();
+        ls.forEach((sp, j) => { const on = p > 0 && k >= at[j]; sp.style.visibility = on ? "visible" : "hidden"; if (on) last = sp; });
+        const sc = el.parentElement && el.parentElement.querySelector(":scope > .caret"); if (sc) sc.style.display = "none";
+        if (p > 0) { (last || ls[0]).after(caret); caret.style.visibility = last ? "visible" : "hidden"; caret.classList.toggle("blink", p >= 1); } else caret.remove();
       };
       fn.frames = frames; return fn;
     },
@@ -409,7 +430,7 @@
   /* ---------- scenes: auto-play when visible, replay on click ---------- */
   const scenes = new Map();
   K.scene = (id, build) => scenes.set(id, { build });
-  K.play = id => { const s = scenes.get(id); if (!s) return; if (s.tl) running.delete(s.tl); s.tl = s.build(); s.tl.play(); };
+  K.play = id => { const s = scenes.get(id); if (!s) return; if (s.tl) running.delete(s.tl); s.tl = s.build(); K.applyIcons(); s.tl.play(); };
   K.playAll = () => scenes.forEach((_, id) => K.play(id));
   K.ready = null;
 
@@ -434,12 +455,47 @@
     });
     document.querySelectorAll("[data-replay]").forEach(b => b.addEventListener("click", () => K.play(b.dataset.replay)));
 
-    // shared controls
-    const $$ = s => [...document.querySelectorAll(s)];
-    $$("[data-fps]").forEach(b => b.addEventListener("click", () => { K.fps = +b.dataset.fps; $$("[data-fps]").forEach(x => x.setAttribute("aria-pressed", x === b)); K.playAll(); }));
-    const tog = (id, key, cls) => { const b = document.getElementById(id); if (!b) return; b.addEventListener("click", () => { K[key] = !K[key]; document.body.classList.toggle(cls, !K[key]); b.setAttribute("aria-pressed", K[key]); b.textContent = K[key] ? "On" : "Off"; }); };
-    tog("tBoil", "boil", "no-boil"); tog("tGrain", "grain", "no-grain");
-    document.body.classList.add("m-boil");
-    $$("[data-motion]").forEach(b => b.addEventListener("click", () => K.setMode(b.dataset.motion)));
+    // shared controls live in a fixed side menu; choices persist across options
+    buildSide();
   });
+
+  /* ---------- side menu: page info + live parameters (max 3 choices each, motion keeps its 5 styles) ---------- */
+  const PARAMS = [
+    ["motion", "Motion", [["boil", "Boil"], ["jitter", "Jitter"], ["redraw", "Redraw"], ["misreg", "Misregister"], ["still", "Still"]], "boil"],
+    ["amp", "Intensity", [["subtle", "Subtle"], ["medium", "Medium"], ["strong", "Strong"]], "subtle"],
+    ["fps", "Frame rate", [["8", "8 fps"], ["10", "10 fps"], ["12", "12 fps"]], "10"],
+    ["line", "Card border", [["ink", "Ink"], ["light", "Light"], ["none", "Fill only"]], "ink"],
+    ["shadow", "Card shadow", [["print", "Print"], ["soft", "Soft"], ["none", "None"]], "print"],
+    ["grain", "Grain", [["fine", "Fine"], ["coarse", "Coarse"], ["off", "Off"]], "fine"],
+    ["icons", "Icons", [["illus", "Illustrated"], ["minimal", "Minimal"], ["filled", "Filled"]], "illus"],
+  ];
+  const STORE = "townkit-params";
+  let P = {}; try { P = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { P = {}; }
+  function setParam(key, val, init) {
+    const b = document.body; P[key] = val;
+    try { localStorage.setItem(STORE, JSON.stringify(P)); } catch (e) {}
+    [...b.classList].filter(c => c.startsWith(`p-${key}-`)).forEach(c => b.classList.remove(c)); b.classList.add(`p-${key}-${val}`);
+    document.querySelectorAll(`[data-p="${key}"]`).forEach(x => x.setAttribute("aria-pressed", x.dataset.v === val));
+    if (key === "motion") K.setMode(val);
+    if (key === "amp") K.setAmp(val);
+    if (key === "fps") { K.fps = +val; if (!init) K.playAll(); }
+    if (key === "grain") { K.grain = val !== "off"; b.classList.toggle("no-grain", !K.grain); }
+    if (key === "icons") { K.icons = val; K.applyIcons(); }
+  }
+  function buildSide() {
+    const bar = document.querySelector(".page > .bar"), head = document.querySelector(".page > header.top");
+    if (bar && head) {
+      const side = document.createElement("aside"); side.className = "side";
+      bar.innerHTML = PARAMS.map(([k, label, opts]) => `<div class="group"><span class="label">${label}</span><div class="opts">${opts.map(([v, t]) => `<button class="btn" data-p="${k}" data-v="${v}">${t}</button>`).join("")}</div></div>`).join("")
+        + `<div class="group"><button class="btn btn--wide" onclick="TownKit.playAll()">Replay all</button><button class="btn btn--wide btn--ghost" data-reset>Reset parameters</button></div>`;
+      side.append(head, bar); document.body.prepend(side); document.body.classList.add("has-side");
+      bar.addEventListener("click", e => {
+        const t = e.target.closest("button"); if (!t) return;
+        if (t.dataset.p) setParam(t.dataset.p, t.dataset.v);
+        if ("reset" in t.dataset) { PARAMS.forEach(([k, , , d]) => setParam(k, d, true)); K.playAll(); }
+      });
+    }
+    PARAMS.forEach(([k, , opts, d]) => setParam(k, opts.some(o => o[0] === P[k]) ? P[k] : d, true));
+    fit();
+  }
 })();
