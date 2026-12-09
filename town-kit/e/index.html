@@ -10,7 +10,8 @@
      dot-ended lines, halftone. No pictures: the diagrams are drawn with figures. ---------- */
   :root { --V: #E0552B; --G: #1F4A37; --K: #1C1B18; --cream: #F8F3E8; --bg-e: #EEE5D3; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
   .stage { background: var(--bg-e); }
-  /* figures: flat colour printed on paper (speckle + boil from the #ink filter) */
+  .wip { display: inline-block; vertical-align: middle; font-family: var(--sans); font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--cream); background: var(--V); padding: 4px 8px; border-radius: 2px; position: relative; top: -3px; }
+  /* figures: flat color printed on paper (speckle + boil from the #ink filter) */
   .sh { filter: url(#ink); }
   .disc { border-radius: 50%; } .semi-l { border-radius: 999px 0 0 999px; } .semi-r { border-radius: 0 999px 999px 0; } .dome { border-radius: 999px 999px 0 0; }
   .v { background: var(--V); } .g { background: var(--G); } .k { background: var(--K); }
@@ -66,7 +67,7 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <!-- printed flat colour: sparse speckle eaten out of the shape, then the shared boil -->
+  <!-- printed flat color: sparse speckle eaten out of the shape, then the shared boil -->
   <filter id="ink" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="5" result="sp"/>
     <feComponentTransfer in="sp" result="m"><feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 0.55 1 1 1 1 1 1"/></feComponentTransfer>
@@ -77,9 +78,9 @@
 </svg>
 <div class="page">
   <header class="top">
-    <nav class="optnav"><a href="../">All options</a><a href="../a/">A · Ink &amp; Paper</a><a href="../b/">B · Brownstone ornament</a><a href="../c/">C · Objects at work</a><a href="../d/">D · Side by side</a><a href="../e/" aria-current="page">E · Collage</a></nav>
+    <nav class="optnav"><a href="../">All options</a><a href="../a/">A · Ink &amp; Paper</a><a href="../b/">B · Brownstone ornament</a><a href="../c/">C · Objects at work</a><a href="../d/">D · Side by side</a><a href="../e/" aria-current="page">E · Collage (WIP)</a></nav>
     <div class="label">Savvy · Rebrand 2027 · Dummy UX · Town Kit v0.5</div>
-    <h1 class="display">Option E <span class="italic">Collage</span></h1>
+    <h1 class="display">Option E <span class="italic">Collage</span> <span class="wip">Work in progress</span></h1>
     <p>From the halftone collage side of the illustration study: flat vermilion, green and black figures, hairline grids, dot-ended lines and halftone, on warm paper. No pictures. Discs, half discs, domes and grids are the illustration, and the diagrams are drawn with them.</p>
   </header>
 
@@ -146,7 +147,7 @@
       <div class="scene__notes">
         <div><b>One line per field</b>Each source is wired to its row with a dot-ended line; the line draws, the value types, the row checks.</div>
         <div><b>Figures hold the layout</b>A vermilion disc sits behind the form, a green slab behind the sources, a grid and a black dome anchor the outcomes.</div>
-        <div><b>Status as dots</b>Done is a green dot, waiting on a person is vermilion. Same two colours as the figures, so nothing new is introduced.</div>
+        <div><b>Status as dots</b>Done is a green dot, waiting on a person is vermilion. Same two colors as the figures, so nothing new is introduced.</div>
       </div>
     </article>
 
@@ -198,7 +199,7 @@
       </div>
       <div class="scene__notes">
         <div><b>Built from figures</b>The house is a halftone slab with a black cornice and a water tower made of a dome and a box, set against a vermilion slab and a grid.</div>
-        <div><b>Windows answer</b>Each time an agent's row comes in, its floor's windows fill with flat colour and a dot-ended line runs across to the row.</div>
+        <div><b>Windows answer</b>Each time an agent's row comes in, its floor's windows fill with flat color and a dot-ended line runs across to the row.</div>
         <div><b>Numbers</b>Counts are set in mono and tick up; the total follows.</div>
       </div>
     </article>
@@ -206,7 +207,7 @@
 
   <section class="block">
     <div class="kicker"><span class="num">02</span><span class="label">Foundations</span></div>
-    <h2>Six figures, three colours</h2>
+    <h2>Six figures, three colors</h2>
     <p class="lede">Everything is cut from the same few figures. Vermilion, green and black are flat and printed, with a light speckle; grids and lines are hairlines; halftone stands in for photography. Titles are Family, small text Manrope, numbers mono.</p>
     <div class="vocab" id="vocab">
       <div><div class="sh v disc" style="left:calc(50% - 42px);top:22px;width:84px;height:84px"></div><span class="label">Disc</span></div>
