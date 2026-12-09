@@ -175,7 +175,7 @@
         </div>
       </div>
       <div class="scene__notes">
-        <div><b>Curtain up</b>Theater drapes hang inside the frame under a scalloped valance. Four painted frames per drape: they tremble, part in held positions and end tied back with gold tassels.</div>
+        <div><b>Curtain up</b>Theater drapes hang inside the frame under a scalloped valance. Four painted frames per drape: they tremble, part in held positions and end tied back with gold tassels. Once the numbers land, they slide off and the valance lifts away.</div>
         <div><b>Gilt frame</b>Centered, alone on the stage: the result is the thing worth looking at.</div>
         <div><b>Counts</b>Numbers tick up only after the reveal.</div>
       </div>
@@ -338,9 +338,11 @@
   const CST = [[0, .53], [0, .515], [1, .46], [1, .38], [2, .3], [2, .23], [3, .17]];
   K.scene('c4', () => {
     const st = $('#s4'); K.wires(st); const tl = K.timeline(), cnts = $$('#s4 .cnt'), dl = $('#dl4'), dr = $('#dr4');
+    const val = $('#curt4 .val4');
+    const exitC = k => { dl.style.transform = `translateX(${-110 * k}%)`; dr.style.transform = `translateX(${110 * k}%) scaleX(-1)`; val.style.transform = `translateY(${-62 * k}px)`; };
     const setC = ([i, w]) => [dl, dr].forEach(el => { if (el.dataset.f != i) { el.src = CF[i]; el.dataset.f = i; } el.style.width = `${w * 100}%`; });
     let t = 0;
-    tl.add(0, F(1), p => { if (p <= 0) { setC(CST[0]); cnts.forEach(c => c.textContent = '0'); } });
+    tl.add(0, F(1), p => { if (p <= 0) { setC(CST[0]); exitC(0); cnts.forEach(c => c.textContent = '0'); } });
     tl.add(t, F(4), fx.rise($('#frame4'))); tl.add(t, F(4), p => { $('#curt4').style.opacity = p; });
     t += F(10);
     // a small tremor, then the drapes are drawn apart in held positions and end tied back
@@ -349,6 +351,9 @@
     K.txt(tl, t + F(5), $('#inner4'));
     t += F(11);
     cnts.forEach((c, i) => { tl.add(t, F(8), fx.count(c, +c.dataset.n)); t += F(3); });
+    // curtain call: once the numbers land, the drapes slide off to the sides and the valance lifts away behind the frame
+    t += F(10);
+    tl.add(t, F(6), p => { const k = step(p, 4); exitC(k); });
     return tl;
   });
 
