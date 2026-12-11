@@ -23,7 +23,9 @@
 </div>`;
   }
   /** slider({key, label, min=0, max=100, step=1, unit, variant:'continuous'|'discrete', names, largeStep})
-      Value: number (one thumb) or [a, b] (two thumbs: make DEF an array). names: value is one of the names. */
+      Value: number (one thumb) or [a, b] (two thumbs: make DEF an array). names: value is one of the names.
+      Drawn as a 36px bar: label + value chip above, neutral fill from the start (from 0 when min < 0 < max,
+      between the thumbs for a range), tick lines on discrete stops. Thumbs are invisible but focusable. */
   TC.slider = (o) => sliderMarkup(TC.reg('slider', o), o);
   TC.sliderHTML = (o) => sliderMarkup(null, o);
 
@@ -48,8 +50,9 @@
     const two = vals.length > 1;
     let raw = vals.slice();
     const bipolar = !two && min < 0 && max > 0;
-    const p = (v) => (v - min) / (max - min);
-    const pos = (v) => `calc(4.5px + (100% - 9px) * ${p(v)})`;
+    const p = (v) => (max === min ? 0 : clamp((v - min) / (max - min), 0, 1));
+    const pct = (f) => `${+(f * 100).toFixed(4)}%`;
+    const pos = (v) => pct(p(v));
     const label = () => (names ? names[vals[0]] : two ? (vals[0] === vals[1] ? fmt(vals[0], step, unit) : `${fmt(vals[0], step, unit)} – ${fmt(vals[1], step, unit)}`) : fmt(vals[0], step, unit));
     const out = (arr) => (names ? names[arr[0]] : two ? arr.slice() : arr[0]);
 
@@ -69,9 +72,10 @@
         t.setAttribute('aria-valuenow', vals[i]);
         t.setAttribute('aria-valuetext', names ? names[vals[i]] : fmt(vals[i], step, unit));
       });
-      if (two) { fill.style.left = pos(raw[0]); fill.style.width = `calc((100% - 9px) * ${p(raw[1]) - p(raw[0])})`; }
-      else if (bipolar) { const a = Math.min(raw[0], 0), b = Math.max(raw[0], 0); fill.style.left = pos(a); fill.style.width = `calc((100% - 9px) * ${p(b) - p(a)})`; }
-      else { fill.style.left = '0px'; fill.style.width = pos(raw[0]); }
+      /* fill: the bar from the start, from 0 (bipolar) or between the thumbs (range) */
+      let a = 0, b = p(raw[0]);
+      if (two) { a = p(raw[0]); b = p(raw[1]); } else if (bipolar) { a = p(Math.min(raw[0], 0)); b = p(Math.max(raw[0], 0)); }
+      fill.style.left = pct(a); fill.style.width = pct(Math.max(0, b - a));
       if (staticVal) staticVal.textContent = label();
       if (input && document.activeElement !== input) input.value = label();
     }
@@ -92,7 +96,7 @@
 
     /* pointer: press track = nearest thumb jumps; drag = no transition; dblclick a thumb = reset it */
     let drag = null, lastDown = null;
-    const valueAt = (x) => { const r = sld.getBoundingClientRect(); return min + clamp((x - r.left - 4.5) / (r.width - 9), 0, 1) * (max - min); };
+    const valueAt = (x) => { const r = sld.getBoundingClientRect(); return min + clamp((x - r.left) / (r.width || 1), 0, 1) * (max - min); };
     const isDouble = (e, i) => e.detail >= 2 || (!!lastDown && lastDown.i === i && e.timeStamp - lastDown.t <= 340 && Math.hypot(e.clientX - lastDown.x, e.clientY - lastDown.y) <= 6);
     function moveTo(i, v, live) {
       if (two) v = i === 0 ? Math.min(v, raw[1]) : Math.max(v, raw[0]);
@@ -381,10 +385,13 @@
   };
 
   /* ================================================================ segmented */
-  /** segmented({key, label, options:[value | {value, label, color}], variant:'default'|'dots'}) — ≤ 4 options, labels ≤ 9 chars */
-  TC.segHTML = function (label, options, value, dots, labelledBy) {
+  /** segmented({key, label, options:[value | {value, label, color}], variant:'default'|'dots'|'chips'})
+      default/dots: ≤ 4 options, labels ≤ 9 chars, on one recessed track; selected = accent pill.
+      chips: separate keys for 5–6 short options (aspect ratios, sizes). */
+  TC.segHTML = function (label, options, value, variant, labelledBy) {
     const opts = options.map(opt);
-    return `<div class="seg${dots ? ' dots' : ''}" role="radiogroup" ${labelledBy ? `aria-labelledby="${labelledBy}"` : `aria-label="${esc(label)}"`}>${opts.map((x) => `<button type="button" role="radio" data-v="${esc(x.value)}" aria-checked="${eq(x.value, value)}" tabindex="${eq(x.value, value) ? 0 : -1}">${dots ? `<span class="dot" aria-hidden="true"${x.color ? ` style="background:${esc(x.color)}"` : ''}></span>` : ''}${esc(x.label)}</button>`).join('')}</div>`;
+    const dots = variant === true || variant === 'dots';
+    return `<div class="seg${dots ? ' dots' : variant === 'chips' ? ' chips' : ''}" role="radiogroup" ${labelledBy ? `aria-labelledby="${labelledBy}"` : `aria-label="${esc(label)}"`}>${opts.map((x) => `<button type="button" role="radio" data-v="${esc(x.value)}" aria-checked="${eq(x.value, value)}" tabindex="${eq(x.value, value) ? 0 : -1}">${dots ? `<span class="dot" aria-hidden="true"${x.color ? ` style="background:${esc(x.color)}"` : ''}></span>` : ''}${esc(x.label)}</button>`).join('')}</div>`;
   };
   /** bindSeg(seg, onPick) -> setter(value) */
   TC.bindSeg = function (seg, onPick) {
@@ -401,7 +408,7 @@
   };
   TC.segmented = function (o) {
     const lid = nid('seg');
-    return `<div class="fld" data-tc="${TC.reg('segmented', o)}"><span class="lbl" id="${lid}">${esc(o.label)}</span>${TC.segHTML(o.label, o.options, null, o.variant === 'dots', lid)}</div>`;
+    return `<div class="fld" data-tc="${TC.reg('segmented', o)}"><span class="lbl" id="${lid}">${esc(o.label)}</span>${TC.segHTML(o.label, o.options, null, o.variant, lid)}</div>`;
   };
   TC.wirers.segmented = (el, o, store) => {
     const options = o.options.map(opt);

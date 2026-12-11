@@ -7,25 +7,25 @@
    ======================================================================== */
 .field-box.color { display: flex; align-items: stretch; padding: 0; overflow: visible; }
 .field-box.color .sw-btn {
-  flex: none; width: 28px; height: 100%; min-height: 26px; display: grid; place-items: center; padding: 0;
-  border: 0; border-right: 1px solid var(--line); border-radius: 8px 0 0 8px; background: transparent; cursor: pointer;
+  flex: none; width: var(--ctl); height: 100%; min-height: 26px; display: grid; place-items: center; padding: 0;
+  border: 0; border-right: 1px solid var(--edge); border-radius: var(--r) 0 0 var(--r); background: transparent; cursor: pointer;
 }
 .field-box.color .sw-btn:hover { background: color-mix(in oklab, var(--foreground) 5%, transparent); }
 .field-box.color .sw-btn[aria-expanded="true"] { border-right-color: color-mix(in oklab, var(--foreground) 30%, transparent); }
 .field-box.color .sw-btn:focus-visible { outline: none; box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--ring) 60%, transparent); }
 .field-box.color .sw {
-  width: 16px; height: 16px; border-radius: 3px; border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent);
+  width: 18px; height: 18px; border-radius: 4.5px; border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent);
   background: var(--checker); position: relative; overflow: hidden; box-sizing: border-box;
 }
-.field-box.color .sw::after { content: ""; position: absolute; inset: 0; background: var(--c, transparent); }
+.field-box.color .sw::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--c, transparent); }
 .field-box.color .hex {
   flex: 1 1 auto; min-width: 0; padding: 0 8px; border: 0; background: transparent; color: var(--foreground);
-  font: 12px/26px var(--mono); text-transform: uppercase; outline: none;
+  font: 12px/calc(var(--ctl) - 2px) var(--mono); text-transform: uppercase; outline: none;
 }
-.field-box.color .op { flex: none; width: 56px; display: flex; align-items: center; border-left: 1px solid var(--line); }
+.field-box.color .op { flex: none; width: 56px; display: flex; align-items: center; border-left: 1px solid var(--edge); }
 .field-box.color .op input {
   width: 100%; min-width: 0; padding: 0 2px 0 8px; border: 0; background: transparent; color: var(--foreground);
-  font: 12px/26px var(--mono); text-align: right; outline: none;
+  font: 12px/calc(var(--ctl) - 2px) var(--mono); text-align: right; outline: none;
 }
 .field-box.color .op span { padding: 0 6px 0 2px; color: var(--muted-fg); font-size: 12px; }
 .tc-color-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -42,7 +42,7 @@
   transition: transform 150ms ease-out;
 }
 .tc-picker .pk-sw:hover { transform: scale(1.08); }
-.tc-picker .pk-sw[aria-pressed="true"]::after { content: ""; position: absolute; inset: -3px; border: 1.5px solid var(--foreground); border-radius: 6px; }
+.tc-picker .pk-sw[aria-pressed="true"]::after { content: ""; position: absolute; inset: -3px; border: 1.5px solid var(--accent-line); border-radius: 6px; }
 .tc-picker .pk-sw:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
 .tc-picker .pk-sv {
   position: relative; width: 100%; aspect-ratio: 1; touch-action: none; cursor: crosshair; outline: none;

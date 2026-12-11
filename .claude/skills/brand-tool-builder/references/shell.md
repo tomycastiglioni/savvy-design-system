@@ -6,6 +6,7 @@ The editor shell every tool shares: tokens, layout, the store, wiring, canvas/to
 
 - [Build](#build)
 - [Tokens](#tokens)
+- [Accent](#accent)
 - [Layout anatomy](#layout-anatomy)
 - [Store API](#store-api)
 - [Wire and hooks](#wire-and-hooks)
@@ -39,41 +40,62 @@ A claude.ai artifact that saves files must declare the downloads capability (`ca
 
 ## Tokens
 
-Dark is the `:root` default; light overrides five base values (`:root[data-theme='light']`, and the same under `prefers-color-scheme: light` while no theme is chosen). Everything else is derived with `color-mix`, so never fork tokens per tool.
+Dark is the `:root` default; light overrides the base values (`:root[data-theme='light']`, and the same under `prefers-color-scheme: light` while no theme is chosen). Everything else is derived with `color-mix`, so never fork tokens per tool. The look is fixed (comfortable density, 10 px radius, sections as cards, stacked labels with value chips, bar sliders with a neutral fill, accent-filled selections): **the accent is the only thing a tool changes** (see [Accent](#accent)); don't restyle the rest per tool.
 
 | Token | Dark | Use |
 |---|---|---|
 | `--background` | `#000` | canvas |
 | `--foreground` | `oklch(.977 0 0)` | text, icons; base for derived tokens |
 | `--popover` | `oklch(.205 0 0)` | panel/popover base |
-| `--accent` | `#0C8CE9` | named interaction states only (switch on, selected pin) |
-| `--ring` | `oklch(.556 0 0)` | focus rings |
+| `--accent` | `#CDF26B` | selected segment / anchor / chip, switch on, checkbox, solid button, panel brand dot. Set with `TC.setAccent` |
+| `--accent-fg` | `#111111` | text/icons on the accent (derived) |
+| `--accent-line` | `#CDF26B` dark / `#7B9140` light | accent as a line on the panel: focus ring, selected swatch / image / pin (derived, ≥ 3:1) |
+| `--ring` | `var(--accent-line)` | focus rings (2 px outline, 2 px offset) |
 | `--link` | `#70B0FA` | selection tint, drop overlay |
 | `--muted`, `--muted-fg` | `#262626`, `oklch(.708 0 0)` | quiet surfaces / values |
-| `--primary`, `--primary-fg` | light/dark pair | `.btn.solid` |
+| `--primary`, `--primary-fg` | light/dark pair | legacy neutral pair (not used by panel controls) |
 | `--destructive` | `hsl(0 84% 60%)` | errors, red channel |
-| `--panel-bg` | popover 75% | panel, toolbar (with blur) |
+| `--panel-bg` | popover 75% (light 92%) | panel, toolbar (with blur) |
 | `--menu-bg` | popover 98% | menus, dialog |
 | `--line`, `--line-hover`, `--line-focus` | fg 12 / 20 / 30% | field borders |
 | `--line-div`, `--line-sel`, `--line-soft` | fg 8 / 10 / 5% | dividers |
 | `--field`, `--btn`, `--btn-hover` | fg 5 / 10 / 15% | inputs, buttons |
 | `--row-hover`, `--menu-hover` | fg 3 / 5% | hovers |
-| `--label`, `--label-strong`, `--label-text`, `--title` | fg 60 / 54 / 36 / 75% | text levels |
+| `--label`, `--label-strong` | fg 60 / 54% | status, notes outside panels |
+| `--surface`, `--surface-2` | fg 7 / 11% (light 5.5 / 9%) | fields, slider bar, segmented track, chips |
+| `--card` | fg 4.5% (light 3.5%) | section cards |
+| `--edge` | fg 8% (light 10%) | field / button / panel borders |
+| `--text`, `--text-2` | fg 88 / 66% | labels; values and secondary text |
+| `--bar-fill` | fg 15% | slider fill (neutral, never the accent) |
+| `--shadow` | small drop shadow | selected segment / anchor |
+| `--r`, `--r-sm`, `--r-lg` | `10px`, `8px`, `12px` | fields + buttons; bars + small keys; panel + cards |
+| `--ctl`, `--bar` | `32px`, `36px` | control height; slider bar height |
+| `--pad`, `--gap` | `16px`, `18px` | header padding; space between rows |
 | `--dots` | fg 10% | canvas dot grid |
-| `--track` | muted-fg 38% | slider track |
+| `--track` | muted-fg 38% | native range rail (picker hue / opacity) |
 | `--checker` | grey checkerboard | transparency |
 | `--font`, `--mono` | Inter / system mono | |
 | `--ease`, `--spring` | easing curves | |
-| `--panel-width` | `300px` | right panel width |
+| `--panel-width` | `312px` | right panel width |
 | `--panel-w` | `var(--panel-width)` | space the right panel takes (0 on mobile) |
-| `--panel-left-width` | `260px` (fallback) | left panel width |
+| `--panel-left-width` | `300px` | left panel width |
 | `--panel-lw` | `0` / left width with `html.has-left-panel` | space the left panel takes |
+
+## Accent
+
+The panel's one configurable colour; it comes from the interview's **UI accent color** answer. Call it once at the top of the app (the starter does), before or after mounting:
+
+```js
+TC.setAccent('#CDF26B');   // default when never called: #CDF26B
+```
+
+`TC.setAccent(hex)` sets `--accent` on `<html>` and derives `--accent-fg` (`#111111` or `#FFFFFF`, whichever contrasts more on the accent) and `--accent-line` (the accent pushed toward white on dark / black on light until it reaches 3:1 against the panel; `#CDF26B` → `#CDF26B` dark, `#7B9140` light). It re-derives on every theme change. `TC.accent()` returns the current hex; `TC.accentFg(hex)` and `TC.accentLine(hex, 'dark'|'light')` are the pure helpers. Without JS, `:root { --accent: … }` sets the fill, but then `--accent-fg` / `--accent-line` keep the lime defaults, so prefer the function.
 
 ## Layout anatomy
 
 - **Canvas** `.tc-canvas`: fixed, full viewport, dot grid (24 px × zoom, dots 1.5 px), `.tc-world` inside carries `translate(--ox, --oy) scale(--z)`.
 - **Artboards** `.tc-artboard`: absolutely positioned in world px, laid out in a centred row (80 px gap), label above (scaled 1/zoom). Children `canvas|svg|img` fill it. `.checker` for transparent output.
-- **Right panel** `.tc-panel`: fixed 10 px from top/right, `--panel-width` wide, max height viewport − 20, 8 px radius, blur. Header 36 px (title 13/500, icon buttons 28 px), sections (header 36 px, body padding 8/12/24, 14 px between fields), footer (12 px padding, 2-column export grid, 16 px status line).
+- **Right panel** `.tc-panel`: fixed 10 px from top/right, `--panel-width` (312 px) wide, max height viewport − 20, 12 px radius, blur. Header 50 px (accent brand dot + title 14/600, icon buttons 28 px, hairline below). Body: 6 px padding, sections as 12 px-radius cards 6 px apart (header 44 px, title 13/600 sentence case; body padding 0/12/14, 18 px between rows). Labels 13/500 above their control; slider values in a boxed mono chip right of the label. Controls 32 px, 10 px radius. Footer: 6 px padding, 2-column export grid (a `full` solid button is 42 px), 16 px status line.
 - **Left panel** `.tc-panel.left` (optional): same, on the left, `--panel-left-width`.
 - **Toolbar** `.tc-toolbar`: bottom 10 px, centred in the space between the panels; 28 px buttons, 4 px padding, dividers between groups.
 - **Mobile ≤ 760 px**: `--panel-w`/`--panel-lw` = 0; the page scrolls; canvas is `58svh` (min 300 px) on top with `touch-action: pan-y` (artboard `none`); panels stack below full width; toolbar sits at the canvas bottom; inputs use 16 px text.

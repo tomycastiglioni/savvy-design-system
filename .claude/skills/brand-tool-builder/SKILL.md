@@ -1,6 +1,6 @@
 ---
 name: brand-tool-builder
-description: Build single-file browser "brand tools" — small creative apps with a Toolcraft-style editor (dotted pan/zoom canvas, floating 300px controls panel, bottom toolbar) that generate on-brand graphics such as halftones, riso/offset prints, type warps, sliced logos, ring/pattern generators, packaging labels, social key visuals or texture effects, with brand palettes, presets, randomize, undo and PNG/SVG/GIF/video export. Use this whenever the user asks for a "lab", "tool", "generator", "playground" or "editor" to make visuals for a brand (Savvy, Verus, Virgin or any client), wants to turn an effect or design idea into an interactive tool, mentions Toolcraft, or wants to extend or fix one of their existing labs (Savvy Ring Lab, Offset Lab, Halftone Symbols, Warp Lab, Cut Lab) — even if they don't say "brand tool".
+description: Build single-file browser "brand tools" — small creative apps with a Toolcraft-style editor (dotted pan/zoom canvas, floating 312px controls panel, bottom toolbar) that generate on-brand graphics such as halftones, riso/offset prints, type warps, sliced logos, ring/pattern generators, packaging labels, social key visuals or texture effects, with brand palettes, presets, randomize, undo and PNG/SVG/GIF/video export. Use this whenever the user asks for a "lab", "tool", "generator", "playground" or "editor" to make visuals for a brand (Savvy, Verus, Virgin or any client), wants to turn an effect or design idea into an interactive tool, mentions Toolcraft, or wants to extend or fix one of their existing labs (Savvy Ring Lab, Offset Lab, Halftone Symbols, Warp Lab, Cut Lab) — even if they don't say "brand tool".
 ---
 
 # Brand tool builder
@@ -33,7 +33,7 @@ Ask in one or two short rounds, grouped, each question with a suggested default 
 3. **Where the pieces are used** — social, web, print, packaging, motion; the formats and sizes (px or inches + DPI).
 4. **Output** — PNG / SVG / GIF / video, transparent background or not, batch or single.
 5. **Visual references** — screenshots, links, existing pieces the output should feel like (and ones it should *not*).
-6. **UI accent color** — the panel's accent (default: the brand's primary or a neutral lime); light, dark or system theme.
+6. **UI accent color** — the panel's accent (default: lime `#CDF26B`, or the brand's primary); light, dark or system theme.
 7. **Who uses it** — designers who want every knob, or non-designers who need a few macro controls and safe presets.
 8. **Must-have and fixed controls** — what must be adjustable, what must stay locked to the brand (e.g. logo size, safe margins).
 9. **Presets and randomize** — named starting points to ship with; what randomize may change and which brand rules it must respect.
@@ -53,7 +53,7 @@ Sketch the sections as data. Good tools have 4–7 sections ordered by how the u
 
 ### 3. Assemble
 
-Copy the starter, then change DEF, SECTIONS, SWATCHES and the render function:
+Copy the starter, then change DEF, SECTIONS, SWATCHES, the accent and the render function. Set the accent from the interview's "UI accent color" answer with `TC.setAccent(hex)` (the starter shows where); it derives the text-on-accent and focus-ring colours for both themes. The rest of the panel look (312px width, card sections, bar sliders, value chips) is fixed: never restyle it per tool.
 
 ```bash
 python3 scripts/assemble.py --list

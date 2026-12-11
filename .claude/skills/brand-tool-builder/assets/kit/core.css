@@ -29,8 +29,11 @@
   --background: #000;
   --foreground: oklch(0.977 0 0);
   --popover: oklch(0.205 0 0);
-  --accent: #0c8ce9;                 /* named interaction states only (switch on, selected pin) */
-  --ring: oklch(0.556 0 0);
+  /* accent: the ONE configurable colour (TC.setAccent(hex) sets all three; default lime) */
+  --accent: #CDF26B;                 /* fills: selected segment, switch on, solid button, brand dot */
+  --accent-fg: #111111;              /* text/icons on the accent (near-black or white, whichever contrasts more) */
+  --accent-line: #CDF26B;            /* accent as a line/ring on the panel (>= 3:1); light theme: darker */
+  --ring: var(--accent-line);
   --link: #70b0fa;                   /* selection tint */
   --muted: #262626;
   --muted-fg: oklch(0.708 0 0);
@@ -53,22 +56,33 @@
   --row-hover: color-mix(in oklab, var(--foreground) 3%, transparent);
   --menu-hover: color-mix(in oklab, var(--foreground) 5%, transparent);
   --label: color-mix(in oklab, var(--foreground) 60%, transparent);
-  --label-text: color-mix(in oklab, var(--foreground) 36%, transparent);
   --label-strong: color-mix(in oklab, var(--foreground) 54%, transparent);
-  --title: color-mix(in oklab, var(--foreground) 75%, transparent);
-  --seg-text: color-mix(in oklab, var(--foreground) 72%, transparent);
   --icon-dim: color-mix(in oklab, var(--foreground) 60%, transparent);
   --icon-hot: color-mix(in oklab, var(--foreground) 90%, transparent);
   --dots: color-mix(in oklab, var(--foreground) 10%, transparent);
   --track: color-mix(in oklab, var(--muted-fg) 38%, transparent);
   --sel-bg: color-mix(in oklab, var(--link) 12%, transparent);
   --switch-thumb: var(--foreground);
+  /* fixed look: comfortable density, 10px radius, card sections, bar sliders */
+  --r: 10px; --r-sm: 8px; --r-lg: 12px;
+  --ctl: 32px;                       /* input / select / segmented / button height */
+  --bar: 36px;                       /* bar slider height */
+  --pad: 16px; --gap: 18px;          /* section padding, space between rows */
+  --surface: color-mix(in oklab, var(--foreground) 7%, transparent);     /* fields, tracks, segmented bg */
+  --surface-2: color-mix(in oklab, var(--foreground) 11%, transparent);
+  --card: color-mix(in oklab, var(--foreground) 4.5%, transparent);      /* section cards */
+  --edge: color-mix(in oklab, var(--foreground) 8%, transparent);        /* field borders */
+  --text: color-mix(in oklab, var(--foreground) 88%, transparent);       /* labels */
+  --text-2: color-mix(in oklab, var(--foreground) 66%, transparent);     /* values, secondary text */
+  --bar-fill: color-mix(in oklab, var(--foreground) 15%, transparent);   /* slider fill (neutral) */
+  --shadow: 0 1px 2px rgb(0 0 0 / .35), 0 0 0 .5px rgb(0 0 0 / .2);
   --checker: repeating-conic-gradient(#808080 0 25%, #c0c0c0 0 50%) 0 0 / 8px 8px;
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   /* layout: width the right panel takes from the canvas (fit + toolbar centring read it) */
-  --panel-width: 300px;
+  --panel-width: 312px;
+  --panel-left-width: 300px;
   --panel-w: var(--panel-width);
   --panel-lw: 0px;
   color-scheme: dark;
@@ -76,14 +90,22 @@
 :root[data-theme='light'] {
   --background: oklch(1 0 0); --foreground: oklch(0.145 0 0); --popover: oklch(1 0 0);
   --muted: #f5f5f5; --muted-fg: oklch(0.556 0 0); --primary: oklch(0.205 0 0); --primary-fg: oklch(0.985 0 0);
-  --ring: oklch(0.708 0 0); --switch-thumb: var(--background); color-scheme: light;
+  --switch-thumb: var(--background); color-scheme: light;
+    --accent-line: #7B9140; --panel-bg: color-mix(in oklab, var(--popover) 92%, transparent);
+    --surface: color-mix(in oklab, var(--foreground) 5.5%, transparent); --surface-2: color-mix(in oklab, var(--foreground) 9%, transparent);
+    --card: color-mix(in oklab, var(--foreground) 3.5%, transparent); --edge: color-mix(in oklab, var(--foreground) 10%, transparent);
+    --shadow: 0 1px 3px rgb(0 0 0 / .16), 0 0 0 1px rgb(0 0 0 / .07);
 }
 /* theme 'system' (no data-theme attribute) follows the OS */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
     --background: oklch(1 0 0); --foreground: oklch(0.145 0 0); --popover: oklch(1 0 0);
     --muted: #f5f5f5; --muted-fg: oklch(0.556 0 0); --primary: oklch(0.205 0 0); --primary-fg: oklch(0.985 0 0);
-    --ring: oklch(0.708 0 0); --switch-thumb: var(--background); color-scheme: light;
+    --switch-thumb: var(--background); color-scheme: light;
+    --accent-line: #7B9140; --panel-bg: color-mix(in oklab, var(--popover) 92%, transparent);
+    --surface: color-mix(in oklab, var(--foreground) 5.5%, transparent); --surface-2: color-mix(in oklab, var(--foreground) 9%, transparent);
+    --card: color-mix(in oklab, var(--foreground) 3.5%, transparent); --edge: color-mix(in oklab, var(--foreground) 10%, transparent);
+    --shadow: 0 1px 3px rgb(0 0 0 / .16), 0 0 0 1px rgb(0 0 0 / .07);
   }
 }
 
@@ -107,32 +129,32 @@ img, svg, canvas { display: block; }
 /* ---------- labels ---------- */
 .lbl {
   display: block; min-width: 0; max-width: 100%; overflow: hidden; white-space: nowrap;
-  font: 500 12px/1.375 var(--font); color: var(--label-text); user-select: none;
+  font: 500 13px/1.35 var(--font); color: var(--text); user-select: none;
 }
-.lbl.strong { color: var(--label-strong); }
+.lbl.strong { color: var(--text); }
 .ovf { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent); }
 
-/* ---------- buttons (28px). .btn = outline, .solid = primary, .ghost ---------- */
+/* ---------- buttons (32px). .btn = outline, .solid = accent, .ghost ---------- */
 .btn {
-  position: relative; height: 28px; padding: 0 8px; gap: 4px; display: inline-flex; align-items: center; justify-content: center;
-  border: 1px solid var(--line); border-radius: 8px; background: var(--btn); color: var(--foreground);
+  position: relative; height: var(--ctl); padding: 0 12px; gap: 4px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--edge); border-radius: var(--r); background: var(--btn); color: var(--foreground);
   font: 500 13px/18px var(--font); white-space: nowrap; cursor: pointer; user-select: none; outline: none; min-width: 0;
   transition: color 150ms var(--ease), background-color 150ms var(--ease), border-color 150ms var(--ease);
 }
 .btn > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.btn:has(> svg:first-child) { padding-left: 6px; }
+.btn:has(> svg:first-child) { padding-left: 10px; }
 .btn svg { width: 14px; height: 14px; flex: none; pointer-events: none; opacity: .6; transition: opacity 150ms var(--ease); }
 .btn:hover, .btn:focus-visible { border-color: var(--line-hover); background: var(--btn-hover); }
 .btn:hover svg { opacity: 1; }
 .btn:active, .btn[aria-expanded='true'] { background: var(--btn-hover); }
-.btn:focus-visible { border-color: var(--ring); box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring) 30%, transparent); }
-.btn.solid { border-color: transparent; background: var(--primary); color: var(--primary-fg); }
-.btn.solid:hover, .btn.solid:focus-visible { background: color-mix(in oklab, var(--primary) 88%, black); }
+.btn:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.btn.solid { border-color: transparent; background: var(--accent); color: var(--accent-fg); font-weight: 600; }
+.btn.solid svg { opacity: 1; }
+.btn.solid:hover, .btn.solid:focus-visible { background: color-mix(in oklab, var(--accent) 88%, var(--accent-fg)); }
 .btn.ghost { border-color: transparent; background: transparent; }
 .btn.ghost:hover { background: var(--btn); }
-.btn.sm { height: 24px; padding: 0 8px; font-size: 12px; }
+.btn.sm { height: calc(var(--ctl) - 4px); padding: 0 8px; border-radius: var(--r-sm); font-size: 12px; }
 .btn.sm svg { width: 12px; height: 12px; }
-.btn.sm::before { content: ''; position: absolute; inset: -2px 0; }          /* 28px hit area */
 /* no disabled look-alikes: disabled = not-allowed, busy = aria-busy */
 .btn:disabled, .ibtn:disabled { opacity: .5; cursor: not-allowed; }
 .btn[aria-busy='true'] { cursor: wait; opacity: .7; }
@@ -145,7 +167,7 @@ img, svg, canvas { display: block; }
 .ibtn svg { width: 14px; height: 14px; pointer-events: none; opacity: .6; transition: opacity 150ms var(--ease), transform 200ms ease-out; }
 .ibtn:hover, .ibtn:focus-visible { background: var(--btn); }
 .ibtn:hover svg, .ibtn:focus-visible svg, .ibtn[aria-pressed='true'] svg { opacity: 1; }
-.ibtn:focus-visible { border-color: var(--ring); box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring) 30%, transparent); }
+.ibtn:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 .ibtn.sm { width: 24px; height: 24px; }
 .ibtn.sm svg { width: 12px; height: 12px; }
 .ibtn.sm::before { content: ''; position: absolute; inset: -2px; }            /* 28px hit area */
@@ -156,36 +178,36 @@ img, svg, canvas { display: block; }
 
 /* ---------- inputs: shared surfaces ---------- */
 .field-box, .tc-in {
-  width: 100%; min-width: 0; height: 28px; padding: 2px 8px; margin: 0;
-  border: 1px solid var(--line); border-radius: 8px; background: var(--field); background-clip: padding-box;
-  color: var(--foreground); font: 400 12px/1.625 var(--font); outline: none;
+  width: 100%; min-width: 0; height: var(--ctl); padding: 2px 10px; margin: 0;
+  border: 1px solid var(--edge); border-radius: var(--r); background: var(--surface); background-clip: padding-box;
+  color: var(--foreground); font: 400 13px/1.5 var(--font); outline: none;
   transition: color 150ms var(--ease), background-color 150ms var(--ease), border-color 150ms var(--ease);
 }
 .field-box::placeholder, .tc-in::placeholder { color: var(--muted-fg); opacity: 1; }
 .field-box:not(:focus-within):hover, .tc-in:not(:focus):hover { border-color: var(--line-hover); }
-.field-box:focus, .field-box:focus-within, .tc-in:focus { border-color: var(--line-focus); }
+.field-box:focus, .field-box:focus-within, .tc-in:focus { border-color: var(--ring); box-shadow: 0 0 0 1px var(--ring); }
 .field-box[aria-invalid='true'], .tc-in[aria-invalid='true'] { border-color: var(--destructive); }
 .field-box.mono, .tc-in.mono { font-family: var(--mono); }
-.tc-in.sm { height: 24px; padding: 0 8px; }
+.tc-in.sm { height: 24px; padding: 0 8px; border-radius: var(--r-sm); font-size: 12px; }
 .tc-ig { position: relative; display: flex; align-items: center; min-width: 0; }
 .tc-ig > .tc-in { padding-right: 20px; }
 .tc-ig > .unit { position: absolute; right: 7px; font: 12px/1 var(--font); color: var(--muted-fg); pointer-events: none; }
 
 /* native select styled like a select trigger */
 .tc-sel {
-  appearance: none; -webkit-appearance: none; width: 100%; min-width: 0; height: 28px;
-  padding: 0 26px 0 8px; border: 1px solid var(--line); border-radius: 8px; color: var(--foreground);
-  background: var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23999' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 9px center;
-  font: 500 12px/1.625 var(--font); outline: none; cursor: pointer; transition: border-color 150ms var(--ease);
+  appearance: none; -webkit-appearance: none; width: 100%; min-width: 0; height: var(--ctl);
+  padding: 0 28px 0 10px; border: 1px solid var(--edge); border-radius: var(--r); color: var(--foreground);
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23999' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 9px center;
+  font: 500 13px/1.5 var(--font); outline: none; cursor: pointer; transition: border-color 150ms var(--ease);
 }
-.tc-sel.sm { height: 24px; font-size: 11px; padding-left: 6px; padding-right: 20px; background-position: right 6px center; }
+.tc-sel.sm { height: 24px; border-radius: var(--r-sm); font-size: 11px; padding-left: 6px; padding-right: 20px; background-position: right 6px center; }
 .tc-sel:hover { border-color: var(--line-hover); }
-.tc-sel:focus-visible { border-color: var(--line-focus); }
+.tc-sel:focus-visible { border-color: var(--ring); box-shadow: 0 0 0 1px var(--ring); }
 .tc-sel option { background: var(--popover); color: var(--foreground); }
 
 /* ---------- popover surface (one open at a time, appended to body) ---------- */
 .tc-pop {
-  position: fixed; z-index: 1000; border: 1px solid var(--line); border-radius: 8px;
+  position: fixed; z-index: 1000; border: 1px solid var(--line); border-radius: var(--r-lg);
   background: var(--menu-bg); color: var(--foreground);
   box-shadow: 0 12px 32px rgba(0, 0, 0, .35); font: 500 12px/16px var(--font); letter-spacing: -0.01em;
   transform-origin: var(--origin, top left); animation: tc-pop-in 100ms ease-out;

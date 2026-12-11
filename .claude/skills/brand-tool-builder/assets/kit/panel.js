@@ -16,7 +16,7 @@
     const resetBtn = o.reset === false ? '' : `<button type="button" class="ibtn" data-act="panel-reset" aria-label="${esc(TC.strings.resetAll)}" data-tip="${esc(TC.strings.resetAll)}"><span class="spin">${TC.icon('reset')}</span></button>`;
     const collapseBtn = o.collapse === false ? '' : `<button type="button" class="ibtn" data-act="panel-toggle" aria-expanded="true" aria-controls="${bid}" aria-label="Collapse panel" data-tip="Collapse panel">${TC.icon('chevronUp', 14, 'class="caret"')}</button>`;
     return `<aside class="tc-panel${o.side === 'left' ? ' left' : ''}" data-tc="${rid}" data-collapsed="false" aria-labelledby="${tid}">
-  <header class="phead"><h1 class="ptitle" id="${tid}">${esc(o.title)}</h1><div class="pacts">${resetBtn}${collapseBtn}</div></header>
+  <header class="phead"><h1 class="ptitle" id="${tid}"><span>${esc(o.title)}</span></h1><div class="pacts">${resetBtn}${collapseBtn}</div></header>
   <div class="pbody" id="${bid}">${o.body || ''}</div>
   ${o.footer !== false ? `<footer class="pfoot"><div class="pexport">${o.footer || ''}</div><p class="pstatus"></p></footer>` : ''}
 </aside>`;

@@ -7,14 +7,14 @@
    ======================================================================== */
 .tc-anchor { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
 .tc-anchor button {
-  height: 36px; display: grid; place-items: center; padding: 0; border-radius: 8px; cursor: pointer;
-  border: 1px solid var(--line); background: var(--field);
+  height: calc(var(--ctl) + 4px); display: grid; place-items: center; padding: 0; border-radius: var(--r-sm); cursor: pointer;
+  border: 1px solid transparent; background: var(--surface);
   transition: background-color 150ms ease-out, border-color 150ms ease-out, box-shadow 150ms ease-out, transform 150ms ease-out;
 }
 .tc-anchor button:hover { border-color: color-mix(in oklab, var(--foreground) 20%, transparent); }
 .tc-anchor button:active { transform: scale(.98); background: color-mix(in oklab, var(--foreground) 10%, transparent); }
-.tc-anchor button[aria-checked="true"] { background: var(--sel-bg); border-color: var(--line-sel); }
+.tc-anchor button[aria-checked="true"] { background: var(--accent); box-shadow: var(--shadow); }
 .tc-anchor button:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring) 30%, transparent); }
 .tc-anchor .ad { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in oklab, var(--foreground) 18%, transparent); transition: background-color 150ms ease-out, transform 150ms ease-out; }
-.tc-anchor button[aria-checked="true"] .ad { background: var(--foreground); transform: scale(1.1); }
+.tc-anchor button[aria-checked="true"] .ad { background: var(--accent-fg); transform: scale(1.1); }
 

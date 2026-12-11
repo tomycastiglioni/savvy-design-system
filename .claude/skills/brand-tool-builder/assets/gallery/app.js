@@ -20,7 +20,7 @@
     /* inputs */
     amount: 40, opacity: 0.8, offset: 0, steps: 4, band: [20, 70], weightName: 'Regular', angle: 45,
     span: [0, 100], title: 'Savvy Wealth', caption: 'Brand tools are built from one kit.', css: '.card { padding: 12px; }',
-    mode: 'fill', align: 'center', density: 'Medium', grain: true, outline: false, guides: true,
+    mode: 'fill', align: 'center', ratio: '4:5', density: 'Medium', grain: true, outline: false, guides: true,
     /* colour */
     ink: '#8E7E57', ground: '#FFF8F1', tint: { hex: '#175242', opacity: 60 }, accents: ['#D79F32', '#095972', '#6B484D'],
     swatch: { family: 'Secondary', shade: 'Deep Green', hex: '#175242' },
@@ -54,6 +54,7 @@
     TC.section({ title: 'Layout', body: [
       TC.segmented({ key: 'mode', label: 'Mode', options: [{ value: 'fill', label: 'Fill' }, { value: 'line', label: 'Line' }, { value: 'both', label: 'Both' }] }),
       TC.segmented({ key: 'align', label: 'Align', variant: 'dots', options: [{ value: 'left', label: 'Left', color: '#D79F32' }, { value: 'center', label: 'Center', color: '#6AE9B8' }, { value: 'right', label: 'Right', color: '#A98EB1' }] }),
+      TC.segmented({ key: 'ratio', label: 'Aspect ratio', variant: 'chips', options: ['1:1', '4:5', '9:16', '16:9', 'Free'] }),
       TC.select({ key: 'density', label: 'Density', options: ['Low', 'Medium', 'High', 'Maximum'] }),
       TC.select({ key: 'size', label: 'Artboard', options: TC.EXPORT_SIZES.map((s) => ({ value: s.value, label: s.label })) }),
       TC.switchCtl({ key: 'grain', label: 'Grain' }),

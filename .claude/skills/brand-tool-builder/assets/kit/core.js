@@ -167,6 +167,33 @@
   (function bootTheme() { const saved = TC.storage.get(THEME_KEY); if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved; })();
   if (mq) { const f = () => { if (TC.theme.mode() === 'system') themeSubs.forEach((fn) => fn(TC.theme.resolved())); }; mq.addEventListener ? mq.addEventListener('change', f) : mq.addListener(f); }
 
+  /* ------------------------------------------------------------- accent: the ONE configurable colour of the look
+     TC.setAccent(hex) sets --accent and derives --accent-fg (near-black or white, whichever contrasts
+     more on the accent) and --accent-line (the accent pushed toward white on dark / black on light until
+     it reaches 3:1 on the panel), re-derived when the theme changes. Default (CSS): #CDF26B. */
+  TC.ACCENT = '#CDF26B';
+  const ACCENT_SURFACE = { dark: '#1A1A1A', light: '#FFFFFF' };
+  let accentHex = null;
+  TC.accentFg = (hex) => (contrast(hex, '#111111') >= contrast(hex, '#FFFFFF') ? '#111111' : '#FFFFFF');
+  TC.accentLine = function (hex, scheme = TC.theme.resolved(), min = 3) {
+    const bg = ACCENT_SURFACE[scheme] || ACCENT_SURFACE.dark, toward = scheme === 'light' ? '#000000' : '#FFFFFF';
+    const base = normHex(hex) || TC.ACCENT;
+    let c = base;
+    for (let t = 0.08; contrast(c, bg) < min && t <= 1; t += 0.08) c = mix(base, toward, t);
+    return c;
+  };
+  TC.setAccent = function (hex) {
+    hex = normHex(hex) || TC.ACCENT;
+    accentHex = hex;
+    const s = document.documentElement.style;
+    s.setProperty('--accent', hex);
+    s.setProperty('--accent-fg', TC.accentFg(hex));
+    s.setProperty('--accent-line', TC.accentLine(hex));
+    return hex;
+  };
+  TC.accent = () => accentHex || TC.ACCENT;
+  TC.theme.onChange(() => { if (accentHex) TC.setAccent(accentHex); });
+
   /* ------------------------------------------------------------- sanitize against DEF types */
   const INVALID = Symbol('invalid');
   function tplOf(arr) { const objs = arr.filter(isPlain); return objs.length ? Object.assign({}, ...objs) : arr.length ? arr[0] : null; }

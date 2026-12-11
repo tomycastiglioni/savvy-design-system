@@ -41,7 +41,7 @@
 .tc-toolbar .tb-zoom:hover { background: var(--btn); }
 .tc-toolbar .tb-zoom:focus-visible { box-shadow: 0 0 0 2px var(--ring); }
 
-html.has-left-panel { --panel-lw: var(--panel-left-width, 260px); }
+html.has-left-panel { --panel-lw: var(--panel-left-width, 300px); }
 
 /* ---------- mobile: stack canvas, panel; the page scrolls ---------- */
 @media (max-width: 760px) {

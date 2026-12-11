@@ -16,6 +16,7 @@
     { name: 'Web', c: [['Near Black', '#171615'], ['Deep Green Dark', '#08261E'], ['Light Teal', '#EEF7F4'], ['Teal', '#6AE9B8'], ['Ecru 10', '#FCFBF9'], ['Ecru 20', '#F5F2EC'], ['Ecru 30', '#EEEAE1'], ['Ecru 80', '#D2C9B4']] }
   ];
   TC.brand = TC.swatchGroups(SWATCHES);
+  TC.setAccent('#CDF26B');   // UI accent: the interview's "UI accent color" (the only themeable part of the look)
   const GROUNDS = ['#000000', '#171615', '#08261E', '#175242', '#095972', '#6B484D', '#FFF8F1', '#F5F2EC'];   // brand rule: backgrounds
 
   /* ---- 2. Defaults: computed once, never rewritten at boot */

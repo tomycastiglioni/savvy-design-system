@@ -29,7 +29,8 @@ See it all running in `assets/gallery.html` (built from `assets/gallery/app.js`)
 From the Toolcraft rules plus what the shipped tools taught (`lessons.md`). Must = invariant, should = default.
 
 - **Sliders are full width** (must). Never put a slider in an inline row.
-- **Segmented: at most 4 options**, labels ≤ 9 characters and ≤ 24 in total (must). Past that, use `select`.
+- **Segmented: at most 4 options**, labels ≤ 9 characters and ≤ 24 in total (must). Past that, use `select` — or `variant:'chips'` for 5–6 very short options (aspect ratios, sizes).
+- **Don't restyle the panel per tool** (must). The look is fixed; only the accent changes, via `TC.setAccent(hex)` (`shell.md` → Accent).
 - **No disabled controls: hide what doesn't apply** (should). Exceptions are state, not applicability: undo/redo at the end of history, collection −/+ at min/max.
 - **Section titles name the thing**, 1–3 words: Background, Motion, Export. Never "Controls", "Settings", "Sliders", "Inputs" (must).
 - **Toggle labels don't start with "Enable"**: "Grain", not "Enable grain" (must).
@@ -42,17 +43,17 @@ From the Toolcraft rules plus what the shipped tools taught (`lessons.md`). Must
 - **Ten controls in a section** is a review threshold.
 - **Colours come from `references/brands.md`**, upper-case hex (`sanitize` upper-cases on load/import).
 - **One spelling per tool**: override `TC.strings` (e.g. `TC.strings.customColor = 'Custom colour…'`) to match the user's language.
-- Hit areas are 28 px (larger than the visual); inputs get 16 px text at ≤ 760 px so iOS doesn't zoom.
+- Controls are 32 px high (36 px at ≤ 760 px, inputs get 16 px text so iOS doesn't zoom); icon buttons keep 28 px hit areas.
 
 ---
 
 ## panel module
 
 ### `TC.panel({title, body, footer, id, reset = true, collapse = true, side = 'right'})`
-The floating panel: header with the tool name as `<h1>`, reset-all button (spins; `store.reset()` + notify "Reset to defaults"), collapse button (`aria-expanded`). `footer` is the export button area (2-column grid; add class `full` to span both) above the status line; `footer: false` omits both. `side: 'left'` makes a second panel on the left (`--panel-left-width`, default 260 px) and sets `html.has-left-panel` so fit/centre/toolbar account for it. Collapsed state is view state (`store.uiGet('panel:'+id)`).
+The floating panel: header with the tool name as `<h1>`, reset-all button (spins; `store.reset()` + notify "Reset to defaults"), collapse button (`aria-expanded`). `footer` is the export button area (2-column grid; add class `full` to span both) above the status line; `footer: false` omits both. `side: 'left'` makes a second panel on the left (`--panel-left-width`, default 300 px) and sets `html.has-left-panel` so fit/centre/toolbar account for it. Collapsed state is view state (`store.uiGet('panel:'+id)`).
 
 ### `TC.section({title, body, id, collapsible = true, collapsed = false, reset = true, help, keys = [], plain})`
-A titled group. The title is a real `<button>` (toggle) and the reset is a sibling button (never nested). Reset resets every key of the controls inside **plus `keys`** (use it for keys a macro slider drives) as one undo step, and is hidden when the section has no resettable keys. Open state persists as view state (`store.uiGet('sec:'+id)`). `plain: true` (or no title) renders a headerless block. `help` adds a `?` tooltip. Collapse animates `grid-template-rows` (180 ms; off with reduced motion).
+A titled group, drawn as a card (sentence-case title, reset + collapse buttons on the right). The title is a real `<button>` (toggle) and the reset is a sibling button (never nested). Reset resets every key of the controls inside **plus `keys`** (use it for keys a macro slider drives) as one undo step, and is hidden when the section has no resettable keys. Open state persists as view state (`store.uiGet('sec:'+id)`). `plain: true` (or no title) renders a headerless block. `help` adds a `?` tooltip. Collapse animates `grid-template-rows` (180 ms; off with reduced motion).
 
 ### `TC.note(text)`, `TC.hr()`, `TC.row(a, b)`
 Small grey note under the previous control; divider; two-column grid for short pairs.
@@ -65,13 +66,13 @@ Drag-to-scrub helper used by sliders' labels and value fields. Horizontal drag; 
 ## inputs module
 
 ### `TC.slider({key, label, min = 0, max = 100, step = 1, unit, variant, names, largeStep})`
-Value shapes (decided by `DEF[key]`):
+Drawn as a 36 px bar under the label, with the value in a boxed mono chip to the right of the label. The fill is neutral (`--bar-fill`), never the accent; thumbs are invisible but focusable (focus rings the whole bar). Value shapes (decided by `DEF[key]`):
 
 | DEF | Variant | Notes |
 |---|---|---|
 | `40` | continuous | fill from min; from 0 when the range spans 0 (bipolar) |
-| `4` + `variant:'discrete'` | discrete | tick marks; only for semantic integer domains ≤ 32 positions |
-| `[20, 70]` | range / band | two thumbs; they stop at each other; range defaults must differ |
+| `4` + `variant:'discrete'` | discrete | tick lines across the bar at each stop; only for semantic integer domains ≤ 32 positions |
+| `[20, 70]` | range / band | fill between the two thumbs; they stop at each other; range defaults must differ |
 | `'Regular'` + `names:[…]` | names | discrete over a list; stores the name |
 
 Pointer: drag thumb (live, commit on release), press the track to jump the nearest thumb, double-click a thumb to reset it to `DEF`, drag the **label or value** to scrub. Keyboard: Arrow = step, Shift+Arrow / PageUp/Down = `largeStep` (default `step` for discrete, else `max(step, span/10)`), Home/End. Value field: click to type (several numbers for a range), Enter commits, Escape reverts, ↑/↓ steps (Shift ×10). Registers a store rule `{min,max,step}` (or `{oneOf: names}`) used when sanitizing saved/imported state. Lower-level: `TC.sliderHTML(o)` + `TC.bindSlider(el, o, {get, set(v, live), commit, def})` for sliders inside custom controls (see `mixer.js`).
@@ -89,12 +90,13 @@ Multiline; `code: true` is monospace. Min 84 px, grows to 12 lines then scrolls.
 Custom listbox (not native) so it matches the panel. `options`: values or `{value, label}`; the stored value keeps the option's type (numbers stay numbers). Opens aligned to the end, flips up near the bottom; typeahead, ↑/↓, Enter, Escape, Tab; closes on outside click/scroll. Registers `{oneOf}`. `TC.selectPair(a, b)`.
 
 ### `TC.segmented({key, label, options, variant})`
-Radiogroup (role `radio`, `aria-checked`); arrows move and select. ≤ 4 options. `variant:'dots'` shows a colour dot per option (`{value, label, color}`) — channels, ink plates. Low-level `TC.segHTML(label, options, value, dots)` + `TC.bindSeg(el, onPick)` return a setter.
+Radiogroup (role `radio`, `aria-checked`); arrows move and select. ≤ 4 options on a recessed track; the selected option is an accent pill (`--accent` / `--accent-fg`). `variant:'dots'` shows a colour dot per option (`{value, label, color}`) — channels, ink plates. `variant:'chips'` draws the options as separate keys for 5–6 very short labels (`1:1`, `4:5`, `9:16`, `16:9`, `Free`). Low-level `TC.segHTML(label, options, value, variant, labelledBy)` (`variant`: `'dots'`/`true`, `'chips'` or nothing) + `TC.bindSeg(el, onPick)` return a setter.
 
 ### `TC.switchCtl({key, label})` (alias `TC.toggle`) and `TC.checkbox({key, label})`
-Booleans. Switch for an on/off setting of the thing ("Grain"); checkbox for options in a list ("Outline", "Guides").
+Booleans. Switch for an on/off setting of the thing ("Grain"; label left, switch right, accent when on); checkbox for options in a list ("Outline", "Guides"; accent when checked).
 
 ### `TC.button({label, icon, action, variant: 'solid'|'ghost', size: 'sm', full, tip})`
+`solid` is the accent button (one per panel: the main export; give it `full` to span the footer).
 Fires `hooks.onAction(action, 'button')` and a bubbling `tc:action` event. Busy state: set `aria-busy="true"` (shows `cursor: progress`); disabled shows `not-allowed`.
 
 ### `TC.buttons({buttons: [{value, label, icon, primary}], group})`
@@ -108,7 +110,7 @@ A grid of small buttons (presets, tools). `actions`: strings or `{value, label, 
 ## color module
 
 ### `TC.colorField({key, label, groups = TC.brand, opacity = false, showLabel = true, lockable = false})`
-Swatch button + hex input (+ opacity %). Value: `'#RRGGBB'` (upper-case), or `{hex, opacity}` with `opacity:true`. The picker popover shows the **brand swatch groups on top** (set `TC.brand = TC.swatchGroups(SWATCHES)` once, or pass `groups` in the brands.md format), then a **"Custom color…" disclosure** (open automatically when the current colour isn't a brand swatch; remembered) with the SV surface (arrows, Shift ×10), hue, opacity, format select (Hex / RGB / HSL / HSB) and the EyeDropper where the browser has one. Hex input accepts typing; Enter commits, Escape reverts; opacity ↑/↓ steps. `lockable` adds a lock toggle next to the label; locks are view state: `TC.isLocked(store, key)`, `TC.setLocked(store, key, on)`, and `TC.applyUnlocked(store, values)` applies a preset without touching locked keys.
+A 32 px box: swatch button on the left, mono hex input (+ opacity %), label above. Value: `'#RRGGBB'` (upper-case), or `{hex, opacity}` with `opacity:true`. The picker popover shows the **brand swatch groups on top** (set `TC.brand = TC.swatchGroups(SWATCHES)` once, or pass `groups` in the brands.md format), then a **"Custom color…" disclosure** (open automatically when the current colour isn't a brand swatch; remembered) with the SV surface (arrows, Shift ×10), hue, opacity, format select (Hex / RGB / HSL / HSB) and the EyeDropper where the browser has one. Hex input accepts typing; Enter commits, Escape reverts; opacity ↑/↓ steps. `lockable` adds a lock toggle next to the label; locks are view state: `TC.isLocked(store, key)`, `TC.setLocked(store, key, on)`, and `TC.applyUnlocked(store, values)` applies a preset without touching locked keys.
 
 ### `TC.colorPair(a, b)`
 Two colour fields side by side (ink / ground).
@@ -188,6 +190,7 @@ Documented in `shell.md`: **canvas** (`TC.createCanvas`, artboards, pan/zoom), *
 | Exact pair of numbers | `rangeInput` | two sliders |
 | A band within a range | `slider` with `[a, b]` DEF | two sliders |
 | 2–4 short options | `segmented` | `select` |
+| 5–6 tiny options (ratios, sizes) | `segmented` `variant:'chips'` | `select` |
 | 5+ options or long labels | `select` | `segmented` |
 | On/off for the thing | `switchCtl` | `checkbox` |
 | Options in a list | `checkbox` | switches |
