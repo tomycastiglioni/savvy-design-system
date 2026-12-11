@@ -22,9 +22,24 @@ The look and controls are a vanilla port of [Toolcraft](https://toolcraft.sh/com
 
 ## Workflow
 
-### 1. Pin down the tool (briefly)
+### 1. Interview first (always, for every new tool)
 
-You need: what it makes (the generative idea), for which brand, the output (PNG sizes, SVG, GIF/video, print inches), and the artboard format(s). Infer what you can from context and their past tools; ask only about things that would change the build (usually the brand and the output). Don't interrogate — a reasonable default plus "tell me if you want X instead" is better.
+Before writing any code for a new brand tool, interview the user. A tool built on a wrong guess about the brand, the output or the feel gets thrown away, and these answers are cheap to get. Skip only the questions the conversation has already answered, and say what you're assuming for those.
+
+Ask in one or two short rounds, grouped, each question with a suggested default so the user can just say "yes". If a structured question tool is available (e.g. `AskUserQuestion` in Claude Code), use it with concrete options; otherwise a numbered list in one message. Cover:
+
+1. **The idea and its source** — what the tool generates (halftone, pattern, type warp, label…) and from what: an uploaded image, typed text, a logo, pure generative.
+2. **Brand** — which brand; guidelines or palette to follow; forbidden combinations; fonts (and whether a font file may be embedded or must be loaded by the user).
+3. **Where the pieces are used** — social, web, print, packaging, motion; the formats and sizes (px or inches + DPI).
+4. **Output** — PNG / SVG / GIF / video, transparent background or not, batch or single.
+5. **Visual references** — screenshots, links, existing pieces the output should feel like (and ones it should *not*).
+6. **UI accent color** — the panel's accent (default: the brand's primary or a neutral lime); light, dark or system theme.
+7. **Who uses it** — designers who want every knob, or non-designers who need a few macro controls and safe presets.
+8. **Must-have and fixed controls** — what must be adjustable, what must stay locked to the brand (e.g. logo size, safe margins).
+9. **Presets and randomize** — named starting points to ship with; what randomize may change and which brand rules it must respect.
+10. **New tool or extend an existing lab** — and if extending, which one.
+
+Then play the plan back in 3–5 lines (idea, brand, outputs, sections, accent) and build once they confirm. For a small change to an existing lab, a one-line check of what to change is enough — no full interview.
 
 ### 2. Design the panel before writing code
 
