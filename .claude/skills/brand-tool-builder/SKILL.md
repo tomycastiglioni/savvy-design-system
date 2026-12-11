@@ -53,7 +53,7 @@ Sketch the sections as data. Good tools have 4–7 sections ordered by how the u
 
 ### 3. Assemble
 
-Copy the starter, then change DEF, SECTIONS, SWATCHES, the accent and the render function. Set the accent from the interview's "UI accent color" answer with `TC.setAccent(hex)` (the starter shows where); it derives the text-on-accent and focus-ring colours for both themes. The rest of the panel look (312px width, card sections, bar sliders, value chips) is fixed: never restyle it per tool. Every tool has exactly one controls panel, on the right; don't add a left panel (`side:'left'`) — put layers, sources or piece lists in sections of that one panel. The kit gallery uses two panels only to show every control at once.
+Copy the starter, then change DEF, SECTIONS, SWATCHES, the accent and the render function. Set the accent from the interview's "UI accent color" answer with `TC.setAccent(hex)` (the starter shows where); it derives the text-on-accent and focus-ring colours for both themes. The rest of the panel look (312px width, card sections, bar sliders, value chips) is fixed: never restyle it per tool. The controls panel is always on the right. Add a second panel on the left (`side:'left'`) only when the tool needs it: layers, several source images, or a list of pieces to pick from — the left says *what* you're editing, the right *how* it looks. Otherwise keep one panel.
 
 ```bash
 python3 scripts/assemble.py --list
