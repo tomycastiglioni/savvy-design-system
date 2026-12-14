@@ -80,7 +80,7 @@ cio = Image.open(os.path.join(A, "swim-cio.png")).convert("RGB")
 CY, SZ = 205, 175
 save(2, composite(COL[2],
     [(tm[0], 285, CY, SZ), (cio, 495, CY, SZ), (tm[1], 705, CY, SZ), (tm[2], 915, CY, SZ)],
-    [(600, CY, 105, "#C7BCA1", .24), (600, CY, 210, "#C7BCA1", .18), (600, CY, 315, "#C7BCA1", .22), (600, CY, 420, "#C7BCA1", .14)]))
+    [(600, CY, 105, "#C7BCA1", .26), (600, CY, 210, "#C7BCA1", .20), (600, CY, 315, "#C7BCA1", .24), (600, CY, 420, "#C7BCA1", .17), (600, CY, 525, "#C7BCA1", .13), (600, CY, 630, "#C7BCA1", .09)]))
 
 # 3: an advisor working (library photo)
 save(3, crop_banner(7, 0.35, COL[3]))
