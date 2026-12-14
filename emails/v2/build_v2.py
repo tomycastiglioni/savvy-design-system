@@ -258,7 +258,7 @@ finish(1, "Day-to-day investment management, so you can focus on clients", "SWIM
 # ---- 2 ----------------------------------------------------------------------------------------
 c = Ctx(2)
 hdr = header(c, "Meet the team", f"The people behind {bold('SWIM')}", "A quick introduction to the team behind your clients&rsquo; portfolios.",
-             "Anshul Sharma, Savvy's Chief Investment Officer, with members of the SWIM team.")
+             "Anshul Sharma, Savvy's Chief Investment Officer, and members of the SWIM team in orbit around a shared center.")
 mid = intro(["When you consider a new investment solution for your clients, it helps to know who is behind it. Here is a quick introduction to the SWIM team."])
 def vtile(icon_name, ti, tx):
     inner = (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'

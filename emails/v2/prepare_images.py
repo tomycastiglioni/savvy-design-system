@@ -75,12 +75,15 @@ save(6, crop_banner(66, 0.08, COL[6]))
 # 2: CIO in the middle, the four SWIM team members around (real portraits), very subtle circle motif
 tm = [Image.open(os.path.join(A, f"swim-team-{i}.png")).convert("RGB") for i in (1, 3, 4)]   # swim-team-2 (Paul) removed, no longer with the company
 cio = Image.open(os.path.join(A, "swim-cio.png")).convert("RGB")
-# four portraits, all the same size, evenly spaced and symmetric around the image center (x=600) on one axis (y=205);
-# concentric rings centered on the image pass through the portrait centers (inner pair r=105, outer pair r=315)
-CY, SZ = 205, 175
-save(2, composite(COL[2],
-    [(tm[0], 285, CY, SZ), (cio, 495, CY, SZ), (tm[1], 705, CY, SZ), (tm[2], 915, CY, SZ)],
-    [(600, CY, 105, "#C7BCA1", .26), (600, CY, 210, "#C7BCA1", .20), (600, CY, 315, "#C7BCA1", .24), (600, CY, 420, "#C7BCA1", .17), (600, CY, 525, "#C7BCA1", .13), (600, CY, 630, "#C7BCA1", .09)]))
+# orbits: four portraits of the same (smaller) size, each on its own concentric ring around the image center,
+# alternating left/right at different angles so they read as bodies orbiting a common center
+import math
+CX, CY, SZ = 600, 205, 124
+def orbit(r, deg): return (round(CX + r * math.cos(math.radians(deg))), round(CY + r * math.sin(math.radians(deg))))
+placed = [(cio, 130, 205), (tm[0], 235, 25), (tm[1], 340, 158), (tm[2], 445, 352)]   # (image, ring radius, angle)
+people = [(img, *orbit(r, a), SZ) for img, r, a in placed]
+rings = [(CX, CY, 45, "#C7BCA1", .14)] + [(CX, CY, r, "#C7BCA1", al) for r, al in ((130, .30), (235, .26), (340, .24), (445, .22), (550, .14), (655, .09))]
+save(2, composite(COL[2], people, rings))
 
 # 3: an advisor working (library photo)
 save(3, crop_banner(7, 0.35, COL[3]))
