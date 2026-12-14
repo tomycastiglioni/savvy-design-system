@@ -75,12 +75,12 @@ save(6, crop_banner(66, 0.08, COL[6]))
 # 2: CIO in the middle, the four SWIM team members around (real portraits), very subtle circle motif
 tm = [Image.open(os.path.join(A, f"swim-team-{i}.png")).convert("RGB") for i in (1, 3, 4)]   # swim-team-2 (Paul) removed, no longer with the company
 cio = Image.open(os.path.join(A, "swim-cio.png")).convert("RGB")
-# portraits on one horizontal axis (y=205); concentric rings centered on the CIO pass through the portrait centers:
-#   ring 2 (r=240) -> inner portraits (x=360, x=840), ring 3 (r=435) -> outer portrait (x=1035)
-CY = 205
+# four portraits, all the same size, evenly spaced and symmetric around the image center (x=600) on one axis (y=205);
+# concentric rings centered on the image pass through the portrait centers (inner pair r=105, outer pair r=315)
+CY, SZ = 205, 175
 save(2, composite(COL[2],
-    [(tm[0], 360, CY, 170), (cio, 600, CY, 230), (tm[1], 840, CY, 170), (tm[2], 1035, CY, 140)],
-    [(600, CY, 150, "#C7BCA1", .24), (600, CY, 240, "#C7BCA1", .20), (600, CY, 435, "#C7BCA1", .16)]))
+    [(tm[0], 285, CY, SZ), (cio, 495, CY, SZ), (tm[1], 705, CY, SZ), (tm[2], 915, CY, SZ)],
+    [(600, CY, 105, "#C7BCA1", .24), (600, CY, 210, "#C7BCA1", .18), (600, CY, 315, "#C7BCA1", .22), (600, CY, 420, "#C7BCA1", .14)]))
 
 # 3: an advisor working (library photo)
 save(3, crop_banner(7, 0.35, COL[3]))
