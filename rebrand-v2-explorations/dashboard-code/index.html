@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Savvy dashboard v2</title>
+<meta name="claude:search" content="A client wealth dashboard mock-up for a fiduciary advisory firm, coded in HTML. A light paper interface with a full-width dark forest net worth card and a glowing citron line chart, plus textured charts: a grainy retirement gauge, a hatched and dotted allocation donut, square-grid goal bars, accounts and cash flow. Similar to a private banking or portfolio overview screen.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F3F2EE,#0F1310);--card:light-dark(#FAFAF9,#171B18);--ink:light-dark(#141413,#ECEAE4);
+--mut:light-dark(#6B6962,#9C9A93);--line:light-dark(#E2E0DB,#2A2F2B);--soft:light-dark(#ECEAE5,#222723);
+--forest:#003D26;--deep:#062A1A;--citron:#E2F27A;--mint:#D4FEC4;--stone:#D9D6CF;--loss:light-dark(#B3362A,#F08A7E);--gain:light-dark(#1F6B3F,#9FD9A8);
+--serif:"Libre Caslon Text","Big Caslon",Georgia,serif;--sans:Inter,-apple-system,system-ui,sans-serif;
+--noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.4 .9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+--noiseW:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -1.6 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;background:var(--noise);opacity:.05;pointer-events:none;z-index:9}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #7FA88E;outline-offset:2px}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+aside{border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh;background:var(--card)}
+.logo{font:400 24px/1 var(--serif);padding:4px 10px 8px;letter-spacing:-.01em}
+nav{display:grid;gap:2px}
+nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--mut);text-decoration:none;font-weight:500;min-height:36px}
+nav a:hover{background:var(--soft);color:var(--ink)}
+nav a[aria-current]{background:var(--citron);color:#141413}
+nav svg{width:16px;height:16px;flex:none}
+.adv{margin-top:auto;border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px}
+.adv .who{display:flex;gap:10px;align-items:center}
+.av{width:32px;height:32px;border-radius:50%;background:var(--forest);color:var(--citron);display:grid;place-items:center;font:12px var(--serif);flex:none}
+.adv small{display:block;color:var(--mut);font-size:12px;line-height:1.3}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px;font-weight:500;min-height:36px}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--ink);color:var(--card);border-color:var(--ink)}
+main{padding:24px 28px 40px;display:grid;gap:16px;max-width:1280px;width:100%}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+h1{font:400 28px/1.15 var(--serif);margin:0;letter-spacing:-.01em}
+header p{margin:4px 0 0;color:var(--mut)}
+.acts{display:flex;gap:8px;align-items:center}
+.date{color:var(--mut);font-size:13px;margin-right:4px}@media(max-width:620px){.date{display:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;position:relative}
+.card h2{font-size:14px;font-weight:600;margin:0}
+.ch{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
+.ch span,.mut{color:var(--mut);font-size:13px}
+/* net worth band */
+.nw{background:radial-gradient(120% 140% at 85% 0%,#0B5435 0%,var(--forest) 38%,var(--deep) 100%);color:#F4F3EE;border:0;padding:20px 22px 14px;overflow:hidden;isolation:isolate}
+.nw::before{content:"";position:absolute;inset:0;background:var(--noiseW);opacity:.09;mix-blend-mode:screen;z-index:-1}
+.nw::after{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-220px;border-radius:50%;background:radial-gradient(closest-side,rgba(226,242,122,.18),transparent);z-index:-1}
+.nwtop{display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;align-items:flex-end}
+.lbl{font-size:13px;color:#BFD3C6}
+.big{font:400 40px/1.1 var(--serif);letter-spacing:-.015em;margin:2px 0 4px;font-variant-numeric:lining-nums}
+.up{color:var(--citron);font-weight:500;font-size:13px}
+.kpis{display:flex;gap:28px;flex-wrap:wrap}
+.kpis b{display:block;font:400 18px/1.2 var(--serif);color:#F4F3EE}
+.kpis span{font-size:12px;color:#BFD3C6}
+.tabs{display:flex;gap:2px;background:rgba(255,255,255,.07);border-radius:8px;padding:3px}
+.tabs button{background:none;border:0;color:#BFD3C6;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:500;min-height:30px}
+.tabs button[aria-pressed=true]{background:var(--citron);color:#141413}
+.chartwrap{position:relative;margin-top:10px}
+#nwc{width:100%;height:230px;display:block;overflow:visible}
+.tip{position:absolute;top:0;transform:translateX(-50%);background:#F4F3EE;color:#141413;font-size:12px;padding:4px 8px;border-radius:6px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}
+.legend{display:flex;gap:16px;font-size:12px;color:#BFD3C6;margin-top:4px}
+.legend i{display:inline-block;width:14px;height:2px;background:var(--citron);vertical-align:middle;margin-right:6px}
+.legend i.d{background:repeating-linear-gradient(90deg,#9DB8A8 0 4px,transparent 4px 7px)}
+/* grids */
+.row{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.row.b{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.gauge{display:flex;flex-direction:column;align-items:center;text-align:center}
+.gauge svg{width:100%;max-width:240px;height:auto}
+.gauge h3{font:400 22px/1.2 var(--serif);margin:4px 0 2px}
+.gauge h3 em{font-style:italic}
+.donut{display:flex;gap:18px;align-items:center}
+.donut svg{width:132px;height:132px;flex:none}
+.keys{display:grid;gap:7px;flex:1;font-size:13px}
+.keys div{display:flex;align-items:center;gap:8px}
+.keys i{width:12px;height:12px;border-radius:3px;flex:none;border:1px solid rgba(0,0,0,.08)}
+.keys b{margin-left:auto;font-weight:500;font-variant-numeric:tabular-nums}
+.goal{display:grid;gap:6px;margin-bottom:14px}
+.goal:last-child{margin-bottom:0}
+.goal .t{display:flex;justify-content:space-between;font-size:13px}
+.goal .t b{font-weight:500}
+.sq{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}
+.sq i{aspect-ratio:1;border-radius:2px;background:var(--soft)}
+.sq i.on{background:var(--forest) var(--noiseW);background-size:60px;background-blend-mode:soft-light}
+.sq.done i.on{background:var(--citron)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:500;color:var(--mut);padding:0 0 8px;font-size:12px}
+td{padding:10px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+td:nth-child(n+2),th:nth-child(n+2){text-align:right}
+td small{display:block;color:var(--mut);font-size:12px}
+.g{color:var(--gain)}.l{color:var(--loss)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:13px}
+.list li:first-child{border-top:0;padding-top:0}
+.list .amt{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chk{appearance:none;width:18px;height:18px;border:1.5px solid var(--mut);border-radius:5px;margin:1px 0 0;flex:none;cursor:pointer;display:grid;place-items:center}
+.chk:checked{background:var(--forest);border-color:var(--forest)}
+.chk:checked::after{content:"";width:8px;height:4px;border:2px solid var(--citron);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.list li.done span{text-decoration:line-through;color:var(--mut)}
+.dot{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px}
+#cf{width:100%;height:170px;display:block}
+.note{color:var(--mut);font-size:12px;margin:4px 0 0}
+@media(max-width:1080px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}.row>.wide{grid-column:1/-1}}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;flex-direction:row;align-items:center;padding:10px 12px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}nav{display:flex;flex:none}.logo{flex:none}nav a{white-space:nowrap;flex:none}.adv{display:none}.logo{padding:0 8px}main{padding:18px 16px 32px}.row.b{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.row{grid-template-columns:minmax(0,1fr)}.big{font-size:34px}.donut{flex-direction:column;align-items:stretch}.donut svg{align-self:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<filter id="fn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -1.5 1"/></filter>
+<filter id="fk" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1"/></filter>
+<pattern id="gw" width="140" height="140" patternUnits="userSpaceOnUse"><rect width="140" height="140" filter="url(#fn)" opacity=".5"/></pattern>
+<pattern id="gk" width="140" height="140" patternUnits="userSpaceOnUse"><rect width="140" height="140" filter="url(#fk)" opacity=".45"/></pattern>
+<pattern id="pForest" width="140" height="140" patternUnits="userSpaceOnUse"><rect width="140" height="140" fill="#003D26"/><rect width="140" height="140" fill="url(#gw)"/></pattern>
+<pattern id="pHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#E2F27A"/><rect width="1.6" height="6" fill="#9DAE3C" opacity=".7"/></pattern>
+<pattern id="pMint" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#D4FEC4"/><circle cx="2.5" cy="2.5" r=".9" fill="#003D26" opacity=".45"/></pattern>
+<pattern id="pStone" width="140" height="140" patternUnits="userSpaceOnUse"><rect width="140" height="140" fill="#D9D6CF"/><rect width="140" height="140" fill="url(#gk)"/></pattern>
+<pattern id="pInk" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#141413"/><circle cx="2" cy="2" r=".8" fill="#FAFAF9" opacity=".5"/></pattern>
+<pattern id="pStip" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="#E2F27A"/><circle cx="3" cy="3" r=".5" fill="#E2F27A" opacity=".6"/></pattern>
+<linearGradient id="fadeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="arcG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E2F27A"/><stop offset=".55" stop-color="#7FB36A"/><stop offset="1" stop-color="#003D26"/></linearGradient>
+<filter id="glow" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+</svg>
+
+<div class="app">
+<aside>
+  <div class="logo">Savvy</div>
+  <nav id="nav" aria-label="Main"></nav>
+  <div class="adv">
+    <div class="who"><div class="av">MC</div><div><b>Maya Chen</b><small>Your advisor</small></div></div>
+    <button class="btn pri" type="button">Message</button>
+  </div>
+</aside>
+
+<main>
+  <header>
+    <div><h1>Good morning, Daniel.</h1><p>Here's where your plan stands today.</p></div>
+    <div class="acts"><span class="date" id="today"></span><button class="btn" type="button">Statements</button><button class="btn pri" type="button">Add account</button></div>
+  </header>
+
+  <section class="card nw" aria-label="Net worth">
+    <div class="nwtop">
+      <div>
+        <div class="lbl">Net worth</div>
+        <div class="big">$4,826,410</div>
+        <div class="up">▲ +2.4% this month <span style="color:#BFD3C6;font-weight:400" id="rng"></span></div>
+      </div>
+      <div class="kpis">
+        <div><b>$4.41M</b><span>Invested</span></div>
+        <div><b>$286k</b><span>Cash</span></div>
+        <div><b>+14.6%</b><span>1Y return</span></div>
+      </div>
+      <div class="tabs" role="group" aria-label="Range" id="tabs"></div>
+    </div>
+    <div class="chartwrap"><svg id="nwc" role="img" aria-label="Net worth over time against a 60/40 benchmark"></svg><div class="tip" id="tip"></div></div>
+    <div class="legend"><span><i></i>Your portfolio</span><span><i class="d"></i>Benchmark (60/40)</span></div>
+  </section>
+
+  <div class="row">
+    <section class="card gauge">
+      <div class="ch" style="width:100%"><h2>Retirement plan</h2><span>Goal: retire at 62</span></div>
+      <svg viewBox="0 0 240 140" aria-label="87% funded">
+        <path d="M24 124a96 96 0 0 1 192 0" fill="none" stroke="var(--soft)" stroke-width="18" stroke-linecap="round"/>
+        <path id="arc" fill="none" stroke="url(#arcG)" stroke-width="18" stroke-linecap="round"/>
+        <path id="arc2" fill="none" stroke="url(#gk)" stroke-width="18" stroke-linecap="round" opacity=".6"/>
+        <text x="120" y="112" text-anchor="middle" style="font:400 34px var(--serif);fill:var(--ink)">87%</text>
+        <text x="120" y="132" text-anchor="middle" style="font:12px var(--sans);fill:var(--mut)">funded</text>
+      </svg>
+      <h3>You're <em>on track</em>.</h3>
+      <div class="mut">Projected income covers 87% of your target.</div>
+    </section>
+
+    <section class="card">
+      <div class="ch"><h2>Allocation</h2><span>Target 60/40</span></div>
+      <div class="donut"><svg id="don" viewBox="0 0 132 132" aria-label="Allocation donut"></svg><div class="keys" id="keys"></div></div>
+    </section>
+
+    <section class="card wide">
+      <div class="ch"><h2>Goals</h2><span>3 active</span></div>
+      <div id="goals"></div>
+    </section>
+  </div>
+
+  <div class="row b">
+    <section class="card">
+      <div class="ch"><h2>Accounts</h2><span>Month to date</span></div>
+      <table><thead><tr><th>Account</th><th>Balance</th><th>Change</th></tr></thead><tbody id="acc"></tbody></table>
+    </section>
+    <section class="card">
+      <div class="ch"><h2>Up next</h2><span>With Maya</span></div>
+      <ul class="list" id="todo"></ul>
+    </section>
+  </div>
+
+  <div class="row b">
+    <section class="card">
+      <div class="ch"><h2>Cash flow</h2><span>$264k saved in 2026</span></div>
+      <svg id="cf" role="img" aria-label="Monthly net savings, January to December"></svg>
+    </section>
+    <section class="card">
+      <div class="ch"><h2>Recent activity</h2><span>This week</span></div>
+      <ul class="list" id="act"></ul>
+    </section>
+  </div>
+  <p class="note">Sample data for design review. Not a real client.</p>
+</main>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s), NS='http://www.w3.org/2000/svg';
+$('#today').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+
+const ic={
+ Overview:'<path d="M3 3h7v7H3zM14 3h7v4h-7zM14 11h7v10h-7zM3 14h7v7H3z"/>',
+ Plan:'<path d="M3 20h18M6 16l4-5 4 3 5-7"/>',
+ Accounts:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>',
+ Investments:'<circle cx="12" cy="12" r="8"/><path d="M12 4v8l6 4"/>',
+ Taxes:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',
+ Documents:'<path d="M7 3h7l4 4v14H7zM14 3v4h4"/>',
+ Advisor:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'};
+$('#nav').innerHTML=Object.entries(ic).map(([k,p],i)=>`<a href="#"${i?'':' aria-current="page"'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${p}</svg>${k}</a>`).join('');
+
+/* net worth chart */
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const y1=[4.212,4.262,4.188,4.334,4.408,4.381,4.517,4.583,4.552,4.668,4.712,4.82641];
+const b1=[4.212,4.24,4.215,4.29,4.33,4.322,4.39,4.43,4.418,4.49,4.52,4.585];
+const R={'3M':{x:M.slice(8),v:y1.slice(8),b:b1.slice(8)},'6M':{x:M.slice(5),v:y1.slice(5),b:b1.slice(5)},'1Y':{x:M,v:y1,b:b1},
+ '5Y':{x:['2022','2023','2024','2025','2026'],v:[3.02,3.31,3.74,4.05,4.82641],b:[3.02,3.24,3.55,3.82,4.31]}};
+let cur='1Y';
+$('#tabs').innerHTML=Object.keys(R).map(k=>`<button type="button" aria-pressed="${k===cur}">${k}</button>`).join('');
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.textContent;
+ [...$('#tabs').children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+
+const smooth=p=>p.map((q,i)=>{if(!i)return`M${q[0]},${q[1]}`;const a=p[i-2]||p[i-1],b=p[i-1],c=q,d=p[i+1]||q;
+ return`C${b[0]+(c[0]-a[0])/6},${b[1]+(c[1]-a[1])/6} ${c[0]-(d[0]-b[0])/6},${c[1]-(d[1]-b[1])/6} ${c[0]},${c[1]}`}).join('');
+const fm=v=>'$'+(v>=1?v.toFixed(2)+'M':(v*1000).toFixed(0)+'k');
+
+const svg=$('#nwc'), tip=$('#tip');
+let pts=[];
+function draw(){
+ const d=R[cur],w=svg.clientWidth,h=230,pl=44,pr=8,pt=18,pb=24;
+ const all=d.v.concat(d.b),lo=Math.min(...all)*.985,hi=Math.max(...all)*1.01;
+ const X=i=>pl+i*(w-pl-pr)/(d.v.length-1),Y=v=>pt+(hi-v)/(hi-lo)*(h-pt-pb);
+ pts=d.v.map((v,i)=>[X(i),Y(v)]);const bp=d.b.map((v,i)=>[X(i),Y(v)]);
+ const line=smooth(pts),area=line+`L${X(d.v.length-1)},${h-pb}L${pl},${h-pb}Z`;
+ const ticks=[0,1,2,3].map(i=>lo+(hi-lo)*i/3);
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ svg.innerHTML=`<mask id="am"><path d="${area}" fill="url(#fadeG)"/></mask>
+ ${ticks.map(t=>`<line x1="${pl}" x2="${w-pr}" y1="${Y(t)}" y2="${Y(t)}" stroke="#fff" stroke-opacity=".08"/><text x="0" y="${Y(t)+4}" fill="#9DB8A8" font-size="11">${fm(t)}</text>`).join('')}
+ <rect x="${pl}" y="0" width="${w}" height="${h-pb}" fill="url(#pStip)" mask="url(#am)" opacity=".55"/>
+ <path d="${smooth(bp)}" fill="none" stroke="#9DB8A8" stroke-width="1.4" stroke-dasharray="4 4"/>
+ <path d="${line}" fill="none" stroke="#E2F27A" stroke-width="2.2" filter="url(#glow)"/>
+ ${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i===pts.length-1?4.5:2.6}" fill="${i===pts.length-1?'#E2F27A':'#062A1A'}" stroke="#E2F27A" stroke-width="1.5"/>`).join('')}
+ ${d.x.map((m,i)=>`<text x="${X(i)}" y="${h-4}" text-anchor="middle" fill="#9DB8A8" font-size="11">${w<520&&m.length===3?m[0]:m}</text>`).join('')}
+ <line id="vr" y1="${pt}" y2="${h-pb}" stroke="#E2F27A" stroke-opacity=".35" opacity="0"/>`;
+ const ch=(d.v.at(-1)/d.v[0]-1)*100;
+ $('#rng').textContent=` · ${ch>=0?'+':'−'}${Math.abs(ch).toFixed(1)}% over ${cur}`;
+ svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),x=e.clientX-r.left;let i=0,m=1e9;pts.forEach((p,j)=>{const k=Math.abs(p[0]-x);if(k<m){m=k;i=j}});
+  const vr=svg.querySelector('#vr');vr.setAttribute('x1',pts[i][0]);vr.setAttribute('x2',pts[i][0]);vr.setAttribute('opacity',1);
+  tip.style.left=Math.min(Math.max(pts[i][0],60),w-60)+'px';tip.textContent=`${d.x[i]} · $${Math.round(d.v[i]*1e6).toLocaleString('en-US')}`;tip.style.opacity=1};
+ svg.onpointerleave=()=>{tip.style.opacity=0;const vr=svg.querySelector('#vr');if(vr)vr.setAttribute('opacity',0)};
+}
+const roN=new ResizeObserver(draw);roN.observe(svg);
+
+/* gauge */
+{const p=.87,a=Math.PI*(1-p),x=120+96*Math.cos(a),y=124-96*Math.sin(a),dd=`M24 124A96 96 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}`;
+ $('#arc').setAttribute('d',dd);$('#arc2').setAttribute('d',dd);}
+
+/* donut */
+const AL=[['US equities',48,'pForest','#003D26'],['Bonds',22,'pMint','#D4FEC4'],['International',18,'pHatch','#E2F27A'],['Alternatives',7,'pStone','#D9D6CF'],['Cash',5,'pInk','#141413']];
+{let s=0,o='';const r=50,C=2*Math.PI*r;
+ AL.forEach(([n,v,p])=>{o+=`<circle cx="66" cy="66" r="${r}" fill="none" stroke="url(#${p})" stroke-width="24" stroke-dasharray="${C*v/100-1.5} ${C}" stroke-dashoffset="${-C*s/100}" transform="rotate(-90 66 66)"><title>${n} ${v}%</title></circle>`;s+=v});
+ $('#don').innerHTML=o+`<text x="66" y="66" text-anchor="middle" style="font:400 18px var(--serif);fill:var(--ink)">$4.83M</text><text x="66" y="82" text-anchor="middle" style="font:11px var(--sans);fill:var(--mut)">total</text>`;
+ $('#keys').innerHTML=AL.map(([n,v,p,c])=>`<div><i style="background:${p==='pHatch'?'repeating-linear-gradient(45deg,#E2F27A 0 3px,#B9C957 3px 4.5px)':p==='pMint'?'radial-gradient(#00402888 .9px,#D4FEC4 1px) 0 0/4px 4px':p==='pInk'?'radial-gradient(#FAFAF988 .8px,#141413 1px) 0 0/4px 4px':c}"></i>${n}<b>${v}%</b></div>`).join('');}
+
+/* goals */
+const G=[['Education fund · 2 kids',64,'$412k of $640k'],['Lake house down payment',100,'Funded in October'],['Sabbatical 2028',41,'$74k of $180k']];
+$('#goals').innerHTML=G.map(([n,p,s])=>`<div class="goal"><div class="t"><b>${n}</b><span>${p}%</span></div><div class="sq${p===100?' done':''}">${Array.from({length:20},(_,i)=>`<i class="${i<Math.round(p/5)?'on':''}"></i>`).join('')}</div><span class="mut" style="font-size:12px">${s}</span></div>`).join('');
+
+/* accounts */
+const A=[['Joint brokerage','Individual · Taxable',1920300,2.8],['Trust account','Revocable living trust',1384780,3.1],['401(k)','Employer plan',1108450,-0.4],['Roth IRA','Tax-free',412880,1.9]];
+$('#acc').innerHTML=A.map(([n,s,b,c])=>`<tr><td>${n}<small>${s}</small></td><td>$${b.toLocaleString('en-US')}</td><td class="${c<0?'l':'g'}">${c<0?'▼ −':'▲ +'}${Math.abs(c).toFixed(1)}%</td></tr>`).join('');
+
+/* to-dos */
+const T=[['Year-end Roth contribution','Dec 31'],['Review 2027 tax plan','Jan 8'],['Annual plan meeting with Maya','Jan 22']];
+$('#todo').innerHTML=T.map(([t,d],i)=>`<li><input type="checkbox" class="chk" id="t${i}" aria-label="${t}"><span>${t}</span><span class="amt mut">${d}</span></li>`).join('');
+$('#todo').addEventListener('change',e=>e.target.closest('li').classList.toggle('done',e.target.checked));
+
+/* activity */
+const AC=[['Dividend · Joint brokerage','+$2,140','g','var(--mint)','$'],['Rebalance completed','Done','mut','var(--citron)','✓'],['Roth IRA contribution','+$7,000','g','var(--soft)','+']];
+$('#act').innerHTML=AC.map(([t,a,c,bg,s])=>`<li><span class="dot" style="background:${bg};color:#141413">${s}</span><span>${t}</span><span class="amt ${c}">${a}</span></li>`).join('');
+
+/* cash flow */
+const CF=[18,22,15,24,19,26,21,17,23,28,20,31];
+const cf=$('#cf');
+function drawCF(){const w=cf.clientWidth,h=170,pb=20,pt=18,max=35,bw=(w/12)*.62;
+ cf.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ cf.innerHTML=CF.map((v,i)=>{const x=(i+.5)*w/12-bw/2,bh=v/max*(h-pt-pb),y=h-pb-bh,last=i===11;
+  return`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="3" fill="${last?'url(#pHatch)':'url(#pStone)'}"><title>${M[i]}: $${v}k</title></rect>${last?`<text x="${x+bw/2}" y="${y-6}" text-anchor="middle" style="font:500 11px var(--sans);fill:var(--ink)">$${v}k</text>`:''}<text x="${x+bw/2}" y="${h-4}" text-anchor="middle" style="font:11px var(--sans);fill:var(--mut)">${M[i].slice(0,w<420?1:3)}</text>`}).join('');}
+const roC=new ResizeObserver(drawCF);roC.observe(cf);
+}
+</script>
+</body>
+</html>
