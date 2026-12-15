@@ -66,8 +66,9 @@ h1{font:400 clamp(40px,5.4vw,68px)/1.04 var(--serif);letter-spacing:-.02em;margi
 .mh{position:absolute;left:0;right:0;top:var(--gt);text-align:center;font:400 clamp(28px,3.4vw,44px)/1.1 var(--serif);letter-spacing:-.01em;margin:0;opacity:0;padding:0 24px}
 .slots{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--gt) + 100px);width:min(1192px,calc(100% - 48px));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;visibility:hidden}
 .slots i{height:var(--sh)}
-.pn{position:absolute;left:0;top:0;transform-origin:50% 50%;opacity:0;border-radius:4px;overflow:hidden;pointer-events:none;will-change:transform,width,height;backface-visibility:hidden}
+.pn{position:absolute;left:0;top:0;transform-origin:0 0;opacity:0;border-radius:4px;overflow:hidden;pointer-events:none;will-change:transform,width,height;backface-visibility:hidden}
 .pn.live{pointer-events:auto}
+.p0{z-index:3}.p1{z-index:2}.p2{z-index:1}.orb{z-index:4}
 .pn.live:hover{filter:brightness(1.08)}
 .pn::before{content:"";position:absolute;inset:0;z-index:0;opacity:calc(var(--t,0) * .78);pointer-events:none}
 .p1::before{background:linear-gradient(180deg,#062A1A 0%,rgba(6,42,26,.7) 55%,rgba(6,42,26,.15) 100%)}
@@ -198,7 +199,10 @@ const root=document.documentElement,pin=document.getElementById('pin'),vid=docum
 const hero=document.querySelector('.hero'),art=document.querySelector('.art'),mh=document.getElementById('mh'),slots=[...document.querySelectorAll('#slots i')];
 const mzf=document.getElementById('mzf'),pns=[...document.querySelectorAll('.pn')],orbs=[...document.querySelectorAll('.orb')];
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const L=[{cx:.502,cy:.351,w:.850,r:.175},{cx:.502,cy:.572,w:.838,r:.195},{cx:.502,cy:.797,w:.839,r:.203}];
+// layer corners in the video's last frame (normalized): top, right, bottom, left vertex
+const Q=[[[960,340],[1778,480],[960,626],[140,480]],[[960,600],[1776,768],[966,942],[145,770]],[[960,868],[1770,1066],[960,1262],[150,1066]]].map(q=>q.map(([x,y])=>[x/1920,y/1372]));
+function homo(w,h,P){const[[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=P;const dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3;const den=dx1*dy2-dx2*dy1;const g=(dx3*dy2-dx2*dy3)/den,k=(dx1*dy3-dx3*dy1)/den;
+ const a=x1-x0+g*x1,b=x3-x0+k*x3,d=y1-y0+g*y1,e=y3-y0+k*y3;return `matrix3d(${a/w},${d/w},0,${g/w},${b/h},${e/h},0,${k/h},0,0,1,0,${x0},${y0},0,1)`}
 const ORB={cx:.499,cy:.176,d:.03};
 const cl=(x,a=0,b=1)=>Math.min(Math.max(x,a),b),lr=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2;
 let target=0,cur=0,ready=false,morph=false,VID_END=1;
@@ -212,14 +216,12 @@ function render(p){
  const sw=cl((p-.40)/.06);                 // swap: video -> DOM layers
  art.style.opacity=1-cl((p-.46)/.08);
  pns.forEach((el,i)=>{
-  const l=L[i],W=l.w*A.width,Hd=W*l.r,a=W/Math.SQRT2,th=Math.acos(Hd/W)*180/Math.PI;
-  const sx=A.left-H.left+l.cx*A.width,sy=A.top-H.top+l.cy*A.height;
-  const S=slots[i].getBoundingClientRect(),ex=S.left-H.left+S.width/2,ey=S.top-H.top+S.height/2;
+  const S=slots[i].getBoundingClientRect(),w=S.width,h=S.height,ox=S.left-H.left,oy=S.top-H.top;
   const t=ease(cl((p-.47-i*.035)/.26));
-  const w=lr(a,S.width,t),h=lr(a,S.height,t),x=lr(sx,ex,t),y=lr(sy,ey,t);
+  const R=[[ox,oy],[ox+w,oy],[ox+w,oy+h],[ox,oy+h]];
+  const P=Q[i].map(([u,v],k)=>[lr(A.left-H.left+u*A.width,R[k][0],t),lr(A.top-H.top+v*A.height,R[k][1],t)]);
   el.style.width=w+'px';el.style.height=h+'px';el.style.opacity=sw;
-  el.style.borderRadius=lr(2,16,t)+'px';
-  el.style.transform=`translate(${x-w/2}px,${y-h/2}px) rotateX(${lr(th,0,t)}deg) rotateZ(${lr(45,0,t)}deg)`;
+  el.style.borderRadius=lr(2,16,t)+'px';el.style.transform=homo(w,h,P);
   const c=el.firstElementChild;c.style.width=S.width+'px';c.style.height=S.height+'px';c.style.opacity=cl((p-.70-i*.02)/.08);
   el.classList.toggle('live',t>.98);el.style.setProperty('--t',t);
  });
