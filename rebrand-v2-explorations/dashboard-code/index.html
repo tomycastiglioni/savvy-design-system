@@ -126,6 +126,9 @@ td small{display:block;color:var(--mut);font-size:12px}
 <pattern id="pStip" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="#E2F27A"/><circle cx="3" cy="3" r=".5" fill="#E2F27A" opacity=".6"/></pattern>
 <linearGradient id="fadeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <linearGradient id="arcG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E2F27A"/><stop offset=".55" stop-color="#7FB36A"/><stop offset="1" stop-color="#003D26"/></linearGradient>
+<filter id="dith" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="na"/><feComposite in="SourceGraphic" in2="na" operator="arithmetic" k2="1" k3="-2" k4="1"/><feComponentTransfer><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer><feComposite in="SourceGraphic" operator="in" result="m"/><feFlood flood-color="#E2F27A"/><feComposite in2="m" operator="in"/></filter>
+<linearGradient id="dithG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".55" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="softG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2F27A" stop-opacity=".22"/><stop offset="1" stop-color="#E2F27A" stop-opacity="0"/></linearGradient>
 <filter id="glow" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
 </svg>
@@ -254,10 +257,10 @@ function draw(){
  const line=smooth(pts),area=line+`L${X(d.v.length-1)},${h-pb}L${pl},${h-pb}Z`;
  const ticks=[0,1,2,3].map(i=>lo+(hi-lo)*i/3);
  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
- svg.innerHTML=`<mask id="am"><path d="${area}" fill="url(#fadeG)"/></mask>
+ svg.innerHTML=`
  ${ticks.map(t=>`<line x1="${pl}" x2="${w-pr}" y1="${Y(t)}" y2="${Y(t)}" stroke="#fff" stroke-opacity=".08"/><text x="0" y="${Y(t)+4}" fill="#9DB8A8" font-size="11">${fm(t)}</text>`).join('')}
- <rect x="${pl}" y="0" width="${w}" height="${h-pb}" fill="url(#pStip)" mask="url(#am)" opacity=".55"/>
- <path d="${smooth(bp)}" fill="none" stroke="#9DB8A8" stroke-width="1.4" stroke-dasharray="4 4"/>
+ <path d="${area}" fill="url(#softG)"/><path d="${area}" fill="url(#dithG)" filter="url(#dith)" opacity=".75"/>
+ <path d="${smooth(bp)}" fill="none" stroke="#D3E3D8" stroke-width="1.4" stroke-dasharray="4 4"/>
  <path d="${line}" fill="none" stroke="#E2F27A" stroke-width="2.2" filter="url(#glow)"/>
  ${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i===pts.length-1?4.5:2.6}" fill="${i===pts.length-1?'#E2F27A':'#062A1A'}" stroke="#E2F27A" stroke-width="1.5"/>`).join('')}
  ${d.x.map((m,i)=>`<text x="${X(i)}" y="${h-4}" text-anchor="middle" fill="#9DB8A8" font-size="11">${w<520&&m.length===3?m[0]:m}</text>`).join('')}
