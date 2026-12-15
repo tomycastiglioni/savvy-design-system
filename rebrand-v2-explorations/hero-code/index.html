@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Savvy homepage hero v2</title>
-<meta name="claude:search" content="A homepage hero for a fiduciary wealth management firm, coded in HTML. A deep forest green page with a top navigation bar, a centered serif headline with two buttons, and a large illustration of translucent stacked grid layers with a glowing citron orb rising out of the haze. Similar to a premium fintech or private wealth landing page.">
+<meta name="claude:search" content="A homepage hero for an AI company serving wealth management firms, coded in HTML. A deep forest green page with a top navigation bar with an Enterprises, Advisors and Clients toggle, a centered serif headline with a citron button, three audience path cards below, and a large illustration of translucent stacked grid layers with a glowing citron orb rising out of the haze. Similar to a premium fintech or private wealth landing page.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,12 +19,18 @@ a{color:inherit;text-decoration:none}
 .hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,var(--top) 0%,#022918 40%,var(--mid) 70%,var(--bot) 100%)}
 .hero::after{content:"";position:absolute;inset:0;background:var(--noise);opacity:.07;mix-blend-mode:screen;pointer-events:none;z-index:3}
 /* nav */
-.nav{position:relative;z-index:4;display:flex;align-items:center;gap:32px;max-width:1240px;margin:0 auto;padding:20px 24px}
+.nav{position:relative;z-index:4;display:flex;align-items:center;gap:24px;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:20px 24px}
 .logo{display:block;flex:none}.logo img{display:block;width:84px;height:auto;filter:invert(1);opacity:.95}
-.links{display:flex;gap:28px;font-size:14px;color:var(--sub);margin-right:auto}
-.links a:hover,.login:hover{color:var(--paper)}
-.right{display:flex;gap:12px;align-items:center}
-.login{font-size:14px;color:var(--sub);padding:10px 6px}
+.seg{display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(244,243,238,.08);border:1px solid rgba(244,243,238,.1)}
+.seg button{border:0;background:none;color:var(--sub);font:500 14px var(--sans);padding:0 16px;min-height:36px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.seg button:hover{color:var(--paper)}
+.seg button[aria-checked=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.links{display:flex;gap:4px;font-size:14px;color:var(--sub);margin-left:auto}
+.links a{padding:10px 12px;border-radius:999px}
+.links a:hover{color:var(--paper)}
+.cta{background:var(--paper);color:var(--ink)}
+.cta:hover{background:#fff}
+.right{display:flex;gap:8px;align-items:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font-size:15px;font-weight:500;transition:background .2s,transform .2s}
 .btn.sm{min-height:38px;padding:0 16px;font-size:14px}
 .pri{background:var(--citron);color:var(--ink)}
@@ -48,10 +54,21 @@ h1{font:400 clamp(40px,5.4vw,68px)/1.04 var(--serif);letter-spacing:-.02em;margi
 .note{position:absolute;z-index:4;bottom:12px;left:0;right:0;text-align:center;font-size:12px;color:rgba(191,211,198,.6);margin:0}
 .copy>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.copy p{animation-delay:.08s}.ctas{animation-delay:.16s}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
-@media(max-width:860px){.links,.login{display:none}.menu{display:inline-grid;place-items:center}.right{margin-left:auto}
- .nav.open .links{display:flex;flex-direction:column;gap:4px;position:absolute;top:76px;left:16px;right:16px;background:#062A1A;border:1px solid rgba(244,243,238,.12);border-radius:16px;padding:8px;font-size:16px}
- .nav.open .links a{padding:12px}}
-@media(max-width:560px){.right .pri{display:none}.copy p{font-size:16px}.art{width:160%;margin-left:-30%;margin-top:-90px}}
+.paths{background:var(--bot);padding:72px 24px 88px;max-width:1240px;margin:0 auto}
+.paths h2{font:400 clamp(28px,3.4vw,40px)/1.1 var(--serif);text-align:center;margin:0 0 32px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.path{position:relative;display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:16px;border:1px solid rgba(244,243,238,.12);background:rgba(244,243,238,.03);min-height:180px;transition:background .2s,border-color .2s}
+.path:hover{background:rgba(226,242,122,.06);border-color:rgba(226,242,122,.35)}
+.who{font-size:13px;color:#8FAE9B}
+.want{font:400 22px/1.25 var(--serif);max-width:20ch}
+.arr{margin-top:auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--citron);color:var(--ink)}
+.note2{text-align:center;font-size:12px;color:rgba(191,211,198,.55);margin:28px 0 0}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.path{min-height:0}}
+@media(max-width:980px){.links{display:none}.menu{display:inline-grid;place-items:center}.right{margin-left:auto}
+ .nav.open .links{display:flex;flex-direction:column;gap:2px;position:absolute;top:72px;right:16px;width:220px;margin:0;background:#062A1A;border:1px solid rgba(244,243,238,.12);border-radius:16px;padding:8px;font-size:16px;z-index:10}
+ .nav.open .links a{padding:12px;border-radius:10px}}
+@media(max-width:640px){.seg{order:3;width:100%;justify-content:space-between}.seg button{flex:1;padding:0 8px}.nav.open .links{top:68px}}
+@media(max-width:560px){.cta{display:none}h1{font-size:36px}.copy p{font-size:16px}.art{width:160%;margin-left:-30%;margin-top:-90px}}
 @media(prefers-reduced-motion:reduce){.glow,.copy>*{animation:none}}
 </style>
 </head>
@@ -59,26 +76,28 @@ h1{font:400 clamp(40px,5.4vw,68px)/1.04 var(--serif);letter-spacing:-.02em;margi
 <section class="hero">
   <nav class="nav" id="nav" aria-label="Main">
     <a href="#" class="logo"><img src="wordmark.png" alt="Savvy" width="1248" height="416"></a>
+    <div class="seg" role="radiogroup" aria-label="I'm here as" id="seg">
+      <button type="button" role="radio" aria-checked="false">Enterprises</button>
+      <button type="button" role="radio" aria-checked="true">Advisors</button>
+      <button type="button" role="radio" aria-checked="false">Clients</button>
+    </div>
     <div class="links" id="links">
-      <a href="#">Wealth management</a>
-      <a href="#">Planning</a>
-      <a href="#">Our advisors</a>
-      <a href="#">Insights</a>
+      <a href="#">Resources</a>
+      <a href="#">Security</a>
       <a href="#">About</a>
+      <a href="#" class="login">Log in</a>
     </div>
     <div class="right">
-      <a href="#" class="login">Log in</a>
-      <a href="#" class="btn sm pri">Get started</a>
+      <a href="#" class="btn sm cta">Talk to our team</a>
       <button class="menu" type="button" id="menu" aria-expanded="false" aria-controls="links" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
     </div>
   </nav>
 
   <div class="copy">
-    <h1>A clear plan for everything you've built.</h1>
-    <p>Work one-on-one with a fiduciary advisor and a living financial plan, so every decision has a place to land.</p>
+    <h1>The infrastructure behind great financial advice</h1>
+    <p>AI for exceptional wealth management firms</p>
     <div class="ctas">
-      <a href="#" class="btn pri">Find your advisor</a>
-      <a href="#" class="btn ghost">See how it works</a>
+      <a href="#paths" class="btn pri">Get started <span aria-hidden="true">→</span></a>
     </div>
   </div>
 
@@ -86,12 +105,25 @@ h1{font:400 clamp(40px,5.4vw,68px)/1.04 var(--serif);letter-spacing:-.02em;margi
     <img src="hero.webp" alt="" width="2000" height="1430">
     <span class="glow"></span>
   </div>
-  <p class="note">Design exploration. Copy is placeholder for review.</p>
+  </section>
+
+<section class="paths" id="paths">
+  <h2>What brings you to Savvy?</h2>
+  <div class="grid">
+    <a href="#" class="path"><span class="who">For advisors</span><span class="want">I want independence with support</span><span class="arr" aria-hidden="true">→</span></a>
+    <a href="#" class="path"><span class="who">For enterprises</span><span class="want">I want AI transformation for my firm</span><span class="arr" aria-hidden="true">→</span></a>
+    <a href="#" class="path"><span class="who">For clients</span><span class="want">I want to find a fiduciary financial advisor</span><span class="arr" aria-hidden="true">→</span></a>
+  </div>
+  <p class="note2">Design exploration. "Featured in" logos go between the hero and this section.</p>
 </section>
 <script>
 {
 const nav=document.getElementById('nav'),btn=document.getElementById('menu');
 btn.addEventListener('click',()=>{const o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Close menu':'Open menu')});
+const seg=[...document.querySelectorAll('#seg button')];
+seg.forEach((b,i)=>{b.addEventListener('click',()=>seg.forEach(x=>{x.setAttribute('aria-checked',x===b);x.tabIndex=x===b?0:-1}));
+ b.tabIndex=b.getAttribute('aria-checked')==='true'?0:-1;
+ b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;const n=seg[(i+d+seg.length)%seg.length];n.click();n.focus()})});
 }
 </script>
 </body>
