@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Savvy homepage hero v2</title>
-<meta name="claude:search" content="A homepage hero for an AI company serving wealth management firms, coded in HTML. A deep forest green page with a top navigation bar with an Enterprises, Advisors and Clients toggle, a centered serif headline with a citron button, "Featured in" press logos and three audience path cards below, with the illustration animating as you scroll, and a large illustration of translucent stacked grid layers with a glowing citron orb rising out of the haze. Similar to a premium fintech or private wealth landing page.">
+<meta name="claude:search" content="A homepage hero for an AI company serving wealth management firms, coded in HTML. A deep forest green page with a top navigation bar with an Enterprises, Advisors and Clients toggle, a centered serif headline with a citron button, a "Featured in" press logo marquee and three audience path cards below, with the illustration animating as you scroll, and a large illustration of translucent stacked grid layers with a glowing citron orb rising out of the haze. Similar to a premium fintech or private wealth landing page.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +20,7 @@ a{color:inherit;text-decoration:none}
 .pin{position:relative;height:230vh}
 html.mz-on .pin{height:520vh}
 .hero{position:sticky;top:0;height:100vh;height:100svh;min-height:620px;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,var(--top) 0%,#022918 40%,var(--mid) 70%,var(--bot) 100%)}
-.hero::after{content:"";position:absolute;inset:0;background:var(--noise);opacity:.07;mix-blend-mode:screen;pointer-events:none;z-index:3}
+body::after{content:"";position:fixed;inset:0;background:var(--noise);opacity:.07;mix-blend-mode:screen;pointer-events:none;z-index:20}
 /* nav */
 .nav{position:relative;z-index:4;display:flex;align-items:center;gap:24px;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:20px 24px}
 .logo{display:block;flex:none}.logo img{display:block;width:84px;height:auto;filter:invert(1);opacity:.95}
@@ -58,7 +58,7 @@ h1{font:400 clamp(40px,5.4vw,68px)/1.04 var(--serif);letter-spacing:-.02em;margi
 .art video{opacity:0;transition:opacity .4s}.art video.on{opacity:1}
 .copy{will-change:opacity,transform}
 .anchor{position:absolute;top:78%}
-.mz{position:absolute;inset:0;z-index:3;pointer-events:none;--sh:clamp(260px,40vh,380px);--gt:calc(50% - (var(--sh) + 100px) / 2 + 28px)}
+.mz{position:absolute;inset:0;z-index:3;pointer-events:none;--sh:clamp(260px,40vh,380px);--gt:calc(50% - (var(--sh) + 180px) / 2 + 28px)}
 .mh{position:absolute;left:0;right:0;top:var(--gt);text-align:center;font:400 clamp(28px,3.4vw,44px)/1.1 var(--serif);letter-spacing:-.01em;margin:0;opacity:0;padding:0 24px}
 .slots{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--gt) + 100px);width:min(1192px,calc(100% - 48px));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;visibility:hidden}
 .slots i{height:var(--sh)}
@@ -87,12 +87,16 @@ h1{font:400 clamp(40px,5.4vw,68px)/1.04 var(--serif);letter-spacing:-.02em;margi
 .orb b{font-weight:400;opacity:0}
 html.mz-on .paths{display:none}
 html:not(.mz-on) .mz{display:none}
-.featured{background:var(--bot);padding:56px 24px 72px;max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:24px 48px;flex-wrap:wrap;justify-content:center}
-.fi{margin:0;font-size:13px;color:#8FAE9B}
-.fi sup,.fn sup{font-size:.7em}
-.logos{display:flex;align-items:center;justify-content:center;gap:28px 48px;flex-wrap:wrap}
-.logos img{width:auto;opacity:.72}
-.fn{text-align:center;font-size:12px;color:rgba(191,211,198,.55);margin:36px auto 0;max-width:640px}
+.featured{padding:8px 24px 72px;max-width:1240px;margin:0 auto}
+html.mz-on .featured{display:none}
+.fe{display:flex;align-items:center;gap:32px;width:100%}
+.fi{margin:0;font-size:13px;color:#8FAE9B;white-space:nowrap;flex:none}
+.mq{flex:1;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.track{display:flex;align-items:center;gap:64px;width:max-content;padding-right:64px;animation:mq 28s linear infinite}
+.track img{width:auto;opacity:.72;flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mzf{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--gt) + 100px + var(--sh) + 48px);width:min(1192px,calc(100% - 48px));opacity:0;pointer-events:auto}
+@media(max-width:620px){.fe{flex-direction:column;gap:16px}.mq{width:100%}}
 .note{position:absolute;z-index:4;bottom:12px;left:0;right:0;text-align:center;font-size:12px;color:rgba(191,211,198,.6);margin:0}
 .copy>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.copy p{animation-delay:.08s}.ctas{animation-delay:.16s}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
@@ -112,7 +116,7 @@ html:not(.mz-on) .mz{display:none}
  .nav.open .links a{padding:12px;border-radius:10px}}
 @media(max-width:640px){.seg{order:3;width:100%;justify-content:space-between}.seg button{flex:1;padding:0 8px}.nav.open .links{top:68px}}
 @media(max-width:560px){.cta{display:none}h1{font-size:36px}.copy p{font-size:16px}.art{width:170%}}
-@media(prefers-reduced-motion:reduce){.copy>*{animation:none}.pin{height:auto}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}.copy>*{animation:none}.pin{height:auto}}
 </style>
 </head>
 <body>
@@ -157,21 +161,12 @@ html:not(.mz-on) .mz{display:none}
     <a href="#" class="pn p1"><div class="pc"><span class="who">For enterprises</span><span class="want">I want AI transformation for my firm</span><span class="arr" aria-hidden="true">→</span></div></a>
     <a href="#" class="pn p2"><div class="pc"><span class="who">For clients</span><span class="want">I want to find a fiduciary financial advisor</span><span class="arr" aria-hidden="true">→</span></div></a>
     <span class="orb" id="orb" aria-hidden="true"><b>→</b></span>
+    <div class="mzf" id="mzf"><div class="fe"><p class="fi">Featured in</p><div class="mq"><div class="track"><img src="logos/nyse.svg" alt="NYSE" width="79" height="32" style="height:28px"><img src="logos/business-insider.svg" alt="Business Insider" width="148" height="14" style="height:14px"><img src="logos/investment-news.svg" alt="InvestmentNews" width="159" height="16" style="height:16px"><img src="logos/wsj.svg" alt="The Wall Street Journal" width="56" height="33" style="height:28px"><img src="logos/barrons.svg" alt="Barron's" width="100" height="21" style="height:20px"><img aria-hidden="true" src="logos/nyse.svg" alt="" data-a="NYSE" width="79" height="32" style="height:28px"><img aria-hidden="true" src="logos/business-insider.svg" alt="" data-a="Business Insider" width="148" height="14" style="height:14px"><img aria-hidden="true" src="logos/investment-news.svg" alt="" data-a="InvestmentNews" width="159" height="16" style="height:16px"><img aria-hidden="true" src="logos/wsj.svg" alt="" data-a="The Wall Street Journal" width="56" height="33" style="height:28px"><img aria-hidden="true" src="logos/barrons.svg" alt="" data-a="Barron's" width="100" height="21" style="height:20px"></div></div></div></div>
   </div>
 </section>
 </div>
 
-<section class="featured" aria-label="Featured in">
-  <p class="fi">Featured in<sup>1</sup></p>
-  <div class="logos">
-    <img src="logos/nyse.svg" alt="NYSE" width="79" height="32" style="height:28px">
-    <img src="logos/business-insider.svg" alt="Business Insider" width="148" height="14" style="height:14px">
-    <img src="logos/investment-news.svg" alt="InvestmentNews" width="159" height="16" style="height:16px">
-    <img src="logos/wsj.svg" alt="The Wall Street Journal" width="56" height="33" style="height:28px">
-    <img src="logos/barrons.svg" alt="Barron's" width="100" height="21" style="height:20px">
-  </div>
-  <p class="fn" style="flex-basis:100%"><sup>1</sup>The organizations shown have featured Savvy or its personnel. They do not endorse Savvy, and Savvy did not compensate them for the referenced coverage.</p>
-</section>
+<section class="featured"><div class="fe"><p class="fi">Featured in</p><div class="mq"><div class="track"><img src="logos/nyse.svg" alt="NYSE" width="79" height="32" style="height:28px"><img src="logos/business-insider.svg" alt="Business Insider" width="148" height="14" style="height:14px"><img src="logos/investment-news.svg" alt="InvestmentNews" width="159" height="16" style="height:16px"><img src="logos/wsj.svg" alt="The Wall Street Journal" width="56" height="33" style="height:28px"><img src="logos/barrons.svg" alt="Barron's" width="100" height="21" style="height:20px"><img aria-hidden="true" src="logos/nyse.svg" alt="" data-a="NYSE" width="79" height="32" style="height:28px"><img aria-hidden="true" src="logos/business-insider.svg" alt="" data-a="Business Insider" width="148" height="14" style="height:14px"><img aria-hidden="true" src="logos/investment-news.svg" alt="" data-a="InvestmentNews" width="159" height="16" style="height:16px"><img aria-hidden="true" src="logos/wsj.svg" alt="" data-a="The Wall Street Journal" width="56" height="33" style="height:28px"><img aria-hidden="true" src="logos/barrons.svg" alt="" data-a="Barron's" width="100" height="21" style="height:20px"></div></div></div></section>
 
 <section class="paths" id="paths-static">
   <h2>What brings you to Savvy?</h2>
@@ -192,7 +187,7 @@ seg.forEach((b,i)=>{b.addEventListener('click',()=>seg.forEach(x=>{x.setAttribut
 /* scroll-scrubbed hero video + layers-to-cards morph */
 const root=document.documentElement,pin=document.getElementById('pin'),vid=document.getElementById('vid'),copy=document.querySelector('.copy');
 const hero=document.querySelector('.hero'),art=document.querySelector('.art'),mh=document.getElementById('mh'),slots=[...document.querySelectorAll('#slots i')];
-const pns=[...document.querySelectorAll('.pn')],orb=document.getElementById('orb'),orbB=orb.querySelector('b');
+const mzf=document.getElementById('mzf'),pns=[...document.querySelectorAll('.pn')],orb=document.getElementById('orb'),orbB=orb.querySelector('b');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const L=[{cx:.502,cy:.351,w:.850,r:.175},{cx:.502,cy:.572,w:.838,r:.195},{cx:.502,cy:.797,w:.839,r:.203}];
 const ORB={cx:.499,cy:.176,d:.03};
@@ -224,7 +219,7 @@ function render(p){
  const od=ORB.d*A.width,ox=lr(A.left-H.left+ORB.cx*A.width,S0.left-H.left+28+20,ot),oy=lr(A.top-H.top+ORB.cy*A.height,S0.bottom-H.top-28-20,ot),os=lr(od,40,ot)/40;
  orb.style.opacity=sw;orb.style.transform=`translate(${ox-20}px,${oy-20}px) scale(${os})`;orb.style.borderRadius=lr(50,22.5,ot)+'%';
  orb.style.boxShadow=`0 0 ${lr(30,0,ot)}px ${lr(8,0,ot)}px rgba(226,242,122,.5),inset 0 1px 0 rgba(255,255,255,${.35*ot})`;orbB.style.opacity=cl((ot-.8)/.2);
- mh.style.opacity=cl((p-.66)/.1);mh.style.transform=`translateY(${(1-cl((p-.66)/.1))*16}px)`;
+ mh.style.opacity=cl((p-.66)/.1);mzf.style.opacity=cl((p-.76)/.08);mh.style.transform=`translateY(${(1-cl((p-.66)/.1))*16}px)`;
 }
 function onScroll(){render(prog())}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',setMode);setMode();
