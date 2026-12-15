@@ -12,7 +12,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#F3F2EE,#0F1310);--card:light-dark(#FAFAF9,#171B18);--ink:light-dark(#141413,#ECEAE4);
 --mut:light-dark(#6B6962,#9C9A93);--line:light-dark(#E2E0DB,#2A2F2B);--soft:light-dark(#ECEAE5,#222723);
---forest:#003D26;--deep:#062A1A;--citron:#E2F27A;--mint:#D4FEC4;--stone:#D9D6CF;--loss:light-dark(#B3362A,#F08A7E);--gain:light-dark(#1F6B3F,#9FD9A8);
+--forest:#003D26;--fg2:light-dark(#003D26,#3E8A5D);--deep:#062A1A;--citron:#E2F27A;--mint:#D4FEC4;--stone:#D9D6CF;--loss:light-dark(#B3362A,#F08A7E);--gain:light-dark(#1F6B3F,#9FD9A8);
 --serif:"Libre Caslon Text","Big Caslon",Georgia,serif;--sans:Inter,-apple-system,system-ui,sans-serif;
 --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.4 .9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 --noiseW:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -1.6 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -36,6 +36,7 @@ nav svg{width:16px;height:16px;flex:none}
 .adv small{display:block;color:var(--mut);font-size:12px;line-height:1.3}
 .btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px;font-weight:500;min-height:36px}
 .btn:hover{background:var(--soft)}
+.ico{width:36px;padding:0;display:grid;place-items:center}.ico svg{width:16px;height:16px}.ico .sun{display:none}:root.dk .ico .sun{display:inline}:root.dk .ico .moon{display:none}
 .btn.pri{background:var(--ink);color:var(--card);border-color:var(--ink)}
 main{padding:24px 28px 40px;display:grid;gap:16px;max-width:1280px;width:100%}
 header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
@@ -48,7 +49,7 @@ header p{margin:4px 0 0;color:var(--mut)}
 .ch{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
 .ch span,.mut{color:var(--mut);font-size:13px}
 /* net worth band */
-.nw{background:radial-gradient(120% 140% at 85% 0%,#0B5435 0%,var(--forest) 38%,var(--deep) 100%);color:#F4F3EE;border:0;padding:20px 22px 14px;overflow:hidden;isolation:isolate}
+.nw{box-shadow:0 0 0 1px light-dark(transparent,rgba(226,242,122,.12));background:radial-gradient(120% 140% at 85% 0%,#0B5435 0%,var(--forest) 38%,var(--deep) 100%);color:#F4F3EE;border:0;padding:20px 22px 14px;overflow:hidden;isolation:isolate}
 .nw::before{content:"";position:absolute;inset:0;background:var(--noiseW);opacity:.09;mix-blend-mode:screen;z-index:-1}
 .nw::after{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-220px;border-radius:50%;background:radial-gradient(closest-side,rgba(226,242,122,.18),transparent);z-index:-1}
 .nwtop{display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;align-items:flex-end}
@@ -78,7 +79,7 @@ header p{margin:4px 0 0;color:var(--mut)}
 .donut svg{width:132px;height:132px;flex:none}
 .keys{display:grid;gap:7px;flex:1;font-size:13px}
 .keys div{display:flex;align-items:center;gap:8px}
-.keys i{width:12px;height:12px;border-radius:3px;flex:none;border:1px solid rgba(0,0,0,.08)}
+.keys i{width:12px;height:12px;border-radius:3px;flex:none;box-shadow:0 0 0 1px light-dark(rgba(0,0,0,.08),rgba(255,255,255,.25))}
 .keys b{margin-left:auto;font-weight:500;font-variant-numeric:tabular-nums}
 .goal{display:grid;gap:6px;margin-bottom:14px}
 .goal:last-child{margin-bottom:0}
@@ -86,7 +87,7 @@ header p{margin:4px 0 0;color:var(--mut)}
 .goal .t b{font-weight:500}
 .sq{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}
 .sq i{aspect-ratio:1;border-radius:2px;background:var(--soft)}
-.sq i.on{background:var(--forest) var(--noiseW);background-size:60px;background-blend-mode:soft-light}
+.sq i.on{background:var(--fg2) var(--noiseW);background-size:60px;background-blend-mode:soft-light}
 .sq.done i.on{background:var(--citron)}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th{text-align:left;font-weight:500;color:var(--mut);padding:0 0 8px;font-size:12px}
@@ -146,7 +147,7 @@ td small{display:block;color:var(--mut);font-size:12px}
 <main>
   <header>
     <div><h1>Good morning, Daniel.</h1><p>Here's where your plan stands today.</p></div>
-    <div class="acts"><span class="date" id="today"></span><button class="btn" type="button">Statements</button><button class="btn pri" type="button">Add account</button></div>
+    <div class="acts"><span class="date" id="today"></span><button class="btn ico" type="button" id="theme" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button><button class="btn" type="button">Statements</button><button class="btn pri" type="button">Add account</button></div>
   </header>
 
   <section class="card nw" aria-label="Net worth">
@@ -220,6 +221,13 @@ td small{display:block;color:var(--mut);font-size:12px}
 <script>
 {
 const $=s=>document.querySelector(s), NS='http://www.w3.org/2000/svg';
+const root=document.documentElement,tb=$('#theme');
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const sync=()=>{const d=isDark();root.classList.toggle('dk',d);tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')};
+try{const t=localStorage.getItem('savvy-theme');if(t)root.dataset.theme=t}catch(e){}
+sync();
+tb.addEventListener('click',()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('savvy-theme',root.dataset.theme)}catch(e){}sync()});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sync);
 $('#today').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
 
 const ic={
@@ -299,7 +307,7 @@ $('#todo').innerHTML=T.map(([t,d],i)=>`<li><input type="checkbox" class="chk" id
 $('#todo').addEventListener('change',e=>e.target.closest('li').classList.toggle('done',e.target.checked));
 
 /* activity */
-const AC=[['Dividend · Joint brokerage','+$2,140','g','var(--mint)','$'],['Rebalance completed','Done','mut','var(--citron)','✓'],['Roth IRA contribution','+$7,000','g','var(--soft)','+']];
+const AC=[['Dividend · Joint brokerage','+$2,140','g','var(--mint)','$'],['Rebalance completed','Done','mut','var(--citron)','✓'],['Roth IRA contribution','+$7,000','g','var(--stone)','+']];
 $('#act').innerHTML=AC.map(([t,a,c,bg,s])=>`<li><span class="dot" style="background:${bg};color:#141413">${s}</span><span>${t}</span><span class="amt ${c}">${a}</span></li>`).join('');
 
 /* cash flow */
