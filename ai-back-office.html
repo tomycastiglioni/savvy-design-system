@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savvy AI back office</title>
+<meta name="claude:search" content="A one-page marketing website mockup for Savvy AI, agents that run a wealth management firm's back office. It scrolls from a hero with an agent activity feed through how it works, workflows, an interactive ops console, controls, company stats, a design partner call to action and an FAQ. Cream and black Savvy styling with a light sans and serif headline mix, like a SaaS landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS (Savvy 2026 site redesign) ============ */
+:root{
+  color-scheme:light;
+  --black:#000;--white:#fff;--cream:#F5F2EC;--surface:#FCFBF9;--warm:#B2AAA1;
+  --ecru:#C7BCA1;--gold:#8E7E57;--gold-ink:#6F6242;--teal:#095972;--green:#08261E;--terra:#D16F39;--terra-ink:#A4501F;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --serif:'Big Caslon','Libre Caslon Text','Book Antiqua',Georgia,serif;
+  --line:rgba(0,0,0,.12);
+  --gut:max(5vw,16px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--cream);color:#000;font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+em,i{font-style:normal}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(72px,9vw,128px) var(--gut);position:relative}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:.005em}
+.eyebrow{display:block;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(0,0,0,.55);margin-bottom:18px}
+.dark .eyebrow{color:var(--ecru)}
+h1{font-weight:300;font-size:clamp(42px,5.6vw,74px);line-height:1.03;letter-spacing:-.028em;text-wrap:balance}
+h2{font-weight:300;font-size:clamp(32px,4.2vw,54px);line-height:1.06;letter-spacing:-.022em;text-wrap:balance}
+h3{font-weight:400;font-size:19px;line-height:1.3;letter-spacing:-.01em}
+.lede{font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:rgba(0,0,0,.7);max-width:56ch;letter-spacing:-.005em}
+.dark .lede{color:rgba(255,255,255,.72)}
+.body{color:rgba(0,0,0,.7)}
+.note{font-size:13px;color:rgba(0,0,0,.5)}
+.dark .note{color:rgba(255,255,255,.5)}
+.illus{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:rgba(0,0,0,.55);border:1px dashed rgba(0,0,0,.25);border-radius:999px;padding:4px 12px;margin-bottom:12px}
+
+/* Buttons: 5px radius, not pills */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:14px 26px;border-radius:5px;border:1px solid transparent;font:500 15px/1 var(--sans);letter-spacing:.015em;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-black{background:#000;color:#fff}
+.btn-outline{background:transparent;border-color:currentColor}
+.btn-light{background:linear-gradient(167deg,#fff 17%,#C7BCA1 102%);color:#000}
+.btn-sm{min-height:40px;padding:10px 18px;font-size:14px}
+.btn svg{width:16px;height:16px}
+
+/* Stacked sheets: dark sections get rounded top corners */
+.sheet{border-radius:20px 20px 0 0;margin-top:-20px}
+.dark{background:#000;color:#fff}
+
+/* Ring watermark */
+.rings{position:absolute;pointer-events:none}
+.rings circle{fill:none;stroke:var(--ecru);stroke-width:1}
+
+/* Status pills */
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;line-height:1;padding:7px 11px;border-radius:999px;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.p-done{background:rgba(0,0,0,.06);color:rgba(0,0,0,.72)}
+.p-run{background:rgba(9,89,114,.1);color:var(--teal)}
+.p-wait{background:rgba(209,111,57,.13);color:var(--terra-ink)}
+.p-review{background:rgba(142,126,87,.16);color:var(--gold-ink)}
+
+/* Product UI frame (illustrative) */
+.ui{background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 24px 48px -24px rgba(0,0,0,.25);color:#000;overflow:hidden}
+.ui-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--line)}
+.ui-title{font-size:15px;font-weight:500}
+.ui-sub{font-size:13px;color:rgba(0,0,0,.55)}
+
+/* ============ NAV ============ */
+.nav{position:sticky;top:0;z-index:30;background:rgba(245,242,236,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px var(--gut)}
+.nav-row{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.wordmark{display:block;width:78px;height:auto}
+.dark .wordmark,.on-dark .wordmark{filter:invert(1)}
+.brand-ai{font-size:13px;font-weight:500;letter-spacing:.04em;border:1px solid rgba(0,0,0,.25);border-radius:4px;padding:2px 6px;line-height:1.2}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font-size:14px;text-decoration:none;color:rgba(0,0,0,.7)}
+.nav-links a:hover{color:#000}
+@media (max-width:920px){.nav-links{display:none}}
+
+/* ============ HERO ============ */
+.hero{padding-top:clamp(56px,7vw,104px);padding-bottom:clamp(80px,9vw,128px);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(40px,6vw,88px);align-items:center}
+.hero .lede{margin-top:28px}
+.hero .actions{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero-vis{position:relative}
+.hero-vis .rings{width:640px;height:640px;right:-260px;top:-150px}
+.feed{position:relative}
+.feed-row{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:14px;align-items:center;padding:15px 20px;border-bottom:1px solid rgba(0,0,0,.07)}
+.feed-row:last-child{border-bottom:0}
+.feed-ico{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line)}
+.feed-ico svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.feed-row b{display:block;font-weight:500;font-size:15px}
+.feed-row span.m{display:block;font-size:13px;color:rgba(0,0,0,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed-row.flag{background:rgba(209,111,57,.06)}
+.feed-row.flag .feed-ico{border-color:rgba(209,111,57,.5);color:var(--terra-ink)}
+.progress{height:3px;border-radius:2px;background:rgba(9,89,114,.12);margin-top:8px;overflow:hidden}
+.progress i{display:block;height:100%;width:64%;background:var(--teal)}
+.feed-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 20px;background:var(--surface);font-size:13px;color:rgba(0,0,0,.55)}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-vis .rings{display:none}}
+@media (max-width:480px){.feed-row{grid-template-columns:28px minmax(0,1fr)}.feed-row .pill{grid-column:2;justify-self:start}}
+
+/* ============ HOW IT WORKS ============ */
+.how{background:#fff}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(48px,6vw,80px)}
+.sec-head .lede{justify-self:end}
+.sec-head > :only-child{grid-column:1/-1}
+.sec-head > :only-child h2{max-width:24ch}
+@media (max-width:900px){.sec-head{grid-template-columns:1fr}.sec-head .lede{justify-self:start}}
+
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;position:relative;counter-reset:s}
+.flow::before{content:"";position:absolute;left:22px;right:22px;top:22px;height:1px;background:rgba(0,0,0,.18)}
+.flow li{position:relative;display:flex;flex-direction:column;gap:18px}
+.node{width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid rgba(0,0,0,.25);display:grid;place-items:center;font:400 18px/1 var(--serif);position:relative}
+.flow li.human .node{border-color:var(--terra);background:#FBF1EA;color:var(--terra-ink)}
+.flow li.last .node{background:#000;color:#fff;border-color:#000}
+.flow h3{font-size:17px}
+.flow .chips{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.chip{font-size:13px;border:1px solid var(--line);border-radius:5px;padding:5px 10px;background:var(--surface);color:rgba(0,0,0,.72)}
+.chip.or{border:0;background:none;padding:0 2px;color:rgba(0,0,0,.45)}
+.flow .tag{font-size:13px;color:var(--terra-ink);font-weight:500}
+@media (max-width:1000px){
+  .flow{grid-template-columns:1fr;gap:28px}
+  .flow::before{left:22px;right:auto;top:22px;bottom:22px;width:1px;height:auto}
+  .flow li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:20px;row-gap:10px;align-items:center}
+  .flow li > :not(.node){grid-column:2}
+  .flow .chips{flex-direction:row;flex-wrap:wrap;align-items:center}
+}
+
+.how-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,40px);margin-top:clamp(56px,7vw,96px)}
+.panel{background:var(--cream);border-radius:12px;padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;gap:22px;position:relative;overflow:hidden}
+.panel .rings{width:300px;height:300px;right:-110px;top:-110px;opacity:.9}
+.panel p.body{max-width:54ch;position:relative}
+@media (max-width:900px){.how-split{grid-template-columns:1fr}}
+
+.ask{position:relative}
+.ask .q{padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.ask .q p{font-size:16px}
+.ask .why{font-size:13px;color:rgba(0,0,0,.55)}
+.ask .answer{display:flex;gap:10px;flex-wrap:wrap}
+.ask .field{flex:1 1 180px;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:11px 14px;font-size:16px;min-height:44px}
+
+.compare{display:flex;flex-direction:column;gap:28px;position:relative}
+.bar-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:end}
+.bar-row .lbl{font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:rgba(0,0,0,.55)}
+.bar-row .lbl{align-self:end;padding-bottom:6px}
+.bar-row .num{font:700 clamp(44px,5vw,68px)/1 var(--serif);letter-spacing:.01em}
+.bar-row .track{grid-column:1/-1}
+.bar-row.industry .num{color:rgba(0,0,0,.42)}
+.bar-row.savvy .num{color:var(--gold)}
+.track{position:relative;height:14px;border-radius:3px;background:rgba(0,0,0,.06)}
+.track .fill{position:absolute;top:0;bottom:0;border-radius:3px}
+.industry .fill{left:20%;width:60%;background:linear-gradient(152deg,#C3BDAF 12%,#9D9688 71%)}
+.savvy .fill{left:0;width:6%;background:var(--gold)}
+.bar-row .cap{grid-column:1/-1;font-size:15px;color:rgba(0,0,0,.7);max-width:52ch}
+
+/* ============ WORKFLOWS ============ */
+.wf-uis{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,32px);align-items:start;margin-bottom:clamp(48px,6vw,72px)}
+@media (max-width:900px){.wf-uis{grid-template-columns:1fr}}
+.steps{padding:8px 20px 14px}
+.steps li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid rgba(0,0,0,.06);font-size:15px;align-items:start}
+.steps li:last-child{border-bottom:0}
+.steps li span.d{display:block;font-size:13px;color:rgba(0,0,0,.55)}
+.ck{width:22px;height:22px;border-radius:50%;background:var(--green);display:grid;place-items:center;margin-top:1px}
+.ck svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hold{padding:18px 20px;display:flex;flex-direction:column;gap:16px}
+.hold p{font-size:15px}
+.cmp{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.cmp div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px 14px;font-size:14px;align-items:center}
+.cmp div + div{border-top:1px solid var(--line);background:var(--surface)}
+.cmp b{font-weight:500}
+.cmp span{color:rgba(0,0,0,.55)}
+.hold .acts{display:flex;gap:10px;flex-wrap:wrap}
+
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;border-radius:12px;overflow:hidden}
+.tile{background:var(--surface);padding:clamp(24px,2.6vw,34px);min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;position:relative;overflow:hidden}
+.tile .rings{width:220px;height:220px;right:-70px;top:-70px;opacity:.8}
+.tile h3{font-size:22px;font-weight:400;letter-spacing:-.015em;position:relative}
+.tile p{font-size:15px;color:rgba(0,0,0,.68);position:relative;max-width:36ch}
+.tile.custom{background:var(--green);color:#fff}
+.tile.custom p{color:rgba(255,255,255,.75)}
+.tile.custom .rings circle{stroke:rgba(199,188,161,.35)}
+.tile.next{background:var(--cream);border:1px dashed rgba(0,0,0,.25)}
+.tile.next .soon{display:flex;flex-wrap:wrap;gap:8px;position:relative}
+.tile.next .soon span{font-size:14px;border:1px solid var(--line);background:#fff;border-radius:5px;padding:6px 11px}
+@media (max-width:1000px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.tiles{grid-template-columns:1fr}.tile{min-height:0}}
+
+/* ============ SPEED + OPS CONSOLE (dark sheet) ============ */
+.speed{padding-bottom:clamp(56px,7vw,96px)}
+.speed h2{font-size:clamp(36px,5.4vw,72px);max-width:17ch}
+.speed h2 .serif{color:var(--ecru)}
+.race{margin-top:clamp(40px,5vw,64px);display:flex;flex-direction:column;gap:22px;max-width:1040px}
+.race-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center}
+.race-row .who{font-size:15px;color:rgba(255,255,255,.7)}
+.race-bar{display:flex;align-items:center;gap:14px}
+.days{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.days i{height:18px;border-radius:3px;background:rgba(255,255,255,.18)}
+.secs{width:clamp(6px,1.2%,14px);height:18px;border-radius:3px;background:linear-gradient(167deg,#fff 17%,#C7BCA1 102%);flex:none}
+.race-bar b{font-weight:400;font-size:15px;white-space:nowrap}
+@media (max-width:600px){.race-row{grid-template-columns:1fr;gap:8px}}
+
+.ops{border-top:1px solid rgba(255,255,255,.14);padding-top:clamp(72px,8vw,112px)}
+.ops-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(32px,5vw,72px);align-items:start;margin-top:clamp(40px,5vw,64px)}
+@media (max-width:1000px){.ops-grid{grid-template-columns:1fr}}
+.ctabs{display:flex;flex-direction:column;gap:4px}
+.ctab{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:18px 20px;border-radius:8px;border:1px solid transparent;color:rgba(255,255,255,.6)}
+.ctab:hover{color:#fff;background:rgba(255,255,255,.04)}
+.ctab[aria-selected="true"]{color:#fff;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+.ctab:focus-visible{outline:2px solid var(--ecru);outline-offset:2px}
+.ctab b{display:block;font-weight:400;font-size:20px;letter-spacing:-.01em;margin-bottom:4px}
+.ctab span{font-size:15px;line-height:1.5}
+@media (max-width:1000px){.ctabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.ctabs{grid-template-columns:1fr}}
+
+.console{display:grid;grid-template-columns:168px minmax(0,1fr);min-height:460px}
+.c-side{background:var(--surface);border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:2px}
+.c-side .wm{display:flex;align-items:center;gap:8px;padding:0 8px 18px;color:#000}
+.c-side .wm .wordmark{width:58px;filter:none}
+.c-side button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border-radius:6px;font-size:14px;color:rgba(0,0,0,.65)}
+.c-side button[aria-selected="true"]{background:#fff;color:#000;box-shadow:0 0 0 1px var(--line)}
+.c-side button:focus-visible{outline:2px solid var(--teal)}
+.c-side .n{font-size:12px;background:rgba(209,111,57,.14);color:var(--terra-ink);border-radius:999px;padding:2px 7px}
+.c-main{padding:20px 22px;display:flex;flex-direction:column;gap:16px}
+.c-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.c-top h3{font-size:20px;font-weight:400}
+.search{font-size:14px;color:rgba(0,0,0,.45);border:1px solid var(--line);border-radius:6px;padding:8px 12px;background:var(--surface);min-width:180px;display:flex;gap:8px;align-items:center}
+.search svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:rgba(0,0,0,.65)}
+.filters span.on{background:#000;color:#fff;border-color:#000}
+.rows{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.r{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:12px;padding:12px 14px;align-items:center;font-size:14px;border-top:1px solid rgba(0,0,0,.07)}
+.r:first-child{border-top:0}
+.r.h{font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:rgba(0,0,0,.5);background:var(--surface)}
+.r .s{color:rgba(0,0,0,.55)}
+.agents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.agent{border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.agent .top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.agent b{font-weight:500;font-size:15px}
+.agent dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+.agent dt{font-size:12px;color:rgba(0,0,0,.5)}
+.agent dd{margin:0;font:700 26px/1.1 var(--serif)}
+.esc{border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center}
+.esc + .esc{margin-top:10px}
+.esc b{font-weight:500;font-size:15px;display:block}
+.esc p{font-size:14px;color:rgba(0,0,0,.62);margin-top:2px}
+.esc .rec{grid-column:1/-1;font-size:14px;background:var(--surface);border-radius:6px;padding:10px 12px}
+.esc .rec strong{font-weight:500;color:var(--gold-ink)}
+@media (max-width:640px){
+  .console{grid-template-columns:1fr}
+  .c-side{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line)}
+  .c-side .wm{width:100%;padding-bottom:8px}
+  .agents{grid-template-columns:1fr}
+  .r{grid-template-columns:minmax(0,1fr) auto}
+  .r .hh{display:none}
+}
+
+/* ============ CONTROLS ============ */
+.ctl-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(40px,6vw,96px);align-items:start}
+.ctl-grid .head{position:sticky;top:110px}
+@media (max-width:900px){.ctl-grid{grid-template-columns:1fr}.ctl-grid .head{position:static}}
+.ctl li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:20px;padding:28px 0;border-top:1px solid var(--line)}
+.ctl li:last-child{border-bottom:1px solid var(--line)}
+.ctl .ic{width:48px;height:48px;border-radius:50%;border:1px solid rgba(142,126,87,.45);display:grid;place-items:center;color:var(--gold)}
+.ctl .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ctl h3{font-size:22px;font-weight:400;letter-spacing:-.015em;margin-bottom:6px}
+.ctl p{color:rgba(0,0,0,.7);max-width:56ch}
+
+/* ============ BUILT BY ============ */
+.built{background:#fff}
+.built-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,6vw,96px);align-items:center}
+@media (max-width:900px){.built-grid{grid-template-columns:1fr}}
+.photo{border-radius:12px;overflow:hidden;aspect-ratio:4/5;background:var(--warm)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px;margin:clamp(40px,5vw,56px) 0}
+.stat{display:flex;flex-direction:column;gap:12px;border-top:1px solid rgba(0,0,0,.2);padding-top:18px}
+.stat b{font:700 clamp(48px,5.6vw,80px)/1 var(--serif);color:var(--gold);letter-spacing:.01em}
+.stat span{font-size:15px;color:rgba(0,0,0,.7);max-width:24ch}
+@media (max-width:420px){.stats{grid-template-columns:1fr}}
+
+/* ============ DESIGN PARTNER ============ */
+.partner{background:radial-gradient(120% 100% at 30% 10%,#123d31 0%,var(--green) 45%,#04120d 100%);color:#fff;overflow:hidden}
+.partner .rings{width:820px;height:820px;right:-300px;top:50%;transform:translateY(-50%)}
+.partner .rings circle{stroke:rgba(199,188,161,.28)}
+.partner h2{font-size:clamp(36px,5vw,64px);max-width:16ch;position:relative}
+.partner h2 .serif{color:var(--ecru)}
+.partner .lede{margin-top:28px;position:relative}
+.partner .actions{margin-top:40px;position:relative}
+
+/* ============ FAQ ============ */
+.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(40px,6vw,96px)}
+@media (max-width:900px){.faq-grid{grid-template-columns:1fr}}
+details{border-top:1px solid var(--line);padding:24px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;align-items:center;font-size:21px;font-weight:400;letter-spacing:-.012em;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:12px;height:12px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
+details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+details p{margin-top:12px;color:rgba(0,0,0,.7);max-width:62ch}
+
+/* ============ FOOTER ============ */
+footer{padding:clamp(56px,7vw,88px) var(--gut) 40px}
+.foot-row{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start}
+footer .wordmark{width:96px}
+.foot-links{display:flex;gap:24px 32px;flex-wrap:wrap}
+.foot-links a{text-decoration:none;font-size:15px;color:rgba(255,255,255,.7)}
+.foot-links a:hover{color:#fff}
+.foot-base{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-row">
+    <a class="brand" href="#top" aria-label="Savvy AI home"><img class="wordmark" src="assets/logos/wordmark-black.png" alt="Savvy"><span class="brand-ai">AI</span></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#workflows">Workflows</a>
+      <a href="#console">Ops console</a>
+      <a href="#controls">Controls</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-black btn-sm" href="#partner">Talk to our team</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="band hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Savvy AI</span>
+      <h1>AI agents that run your <span class="serif">back office</span></h1>
+      <p class="lede">Savvy’s agents complete back-office work end to end, inside your custodians, CRM, and task tools. Your team supervises the system and handles the exceptions.</p>
+      <div class="actions"><a class="btn btn-gold" href="#partner">Talk to our team</a></div>
+    </div>
+
+    <div class="hero-vis">
+      <svg class="rings" viewBox="0 0 640 640" aria-hidden="true"><circle cx="320" cy="320" r="318"/><circle cx="320" cy="320" r="250"/><circle cx="410" cy="300" r="190"/></svg>
+      <div class="ui feed" role="img" aria-label="Illustrative agent activity feed showing five back-office tasks and their status">
+        <div class="ui-head">
+          <div><div class="ui-title">Agent activity</div><div class="ui-sub">Today, across 4 agents</div></div>
+          <span class="pill p-wait">1 waiting on your team</span>
+        </div>
+        <div class="feed-row">
+          <span class="feed-ico"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+          <div><b>Account opening</b><span class="m">Joint brokerage · application filed</span></div>
+          <span class="pill p-done">Done · 26s</span>
+        </div>
+        <div class="feed-row">
+          <span class="feed-ico"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span>
+          <div><b>Bank link</b><span class="m">Checking ••4821 verified for funding</span></div>
+          <span class="pill p-done">Done · 12s</span>
+        </div>
+        <div class="feed-row flag">
+          <span class="feed-ico"><svg viewBox="0 0 16 16"><path d="M6 4v8M10 4v8"/></svg></span>
+          <div><b>Money movement</b><span class="m">$25,000 distribution · possible duplicate</span></div>
+          <span class="pill p-wait">Waiting on your team</span>
+        </div>
+        <div class="feed-row">
+          <span class="feed-ico"><svg viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.8-2.2 2.5-3.3 4.5-3.3s3.7 1.1 4.5 3.3"/></svg></span>
+          <div><b>Beneficiary update</b><span class="m">Traditional IRA · routed for review</span></div>
+          <span class="pill p-review">Ready for review</span>
+        </div>
+        <div class="feed-row">
+          <span class="feed-ico"><svg viewBox="0 0 16 16"><path d="M8 2.5v3M8 10.5v3M2.5 8h3M10.5 8h3"/></svg></span>
+          <div><b>Account opening</b><span class="m">Roth IRA · building the envelope</span><div class="progress"><i></i></div></div>
+          <span class="pill p-run">In progress</span>
+        </div>
+        <div class="feed-foot"><span>Illustrative example · sample data</span><span>Updated just now</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="band how" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">How it works</span><h2>Paperwork that comes back <span class="serif">right the first time</span></h2></div>
+    </div>
+
+    <ol class="flow" aria-label="How a task moves through Savvy">
+      <li><span class="node">1</span><h3>A task lands in your CRM</h3></li>
+      <li><span class="node">2</span><h3>The agent checks whether it has everything it needs</h3></li>
+      <li><span class="node">3</span><h3>It picks the path</h3><div class="chips"><span class="chip">The custodian’s own system</span><span class="chip or">or</span><span class="chip">DocuSign</span></div></li>
+      <li><span class="node">4</span><h3>It builds and files the paperwork</h3></li>
+      <li class="human"><span class="node">5</span><h3>Anything missing or unclear goes to a person</h3><span class="tag">Your team</span></li>
+      <li class="last"><span class="node">6</span><h3>Status updates in your CRM</h3></li>
+    </ol>
+
+    <div class="how-split">
+      <div class="panel">
+        <svg class="rings" viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="148"/><circle cx="150" cy="150" r="104"/><circle cx="150" cy="150" r="60"/></svg>
+        <span class="eyebrow" style="margin:0;position:relative">Example</span>
+        <p class="body">An advisor asks to add options trading to a client’s account. The agent knows the custodian needs the client’s years of trading experience. It checks your records, finds nothing, and asks your team for that 1 answer. Then it completes the request and updates the task.</p>
+        <div class="ui ask" role="img" aria-label="Illustrative task card asking the operations team one question">
+          <div class="ui-head">
+            <div><div class="ui-title">Add options trading</div><div class="ui-sub">Rivera joint account</div></div>
+            <span class="pill p-wait">1 question</span>
+          </div>
+          <div class="q">
+            <p>How many years of options trading experience does the client have?</p>
+            <span class="why">The custodian requires this to approve options. Not found in the CRM or past paperwork.</span>
+            <div class="answer"><span class="field">6 years</span><span class="btn btn-black btn-sm">Send to agent</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <span class="eyebrow" style="margin:0">Comparison</span>
+        <div class="compare">
+          <div class="bar-row industry">
+            <span class="lbl">Industry</span>
+            <span class="num">10–40%</span>
+            <div class="track"><span class="fill"></span></div>
+            <p class="cap">of custodian paperwork submissions come back Not In Good Order (NIGO) across the industry</p>
+          </div>
+          <div class="bar-row savvy">
+            <span class="lbl">With Savvy</span>
+            <span class="num">3%</span>
+            <div class="track"><span class="fill"></span></div>
+            <p class="cap">Savvy checks every request against the custodian’s rules first, then files through the custodian’s own workflow.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKFLOWS -->
+<section class="band" id="workflows">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Workflows</span><h2>Agents finish jobs end to end, and come back when something <span class="serif">needs your input</span></h2></div>
+    </div>
+
+    <div class="wf-uis">
+      <div>
+        <span class="illus">Illustrative only · replace with actual product UI</span>
+        <div class="ui">
+          <div class="ui-head">
+            <div><div class="ui-title">Account opening</div><div class="ui-sub">Alvarez household · joint brokerage</div></div>
+            <span class="pill p-done">Done · 26s</span>
+          </div>
+          <ol class="steps">
+            <li><span class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.3l2.3 2.3 4.7-5"/></svg></span><div>Found the client<span class="d">Matched one household in the CRM</span></div></li>
+            <li><span class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.3l2.3 2.3 4.7-5"/></svg></span><div>Determined the registration<span class="d">Joint tenants with rights of survivorship</span></div></li>
+            <li><span class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.3l2.3 2.3 4.7-5"/></svg></span><div>Checked custodian requirements<span class="d">All required fields present</span></div></li>
+            <li><span class="ck"><svg viewBox="0 0 12 12"><path d="M2.5 6.3l2.3 2.3 4.7-5"/></svg></span><div>Built the pre-filled envelope<span class="d">Sent to the clients for signature</span></div></li>
+          </ol>
+        </div>
+      </div>
+      <div>
+        <span class="illus">Illustrative only · replace with actual product UI</span>
+        <div class="ui">
+          <div class="ui-head">
+            <div><div class="ui-title">Money movement</div><div class="ui-sub">Chen household · distribution</div></div>
+            <span class="pill p-wait">Stopped</span>
+          </div>
+          <div class="hold">
+            <p>Possible duplicate. This request matches a transfer that went out 2 days ago.</p>
+            <div class="cmp">
+              <div><b>$25,000 to checking ••4821</b><span>Today</span></div>
+              <div><b>$25,000 to checking ••4821</b><span>Sent Dec 14</span></div>
+            </div>
+            <div class="acts"><span class="btn btn-black btn-sm">Release transfer</span><span class="btn btn-outline btn-sm">Cancel</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tiles">
+      <div class="tile">
+        <svg class="rings" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="108"/><circle cx="110" cy="110" r="72"/><circle cx="110" cy="110" r="36"/></svg>
+        <h3>Account opening</h3><p>Finds the client, determines the registration, checks custodian requirements, and builds the pre-filled application or envelope.</p>
+      </div>
+      <div class="tile">
+        <svg class="rings" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="108"/><circle cx="110" cy="110" r="72"/><circle cx="110" cy="110" r="36"/></svg>
+        <h3>Money movement</h3><p>Prepares and executes transfers and cashiering, and stops anything unusual, like a possible duplicate, before it goes out.</p>
+      </div>
+      <div class="tile">
+        <svg class="rings" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="108"/><circle cx="110" cy="110" r="72"/><circle cx="110" cy="110" r="36"/></svg>
+        <h3>Bank links</h3><p>Sets up and verifies bank connections for funding and distributions.</p>
+      </div>
+      <div class="tile">
+        <svg class="rings" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="108"/><circle cx="110" cy="110" r="72"/><circle cx="110" cy="110" r="36"/></svg>
+        <h3>Beneficiary updates</h3><p>Prepares beneficiary changes and routes them for review.</p>
+      </div>
+      <div class="tile custom">
+        <svg class="rings" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="108"/><circle cx="110" cy="110" r="72"/><circle cx="110" cy="110" r="36"/></svg>
+        <h3>Custom workflows</h3><p>Our engineers build agents for the work specific to your firm, starting with whatever takes your team the most hours.</p>
+      </div>
+      <div class="tile next">
+        <h3>Coming next</h3>
+        <div class="soon"><span>Billing</span><span>Client payouts</span><span>Trading support</span><span>Reconciliation</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPEED + OPS CONSOLE -->
+<section class="dark sheet" id="console">
+  <div class="band speed">
+    <div class="wrap">
+      <h2>Work that used to take days by hand, now done in <span class="serif">under 30 seconds</span></h2>
+      <div class="race" role="img" aria-label="Bar comparison: work by hand takes days, Savvy agents take under 30 seconds">
+        <div class="race-row"><span class="who">By hand</span><div class="race-bar"><div class="days"><i></i><i></i><i></i></div><b>Days</b></div></div>
+        <div class="race-row"><span class="who">Savvy agents</span><div class="race-bar"><span class="secs"></span><b>Under 30 seconds</b></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band ops">
+    <div class="wrap">
+      <span class="eyebrow">Ops console</span>
+      <div class="sec-head" style="margin-bottom:0">
+        <h2>Where teams and agents <span class="serif">work together</span></h2>
+        <p class="lede">Agents handle the routine work. Your team reviews exceptions, approves what goes out, and teaches agents to handle the next case.</p>
+      </div>
+
+      <div class="ops-grid">
+        <div class="ctabs" role="tablist" aria-label="Ops console views">
+          <button class="ctab" role="tab" id="t-tasks" data-p="p-tasks" aria-selected="true" aria-controls="p-tasks"><b>Tasks</b><span>Every task by status: in progress, done, or waiting on your team.</span></button>
+          <button class="ctab" role="tab" id="t-agents" data-p="p-agents" aria-selected="false" aria-controls="p-agents" tabindex="-1"><b>Agents</b><span>How each agent is performing: what it’s running, its success rate, and anything that needs attention.</span></button>
+          <button class="ctab" role="tab" id="t-esc" data-p="p-esc" aria-selected="false" aria-controls="p-esc" tabindex="-1"><b>Escalations</b><span>Everything an agent stopped on, with the reason and a recommended next step.</span></button>
+          <button class="ctab" role="tab" id="t-hh" data-p="p-hh" aria-selected="false" aria-controls="p-hh" tabindex="-1"><b>Households</b><span>What agents have done for each advisor and household.</span></button>
+        </div>
+
+        <div>
+          <span class="illus" style="color:rgba(255,255,255,.6);border-color:rgba(255,255,255,.3)">Illustrative only · replace with actual product UI</span>
+          <div class="ui console">
+            <aside class="c-side">
+              <div class="wm"><img class="wordmark" src="assets/logos/wordmark-black.png" alt="Savvy"><span class="ui-sub">Ops</span></div>
+              <button type="button" data-p="p-tasks" aria-selected="true">Tasks</button>
+              <button type="button" data-p="p-agents" aria-selected="false">Agents</button>
+              <button type="button" data-p="p-esc" aria-selected="false">Escalations <span class="n">3</span></button>
+              <button type="button" data-p="p-hh" aria-selected="false">Households</button>
+            </aside>
+
+            <div class="c-main">
+              <!-- Tasks -->
+              <div class="cpane" id="p-tasks" role="tabpanel" aria-labelledby="t-tasks">
+                <div class="c-top" style="margin-bottom:14px"><h3>Tasks</h3><span class="search"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5l3 3"/></svg>Search tasks</span></div>
+                <div class="filters" style="margin-bottom:14px"><span class="on">All 48</span><span>In progress 12</span><span>Done 33</span><span>Waiting on your team 3</span></div>
+                <div class="rows">
+                  <div class="r h"><span>Task</span><span class="hh">Household</span><span>Status</span></div>
+                  <div class="r"><span>Account opening · Roth IRA</span><span class="s hh">Alvarez</span><span class="pill p-run">In progress</span></div>
+                  <div class="r"><span>Money movement · $25,000 distribution</span><span class="s hh">Chen</span><span class="pill p-wait">Waiting on your team</span></div>
+                  <div class="r"><span>Bank link · verify checking</span><span class="s hh">Chen</span><span class="pill p-done">Done</span></div>
+                  <div class="r"><span>Account opening · options trading</span><span class="s hh">Rivera</span><span class="pill p-done">Done</span></div>
+                  <div class="r"><span>Beneficiary update · Traditional IRA</span><span class="s hh">Okafor</span><span class="pill p-review">Ready for review</span></div>
+                  <div class="r"><span>Account opening · joint brokerage</span><span class="s hh">Patel</span><span class="pill p-wait">Waiting on your team</span></div>
+                </div>
+              </div>
+
+              <!-- Agents -->
+              <div class="cpane" id="p-agents" role="tabpanel" aria-labelledby="t-agents" hidden>
+                <div class="c-top" style="margin-bottom:14px"><h3>Agents</h3><span class="ui-sub">Last 30 days</span></div>
+                <div class="agents">
+                  <div class="agent"><div class="top"><b>Account opening</b><span class="pill p-done">All clear</span></div><dl><dt>Running</dt><dt>Success rate</dt><dd>7</dd><dd>97%</dd></dl></div>
+                  <div class="agent"><div class="top"><b>Money movement</b><span class="pill p-wait">1 needs attention</span></div><dl><dt>Running</dt><dt>Success rate</dt><dd>4</dd><dd>99%</dd></dl></div>
+                  <div class="agent"><div class="top"><b>Bank links</b><span class="pill p-done">All clear</span></div><dl><dt>Running</dt><dt>Success rate</dt><dd>2</dd><dd>98%</dd></dl></div>
+                  <div class="agent"><div class="top"><b>Beneficiary updates</b><span class="pill p-review">1 to review</span></div><dl><dt>Running</dt><dt>Success rate</dt><dd>1</dd><dd>100%</dd></dl></div>
+                </div>
+              </div>
+
+              <!-- Escalations -->
+              <div class="cpane" id="p-esc" role="tabpanel" aria-labelledby="t-esc" hidden>
+                <div class="c-top" style="margin-bottom:14px"><h3>Escalations</h3><span class="ui-sub">3 open</span></div>
+                <div class="esc"><div><b>Possible duplicate transfer</b><p>Chen household · same amount and account as a transfer sent Dec 14</p></div><span class="btn btn-black btn-sm">Review</span><p class="rec"><strong>Recommended:</strong> confirm with the advisor before releasing.</p></div>
+                <div class="esc"><div><b>2 possible client matches</b><p>“J. Patel” matches 2 households in the CRM</p></div><span class="btn btn-black btn-sm">Review</span><p class="rec"><strong>Recommended:</strong> pick the right household, and the agent continues.</p></div>
+                <div class="esc"><div><b>Unclear account type</b><p>Request says “retirement account”</p></div><span class="btn btn-black btn-sm">Review</span><p class="rec"><strong>Recommended:</strong> confirm Traditional or Roth IRA with the advisor.</p></div>
+              </div>
+
+              <!-- Households -->
+              <div class="cpane" id="p-hh" role="tabpanel" aria-labelledby="t-hh" hidden>
+                <div class="c-top" style="margin-bottom:14px"><h3>Households</h3><span class="search"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5l3 3"/></svg>Search households</span></div>
+                <div class="rows">
+                  <div class="r h"><span>Household</span><span class="hh">Advisor</span><span>Agent actions</span></div>
+                  <div class="r"><span>Alvarez<br><span class="s">Last: Roth IRA envelope built</span></span><span class="s hh">M. Brooks</span><span>9</span></div>
+                  <div class="r"><span>Chen<br><span class="s">Last: bank link verified</span></span><span class="s hh">M. Brooks</span><span>6</span></div>
+                  <div class="r"><span>Rivera<br><span class="s">Last: options trading added</span></span><span class="s hh">D. Okoye</span><span>4</span></div>
+                  <div class="r"><span>Patel<br><span class="s">Last: client match requested</span></span><span class="s hh">S. Lin</span><span>3</span></div>
+                </div>
+              </div>
+              <p class="note" style="margin-top:auto">Sample names and numbers</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTROLS -->
+<section class="band sheet" id="controls" style="background:var(--cream)">
+  <div class="wrap ctl-grid">
+    <div class="head">
+      <span class="eyebrow">Controls</span>
+      <h2>Autonomy within limits <span class="serif">you set</span></h2>
+    </div>
+    <ul class="ctl">
+      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><div><h3>Drafts by default</h3><p>Nothing goes to a client until a person on your team reviews it. You decide when to turn on auto-send.</p></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg></span><div><h3>No guessing</h3><p>When something is ambiguous, like 2 possible client matches or an unclear account type, the agent stops and asks a person.</p></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><div><h3>Firm-set limits</h3><p>Your firm decides what agents can do on their own and what always needs a person.</p></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="18" r=".6"/></svg></span><div><h3>Full audit trail</h3><p>Every action and system call is logged, so any event can be replayed and explained.</p></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><rect x="9" y="10.5" width="6" height="5" rx="1"/><path d="M10.5 10.5V9a1.5 1.5 0 0 1 3 0v1.5"/></svg></span><div><h3>Isolated by design</h3><p>Each firm gets its own environment, database, and credential vault. Your data never mixes with another firm’s or with Savvy Advisors.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- BUILT BY -->
+<section class="band built" id="story">
+  <div class="wrap built-grid">
+    <div class="photo"><img src="assets/photography/photo-sample.jpg" alt="A member of the Savvy team working at a desk in the office"></div>
+    <div>
+      <span class="eyebrow">Built by the fastest-growing RIA in the country</span>
+      <h2>We built Savvy AI to run our own <span class="serif">back office first</span></h2>
+      <div class="stats">
+        <div class="stat"><b>5</b><span>years of operations history</span></div>
+        <div class="stat"><b>80,000+</b><span>real tasks, accounts, money transfers</span></div>
+        <div class="stat"><b>180+</b><span>advisors on our platform</span></div>
+        <div class="stat"><b>~40</b><span>operations staff who shaped it</span></div>
+      </div>
+      <a class="btn btn-outline" href="#story">Hear our story <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN PARTNER CTA -->
+<section class="band partner sheet" id="partner">
+  <svg class="rings" viewBox="0 0 820 820" aria-hidden="true"><circle cx="410" cy="410" r="408"/><circle cx="410" cy="410" r="300"/><circle cx="300" cy="410" r="200"/></svg>
+  <div class="wrap dark" style="background:none">
+    <h2>Get in early. <span class="serif">Shape the future of wealth management.</span></h2>
+    <p class="lede">Work directly with our engineers to put AI agents to work in your back office. Bring your most time-consuming workflows and help shape what we build next.</p>
+    <div class="actions"><a class="btn btn-light" href="#partner">Become a design partner</a></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="band sheet" id="faq" style="background:var(--cream)">
+  <div class="wrap faq-grid">
+    <div><span class="eyebrow">FAQ</span><h2>Common <span class="serif">questions</span></h2></div>
+    <div>
+      <details open><summary>Do we have to replace our CRM or custodian?</summary><p>No. Savvy works with the systems you already use. We have existing integrations into the most used CRMs in wealth management, talk to our team to learn more.</p></details>
+      <details open><summary>How long does it take to go live?</summary><p>Most firms see a first workflow live in 2 weeks. Timing depends on system access and custodian approvals, and we’ll walk you through every step.</p></details>
+      <details open><summary>Will this replace our operations team?</summary><p>No, this works alongside your operations team. Our agents take on the routine work freeing up capacity for your servicing teams to focus on the more complex, higher-value tasks.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="dark sheet">
+  <div class="wrap">
+    <div class="foot-row">
+      <a class="brand" href="#top" aria-label="Savvy AI home" style="color:#fff"><img class="wordmark" src="assets/logos/wordmark-black.png" alt="Savvy"><span class="brand-ai" style="border-color:rgba(255,255,255,.35)">AI</span></a>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#how">How it works</a>
+        <a href="#workflows">Workflows</a>
+        <a href="#console">Ops console</a>
+        <a href="#controls">Controls</a>
+        <a href="#faq">FAQ</a>
+        <a href="#partner">Talk to our team</a>
+      </nav>
+    </div>
+    <div class="foot-base note">
+      <span>© 2026 Savvy Wealth, Inc.</span>
+      <span>Mockup · product UI and sample data are illustrative</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const btns = [...document.querySelectorAll('[data-p]')];
+  const tabs = [...document.querySelectorAll('.ctab')];
+  const panes = [...document.querySelectorAll('.cpane')];
+  const show = (id, focus) => {
+    btns.forEach(b => b.setAttribute('aria-selected', String(b.dataset.p === id)));
+    tabs.forEach(t => { t.tabIndex = t.dataset.p === id ? 0 : -1; if (focus && t.dataset.p === id) t.focus(); });
+    panes.forEach(p => { p.hidden = p.id !== id; });
+  };
+  btns.forEach(b => b.addEventListener('click', () => show(b.dataset.p)));
+  tabs.forEach((t, i) => t.addEventListener('keydown', e => {
+    const k = e.key;
+    if (!['ArrowDown','ArrowUp','ArrowRight','ArrowLeft','Home','End'].includes(k)) return;
+    e.preventDefault();
+    let n = i;
+    if (k === 'ArrowDown' || k === 'ArrowRight') n = (i + 1) % tabs.length;
+    if (k === 'ArrowUp' || k === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+    if (k === 'Home') n = 0;
+    if (k === 'End') n = tabs.length - 1;
+    show(tabs[n].dataset.p, true);
+  }));
+}
+</script>
+</body>
+</html>
